@@ -3,7 +3,7 @@
  * Plugin Name:       iWorks.ie SMTP
  * Plugin URI:        https://www.iworks.ie
  * Description:       Send WordPress email through Microsoft 365 (Graph API), Google (Gmail API) or any SMTP server. Plain-English errors, deliverability checks and a size-capped email log. No upsells.
- * Version:           1.2.18
+ * Version:           1.2.19
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IWIESM_VERSION', '1.2.18' );
+define( 'IWIESM_VERSION', '1.2.19' );
 define( 'IWIESM_FILE', __FILE__ );
 define( 'IWIESM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IWIESM_URL', plugin_dir_url( __FILE__ ) );

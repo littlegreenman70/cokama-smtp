@@ -23,3 +23,6 @@
 
 ## 2026-11-29 version 1.2.18
 - [x] Bumped Version header, constant, Stable tag, pot, changelog to 1.2.18
+
+## 2026-11-29 version 1.2.19
+- [x] Bumped Version header, constant, Stable tag, pot and changelog to 1.2.19
