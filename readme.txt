@@ -8,7 +8,7 @@ Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send WordPress email through Microsoft 365, Google or any SMTP server, with plain-English errors, deliverability checks and an email log. No upsells.
+Send WordPress email through Microsoft 365, Google or any SMTP server, with plain-English errors, deliverability checks and an email log. Nothing locked, no Pro version.
 
 == Description ==
 
@@ -122,3 +122,5 @@ Diagnostics also makes DNS lookups for your From domain's SPF, DKIM and DMARC re
 * Version set to 1.2.19 for wordpress.org submission.
 * Use singular/plural forms for the email-log retention description.
 * First release: Microsoft 365 (Graph API), Google (Gmail API) and SMTP mailers, plain-English errors, diagnostics, size-capped email log with resend, failure and secret-expiry alerts, WP-CLI commands.
+
+More free plugins and help from iWorks: https://iworks.ie/wp-tools/

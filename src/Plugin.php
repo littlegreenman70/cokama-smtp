@@ -117,6 +117,8 @@ final class Plugin {
 				'description' => __( 'Send email through Microsoft 365, Google or any SMTP server, with plain-English errors and deliverability checks.', 'iworksie-smtp' ),
 				'icon'        => 'dashicons-email-alt',
 				'tagline'     => __( 'Reliable email for WordPress. Nothing locked, no upsells, nothing sent through third parties.', 'iworksie-smtp' ),
+				'site_page_url' => 'https://iworks.ie/wp-tools/smtp/',
+				'service_line'  => __( 'Want your email delivery looked after? iWorks can set it up and keep watch →', 'iworksie-smtp' ),
 			)
 		);
 
