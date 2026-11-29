@@ -8,7 +8,7 @@ Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send WordPress email through Microsoft 365, Google or any SMTP server, with plain-English errors, deliverability checks and an email log. Nothing locked, no Pro version.
+Send WordPress email through Microsoft 365, Google or any SMTP server, with plain-English errors, deliverability checks and an email log.
 
 == Description ==
 
