@@ -12,7 +12,7 @@ if ( ! defined( 'WPINC' ) ) {
 	define( 'WPINC', 'wp-includes' );
 }
 if ( ! defined( 'IWIESM_VERSION' ) ) {
-	define( 'IWIESM_VERSION', '1.0.0' );
+	define( 'IWIESM_VERSION', '1.2.18' );
 }
 if ( ! defined( 'IWIESM_FILE' ) ) {
 	define( 'IWIESM_FILE', '/tmp/iworksie-smtp/iworksie-smtp.php' );

@@ -21,3 +21,5 @@
 - Plural forms for log retention copy. Plugin Check DirectDB false positives ignored with line-level reasons (custom `{$wpdb->prefix}iwiesm_log` table).
 - Lint/analyse/unit/integration/build/Plugin Check re-run; zip refreshed in ~/Downloads.
 
+## 2026-11-29 version 1.2.18
+- [x] Bumped Version header, constant, Stable tag, pot, changelog to 1.2.18

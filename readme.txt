@@ -4,7 +4,7 @@ Tags: smtp, email, microsoft 365, gmail, email log
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.2.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,8 @@ Diagnostics also makes DNS lookups for your From domain's SPF, DKIM and DMARC re
 
 == Changelog ==
 
-= 1.0.0 =
+= 1.2.18 =
+
+* Version set to 1.2.18 for wordpress.org submission.
 * Use singular/plural forms for the email-log retention description.
 * First release: Microsoft 365 (Graph API), Google (Gmail API) and SMTP mailers, plain-English errors, diagnostics, size-capped email log with resend, failure and secret-expiry alerts, WP-CLI commands.
