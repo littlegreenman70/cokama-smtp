@@ -111,7 +111,7 @@ Diagnostics also makes DNS lookups for your From domain's SPF, DKIM and DMARC re
 == Screenshots ==
 
 1. Setup: choose Microsoft 365, Google or Other SMTP and follow the guide.
-2. A failed test explained in plain English, with how to fix it.
+2. The send-a-test screen (this capture does not send mail).
 3. Diagnostics: sign-in, SPF, DKIM, DMARC and more.
 4. The email log.
 
