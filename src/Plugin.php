@@ -106,17 +106,17 @@ final class Plugin {
 
 		$this->core = Core::boot(
 			array(
-				'plugin_file' => IWIESM_FILE,
-				'slug'        => 'iworksie-smtp',
-				'prefix'      => 'iwiesm',
-				'name'        => __( 'SMTP', 'iworksie-smtp' ),
-				'version'     => IWIESM_VERSION,
-				'text_domain' => 'iworksie-smtp',
-				'capability'  => self::capability(),
-				'wporg_url'   => 'https://wordpress.org/plugins/iworksie-smtp/',
-				'description' => __( 'Send email through Microsoft 365, Google or any SMTP server, with plain-English errors and deliverability checks.', 'iworksie-smtp' ),
-				'icon'        => 'dashicons-email-alt',
-				'tagline'     => __( 'Reliable email for WordPress. Nothing locked, no upsells, nothing sent through third parties.', 'iworksie-smtp' ),
+				'plugin_file'   => IWIESM_FILE,
+				'slug'          => 'iworksie-smtp',
+				'prefix'        => 'iwiesm',
+				'name'          => __( 'SMTP', 'iworksie-smtp' ),
+				'version'       => IWIESM_VERSION,
+				'text_domain'   => 'iworksie-smtp',
+				'capability'    => self::capability(),
+				'wporg_url'     => 'https://wordpress.org/plugins/iworksie-smtp/',
+				'description'   => __( 'Send email through Microsoft 365, Google or any SMTP server, with plain-English errors and deliverability checks.', 'iworksie-smtp' ),
+				'icon'          => 'dashicons-email-alt',
+				'tagline'       => __( 'Reliable email for WordPress. Nothing locked, no upsells, nothing sent through third parties.', 'iworksie-smtp' ),
 				'site_page_url' => 'https://iworks.ie/wp-tools/smtp/',
 				'service_line'  => __( 'Want your email delivery looked after? iWorks can set it up and keep watch →', 'iworksie-smtp' ),
 			)

@@ -30,3 +30,7 @@
 ## 1.2.19 footer
 
 - Pass site_page_url + service_line into shared core footer.
+
+## 1.2.19 phpcs (2026-11-30 Europe/Dublin)
+
+- PHP 8.3 quality: aligned Core::boot array arrows after site_page_url was added.
