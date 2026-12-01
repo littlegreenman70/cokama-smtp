@@ -117,7 +117,7 @@ final class Plugin {
 				'description'   => __( 'Send email through Microsoft 365, Google or any SMTP server, with plain-English errors and deliverability checks.', 'cokama-smtp' ),
 				'icon'          => 'dashicons-email-alt',
 				'tagline'       => __( 'Reliable email for WordPress. Nothing locked, no upsells, nothing sent through third parties.', 'cokama-smtp' ),
-				'site_page_url' => 'https://iworks.ie/wp-tools/smtp/',
+				'site_page_url' => 'https://cokama.com/tools/smtp/',
 				'service_line'  => __( 'Want your email delivery looked after? iWorks Ireland can set it up and keep watch →', 'cokama-smtp' ),
 			)
 		);

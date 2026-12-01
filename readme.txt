@@ -49,7 +49,7 @@ If sending fails, you get one email an hour at most, sent with the server's own 
 
 Emails go straight from your server to Microsoft, Google or your SMTP provider. Nothing passes through iWorks Ireland. No tracking, no analytics. Passwords and secrets are encrypted in the database, or you can define them in wp-config.php instead.
 
-Need a custom plugin? iWorks Ireland builds them: https://www.iworks.ie
+Need a custom plugin? iWorks Ireland builds them: https://cokama.com/contact-us
 
 == Installation ==
 
@@ -119,6 +119,7 @@ Diagnostics also makes DNS lookups for your From domain's SPF, DKIM and DMARC re
 
 = 1.2.20 =
 * Renamed to Cokama SMTP. Improved file path handling and output escaping.
+* Plugin links now point to cokama.com.
 
 = 1.2.19 =
 
@@ -126,4 +127,4 @@ Diagnostics also makes DNS lookups for your From domain's SPF, DKIM and DMARC re
 * Use singular/plural forms for the email-log retention description.
 * First release: Microsoft 365 (Graph API), Google (Gmail API) and SMTP mailers, plain-English errors, diagnostics, size-capped email log with resend, failure and secret-expiry alerts, WP-CLI commands.
 
-More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/tools/

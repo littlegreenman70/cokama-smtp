@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Cokama SMTP
- * Plugin URI:        https://iworks.ie/wp-tools/smtp/
+ * Plugin URI:        https://cokama.com/tools/smtp/
  * Description:       Send WordPress email through Microsoft 365 (Graph API), Google (Gmail API) or any SMTP server. Plain-English errors, deliverability checks and a size-capped email log. Nothing locked.
  * Version:           1.2.20
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
- * Author URI:        https://iworks.ie/
+ * Author URI:        https://cokama.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       cokama-smtp
