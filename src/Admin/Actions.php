@@ -2,19 +2,19 @@
 /**
  * Form handlers (admin-post.php) and the Google OAuth callback.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Admin;
+namespace Cokama\SMTP\Admin;
 
-use IWorksIE\SMTP\Log\Alerts;
-use IWorksIE\SMTP\Log\Logger;
-use IWorksIE\SMTP\Mail\Router;
-use IWorksIE\SMTP\Mail\Transport\Gmail;
-use IWorksIE\SMTP\Mail\Transport\MicrosoftGraph;
-use IWorksIE\SMTP\Mail\Transport\TransportException;
-use IWorksIE\SMTP\Plugin;
-use IWorksIE\SMTP\Settings\Settings;
+use Cokama\SMTP\Log\Alerts;
+use Cokama\SMTP\Log\Logger;
+use Cokama\SMTP\Mail\Router;
+use Cokama\SMTP\Mail\Transport\Gmail;
+use Cokama\SMTP\Mail\Transport\MicrosoftGraph;
+use Cokama\SMTP\Mail\Transport\TransportException;
+use Cokama\SMTP\Plugin;
+use Cokama\SMTP\Settings\Settings;
 
 /**
  * Every handler checks a nonce and the capability before doing anything.
@@ -27,13 +27,13 @@ final class Actions {
 	 * @return void
 	 */
 	public function hooks() {
-		add_action( 'admin_post_iwiesm_save_settings', array( $this, 'save_settings' ) );
-		add_action( 'admin_post_iwiesm_send_test', array( $this, 'send_test' ) );
-		add_action( 'admin_post_iwiesm_google_connect', array( $this, 'google_connect' ) );
-		add_action( 'admin_post_iwiesm_google_disconnect', array( $this, 'google_disconnect' ) );
-		add_action( 'admin_post_iwiesm_log_clear', array( $this, 'log_clear' ) );
-		add_action( 'admin_post_iwiesm_log_resend', array( $this, 'log_resend' ) );
-		add_action( 'admin_post_iwiesm_dismiss_notice', array( $this, 'dismiss_notice' ) );
+		add_action( 'admin_post_cokama_smtp_save_settings', array( $this, 'save_settings' ) );
+		add_action( 'admin_post_cokama_smtp_send_test', array( $this, 'send_test' ) );
+		add_action( 'admin_post_cokama_smtp_google_connect', array( $this, 'google_connect' ) );
+		add_action( 'admin_post_cokama_smtp_google_disconnect', array( $this, 'google_disconnect' ) );
+		add_action( 'admin_post_cokama_smtp_log_clear', array( $this, 'log_clear' ) );
+		add_action( 'admin_post_cokama_smtp_log_resend', array( $this, 'log_resend' ) );
+		add_action( 'admin_post_cokama_smtp_dismiss_notice', array( $this, 'dismiss_notice' ) );
 		add_action( 'admin_init', array( $this, 'google_callback' ) );
 	}
 
@@ -45,7 +45,7 @@ final class Actions {
 	 * @return string
 	 */
 	public static function url( $tab = 'setup', array $args = array() ) {
-		return add_query_arg( array_merge( array( 'tab' => $tab ), $args ), admin_url( 'admin.php?page=iworksie-smtp' ) );
+		return add_query_arg( array_merge( array( 'tab' => $tab ), $args ), admin_url( 'admin.php?page=cokama-smtp' ) );
 	}
 
 	/**
@@ -56,7 +56,7 @@ final class Actions {
 	 */
 	private function guard( $action ) {
 		if ( ! current_user_can( Plugin::capability() ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'iworksie-smtp' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'cokama-smtp' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( $action );
 	}
@@ -71,7 +71,7 @@ final class Actions {
 	 */
 	public static function flash( $type, $message, array $extra = array() ) {
 		set_transient(
-			'iwiesm_flash_' . get_current_user_id(),
+			'cokama_smtp_flash_' . get_current_user_id(),
 			array_merge(
 				array(
 					'type'    => $type,
@@ -89,7 +89,7 @@ final class Actions {
 	 * @return array<string,mixed>|null
 	 */
 	public static function take_flash() {
-		$key   = 'iwiesm_flash_' . get_current_user_id();
+		$key   = 'cokama_smtp_flash_' . get_current_user_id();
 		$flash = get_transient( $key );
 		if ( false === $flash ) {
 			return null;
@@ -104,10 +104,10 @@ final class Actions {
 	 * @return void
 	 */
 	public function save_settings() {
-		$this->guard( 'iwiesm_save_settings' );
+		$this->guard( 'cokama_smtp_save_settings' );
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce checked in guard(); sanitised field by field in Settings::sanitize().
-		$input  = isset( $_POST['iwiesm'] ) && is_array( $_POST['iwiesm'] ) ? wp_unslash( $_POST['iwiesm'] ) : array();
+		$input  = isset( $_POST['cokama_smtp'] ) && is_array( $_POST['cokama_smtp'] ) ? wp_unslash( $_POST['cokama_smtp'] ) : array();
 		$before = Settings::all();
 		$clean  = Settings::sanitize( $input );
 		Settings::update( $clean );
@@ -147,14 +147,14 @@ final class Actions {
 			delete_transient( Gmail::TOKEN_TRANSIENT );
 		}
 		if ( $before['ms_secret_expiry'] !== $after['ms_secret_expiry'] ) {
-			delete_option( 'iwiesm_expiry_alerted' );
+			delete_option( 'cokama_smtp_expiry_alerted' );
 		}
 
-		$message = __( 'Settings saved.', 'iworksie-smtp' );
+		$message = __( 'Settings saved.', 'cokama-smtp' );
 		if ( 'google' === Settings::mailer() && Gmail::has_client() && ! Gmail::is_configured() ) {
-			$message .= ' ' . __( 'Next: click "Connect with Google".', 'iworksie-smtp' );
+			$message .= ' ' . __( 'Next: click "Connect with Google".', 'cokama-smtp' );
 		} elseif ( 'default' !== Settings::mailer() ) {
-			$message .= ' ' . __( 'Next: send a test email.', 'iworksie-smtp' );
+			$message .= ' ' . __( 'Next: send a test email.', 'cokama-smtp' );
 		}
 		self::flash( 'success', $message );
 		wp_safe_redirect( self::url( 'setup' ) );
@@ -167,14 +167,14 @@ final class Actions {
 	 * @return void
 	 */
 	public function send_test() {
-		$this->guard( 'iwiesm_send_test' );
+		$this->guard( 'cokama_smtp_send_test' );
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce checked in guard().
 		$to   = isset( $_POST['to'] ) ? sanitize_email( wp_unslash( (string) $_POST['to'] ) ) : '';
 		$html = ! empty( $_POST['html'] );
 		// phpcs:enable
 		if ( '' === $to || ! is_email( $to ) ) {
-			self::flash( 'error', __( 'Enter a valid email address to send the test to.', 'iworksie-smtp' ) );
+			self::flash( 'error', __( 'Enter a valid email address to send the test to.', 'cokama-smtp' ) );
 			wp_safe_redirect( self::url( 'test' ) );
 			exit;
 		}
@@ -182,22 +182,22 @@ final class Actions {
 		$site    = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 		$subject = sprintf(
 			/* translators: %s: site name */
-			__( 'Test email from %s', 'iworksie-smtp' ),
+			__( 'Test email from %s', 'cokama-smtp' ),
 			$site
 		);
 		$mailer  = Settings::mailer();
 		$names   = Screens::mailer_names();
 		$via     = isset( $names[ $mailer ] ) ? $names[ $mailer ] : $mailer;
 		$lines   = array(
-			__( 'Good news: this email was sent by iWorks.ie SMTP.', 'iworksie-smtp' ),
+			__( 'Good news: this email was sent by Cokama SMTP.', 'cokama-smtp' ),
 			/* translators: %s: mailer name */
-			sprintf( __( 'Sent through: %s', 'iworksie-smtp' ), $via ),
+			sprintf( __( 'Sent through: %s', 'cokama-smtp' ), $via ),
 			/* translators: %s: date and time */
-			sprintf( __( 'Sent at: %s', 'iworksie-smtp' ), wp_date( 'Y-m-d H:i:s T' ) ),
+			sprintf( __( 'Sent at: %s', 'cokama-smtp' ), wp_date( 'Y-m-d H:i:s T' ) ),
 			/* translators: %s: site URL */
-			sprintf( __( 'Website: %s', 'iworksie-smtp' ), home_url() ),
+			sprintf( __( 'Website: %s', 'cokama-smtp' ), home_url() ),
 			'',
-			__( 'If this arrived in spam or junk, run Diagnostics in the plugin to check SPF, DKIM and DMARC for your domain.', 'iworksie-smtp' ),
+			__( 'If this arrived in spam or junk, run Diagnostics in the plugin to check SPF, DKIM and DMARC for your domain.', 'cokama-smtp' ),
 		);
 		$headers = array();
 		if ( $html ) {
@@ -227,7 +227,7 @@ final class Actions {
 			self::flash(
 				'success',
 				/* translators: 1: address, 2: milliseconds */
-				sprintf( __( 'Test email sent to %1$s in %2$d ms.', 'iworksie-smtp' ), $to, $elapsed ),
+				sprintf( __( 'Test email sent to %1$s in %2$d ms.', 'cokama-smtp' ), $to, $elapsed ),
 				array(
 					'test'       => 'sent',
 					'mailer'     => Router::last_mailer(),
@@ -237,16 +237,16 @@ final class Actions {
 		} else {
 			self::flash(
 				'error',
-				__( 'The test email could not be sent.', 'iworksie-smtp' ),
+				__( 'The test email could not be sent.', 'cokama-smtp' ),
 				array(
 					'test'       => 'failed',
 					'mailer'     => Router::last_mailer(),
-					'raw'        => '' !== $error ? $error : __( 'wp_mail() returned false without an error message. Another plugin may have blocked the email.', 'iworksie-smtp' ),
+					'raw'        => '' !== $error ? $error : __( 'wp_mail() returned false without an error message. Another plugin may have blocked the email.', 'cokama-smtp' ),
 					'transcript' => $transcript,
 				)
 			);
 		}
-		update_user_meta( get_current_user_id(), 'iwiesm_test_to', $to );
+		update_user_meta( get_current_user_id(), 'cokama_smtp_test_to', $to );
 		wp_safe_redirect( self::url( 'test' ) );
 		exit;
 	}
@@ -257,14 +257,14 @@ final class Actions {
 	 * @return void
 	 */
 	public function google_connect() {
-		$this->guard( 'iwiesm_google_connect' );
+		$this->guard( 'cokama_smtp_google_connect' );
 		if ( ! Gmail::has_client() ) {
-			self::flash( 'error', __( 'Save the Google client ID and client secret first.', 'iworksie-smtp' ) );
+			self::flash( 'error', __( 'Save the Google client ID and client secret first.', 'cokama-smtp' ) );
 			wp_safe_redirect( self::url( 'setup' ) );
 			exit;
 		}
 		// Redirect to Google (an external host, so not wp_safe_redirect).
-		wp_redirect( Gmail::authorize_url( wp_create_nonce( 'iwiesm_google_oauth' ) ) ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- fixed accounts.google.com URL.
+		wp_redirect( Gmail::authorize_url( wp_create_nonce( 'cokama_smtp_google_oauth' ) ) ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- fixed accounts.google.com URL.
 		exit;
 	}
 
@@ -275,7 +275,7 @@ final class Actions {
 	 */
 	public function google_callback() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the OAuth state parameter is the nonce, verified below.
-		if ( ! isset( $_GET['page'] ) || 'iworksie-smtp' !== $_GET['page'] ) {
+		if ( ! isset( $_GET['page'] ) || 'cokama-smtp' !== $_GET['page'] ) {
 			return;
 		}
 		if ( ! isset( $_GET['state'] ) || ( ! isset( $_GET['code'] ) && ! isset( $_GET['error'] ) ) ) {
@@ -285,14 +285,14 @@ final class Actions {
 			return;
 		}
 		$state = sanitize_text_field( wp_unslash( (string) $_GET['state'] ) );
-		if ( ! wp_verify_nonce( $state, 'iwiesm_google_oauth' ) ) {
-			self::flash( 'error', __( 'The Google sign-in link expired. Click "Connect with Google" again.', 'iworksie-smtp' ) );
+		if ( ! wp_verify_nonce( $state, 'cokama_smtp_google_oauth' ) ) {
+			self::flash( 'error', __( 'The Google sign-in link expired. Click "Connect with Google" again.', 'cokama-smtp' ) );
 			wp_safe_redirect( self::url( 'setup' ) );
 			exit;
 		}
 		if ( isset( $_GET['error'] ) ) {
 			$raw = sanitize_text_field( wp_unslash( (string) $_GET['error'] ) );
-			self::flash( 'error', __( 'Google did not connect.', 'iworksie-smtp' ), array( 'raw' => $raw ) );
+			self::flash( 'error', __( 'Google did not connect.', 'cokama-smtp' ), array( 'raw' => $raw ) );
 			wp_safe_redirect( self::url( 'setup' ) );
 			exit;
 		}
@@ -305,11 +305,11 @@ final class Actions {
 				'success',
 				'' !== $email
 					/* translators: %s: email */
-					? sprintf( __( 'Connected to Google as %s. Next: send a test email.', 'iworksie-smtp' ), $email )
-					: __( 'Connected to Google. Next: send a test email.', 'iworksie-smtp' )
+					? sprintf( __( 'Connected to Google as %s. Next: send a test email.', 'cokama-smtp' ), $email )
+					: __( 'Connected to Google. Next: send a test email.', 'cokama-smtp' )
 			);
 		} catch ( TransportException $e ) {
-			self::flash( 'error', __( 'Google did not connect.', 'iworksie-smtp' ), array( 'raw' => $e->getMessage() ) );
+			self::flash( 'error', __( 'Google did not connect.', 'cokama-smtp' ), array( 'raw' => $e->getMessage() ) );
 		}
 		wp_safe_redirect( self::url( 'setup' ) );
 		exit;
@@ -321,9 +321,9 @@ final class Actions {
 	 * @return void
 	 */
 	public function google_disconnect() {
-		$this->guard( 'iwiesm_google_disconnect' );
+		$this->guard( 'cokama_smtp_google_disconnect' );
 		Gmail::disconnect();
-		self::flash( 'success', __( 'Disconnected from Google.', 'iworksie-smtp' ) );
+		self::flash( 'success', __( 'Disconnected from Google.', 'cokama-smtp' ) );
 		wp_safe_redirect( self::url( 'setup' ) );
 		exit;
 	}
@@ -334,9 +334,9 @@ final class Actions {
 	 * @return void
 	 */
 	public function log_clear() {
-		$this->guard( 'iwiesm_log_clear' );
+		$this->guard( 'cokama_smtp_log_clear' );
 		Logger::clear();
-		self::flash( 'success', __( 'Email log cleared.', 'iworksie-smtp' ) );
+		self::flash( 'success', __( 'Email log cleared.', 'cokama-smtp' ) );
 		wp_safe_redirect( self::url( 'log' ) );
 		exit;
 	}
@@ -348,14 +348,14 @@ final class Actions {
 	 */
 	public function log_resend() {
 		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verified in guard().
-		$this->guard( 'iwiesm_log_resend_' . $id );
+		$this->guard( 'cokama_smtp_log_resend_' . $id );
 		$result = Logger::resend( $id );
 		if ( null === $result ) {
-			self::flash( 'error', __( 'This email cannot be resent because its content was not kept.', 'iworksie-smtp' ) );
+			self::flash( 'error', __( 'This email cannot be resent because its content was not kept.', 'cokama-smtp' ) );
 		} elseif ( $result ) {
-			self::flash( 'success', __( 'Email resent.', 'iworksie-smtp' ) );
+			self::flash( 'success', __( 'Email resent.', 'cokama-smtp' ) );
 		} else {
-			self::flash( 'error', __( 'Resending failed again. See the newest entry in the log for the reason.', 'iworksie-smtp' ) );
+			self::flash( 'error', __( 'Resending failed again. See the newest entry in the log for the reason.', 'cokama-smtp' ) );
 		}
 		wp_safe_redirect( self::url( 'log' ) );
 		exit;
@@ -367,8 +367,8 @@ final class Actions {
 	 * @return void
 	 */
 	public function dismiss_notice() {
-		$this->guard( 'iwiesm_dismiss_notice' );
-		update_option( 'iwiesm_notice_dismissed', time(), false );
+		$this->guard( 'cokama_smtp_dismiss_notice' );
+		update_option( 'cokama_smtp_notice_dismissed', time(), false );
 		$back = wp_get_referer();
 		wp_safe_redirect( $back ? $back : admin_url() );
 		exit;

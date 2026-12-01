@@ -2,15 +2,15 @@
 /**
  * SPF / DMARC / DKIM parsing.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Tests\Unit;
+namespace Cokama\SMTP\Tests\Unit;
 
-use IWorksIE\SMTP\Support\Dns;
+use Cokama\SMTP\Support\Dns;
 
 /**
- * @covers \IWorksIE\SMTP\Support\Dns
+ * @covers \Cokama\SMTP\Support\Dns
  */
 final class DnsTest extends UnitTestCase {
 

@@ -2,15 +2,15 @@
 /**
  * PHPMailer subclass that hands finished messages to an HTTP API.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
 // phpcs:disable WordPress.NamingConventions.ValidVariableName -- PHPMailer's own property names.
 
-namespace IWorksIE\SMTP\Mail;
+namespace Cokama\SMTP\Mail;
 
-use IWorksIE\SMTP\Mail\Transport\Transport;
-use IWorksIE\SMTP\Mail\Transport\TransportException;
+use Cokama\SMTP\Mail\Transport\Transport;
+use Cokama\SMTP\Mail\Transport\TransportException;
 use PHPMailer\PHPMailer\Exception as MailerException;
 
 /**

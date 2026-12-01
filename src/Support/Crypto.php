@@ -2,21 +2,21 @@
 /**
  * Encryption for stored secrets.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Support;
+namespace Cokama\SMTP\Support;
 
 /**
  * Authenticated encryption with libsodium secretbox.
  *
  * Sodium is built into PHP 7.2+ and WordPress ships sodium_compat as a
  * fallback, so this works on every supported host. The key comes from
- * IWIESM_ENCRYPTION_KEY when defined, otherwise from the site's salts.
+ * COKAMA_SMTP_ENCRYPTION_KEY when defined, otherwise from the site's salts.
  */
 final class Crypto {
 
-	const PREFIX = 'iwie1:';
+	const PREFIX = 'cokama1:';
 
 	/**
 	 * Encrypt a string. Returns '' for ''.
@@ -69,7 +69,7 @@ final class Crypto {
 	 * @return bool
 	 */
 	public static function has_custom_key() {
-		return defined( 'IWIESM_ENCRYPTION_KEY' ) && '' !== (string) constant( 'IWIESM_ENCRYPTION_KEY' );
+		return defined( 'COKAMA_SMTP_ENCRYPTION_KEY' ) && '' !== (string) constant( 'COKAMA_SMTP_ENCRYPTION_KEY' );
 	}
 
 	/**
@@ -79,13 +79,13 @@ final class Crypto {
 	 */
 	private static function key() {
 		if ( self::has_custom_key() ) {
-			$material = (string) constant( 'IWIESM_ENCRYPTION_KEY' );
+			$material = (string) constant( 'COKAMA_SMTP_ENCRYPTION_KEY' );
 		} else {
 			$material = ( defined( 'LOGGED_IN_KEY' ) ? (string) LOGGED_IN_KEY : '' ) . ( defined( 'LOGGED_IN_SALT' ) ? (string) LOGGED_IN_SALT : '' );
 			if ( '' === $material ) {
-				$material = (string) get_site_option( 'siteurl', 'iworksie-smtp' );
+				$material = (string) get_site_option( 'siteurl', 'cokama-smtp' );
 			}
 		}
-		return hash( 'sha256', 'iworksie-smtp|' . $material, true );
+		return hash( 'sha256', 'cokama-smtp|' . $material, true );
 	}
 }

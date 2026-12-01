@@ -4,6 +4,7 @@ Choices made while building without a review round. Each one is easy to revisit.
 
 | Date (Europe/Dublin) | Decision | Reason |
 |----------------------|----------|--------|
+| 2026-12-01 | Rename to Cokama SMTP 1.2.20 (`cokama-smtp`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
 | 2026-11-26 | Slug `iworksie-smtp`, namespace `IWorksIE\SMTP`, prefix `iwiesm` / `IWIESM_` | Build plan: `sm` is SMTP, `sp` is Speed Monitor. |
 | 2026-11-26 | Microsoft 365 uses the **client credentials** flow (app-only, `Mail.Send` application permission) rather than delegated sign-in | No redirect URI and no browser round-trip, so the "frustrating loop" complaint from the research cannot happen. Tokens do not expire with a user's password or MFA. Trade-off: needs admin consent, and the permission covers every mailbox unless the admin scopes it with RBAC for Applications (the guide recommends that). |
 | 2026-11-26 | Send through Graph with raw MIME (`POST /users/{mailbox}/sendMail`, `text/plain` base64) and Gmail with raw MIME via the media upload endpoint | WordPress/PHPMailer still builds the message (headers, charset, attachments) exactly as normal, so behaviour matches core. Only delivery is replaced. |

@@ -2,30 +2,30 @@
 /**
  * Plugin bootstrap.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP;
+namespace Cokama\SMTP;
 
-use IWorksIE\SMTP\Admin\Actions;
-use IWorksIE\SMTP\Admin\Screens;
-use IWorksIE\SMTP\Checks\ConflictsCheck;
-use IWorksIE\SMTP\Checks\ConnectionCheck;
-use IWorksIE\SMTP\Checks\CredentialsCheck;
-use IWorksIE\SMTP\Checks\DkimCheck;
-use IWorksIE\SMTP\Checks\DmarcCheck;
-use IWorksIE\SMTP\Checks\FromAddressCheck;
-use IWorksIE\SMTP\Checks\MailerCheck;
-use IWorksIE\SMTP\Checks\RecentFailuresCheck;
-use IWorksIE\SMTP\Checks\SecretExpiryCheck;
-use IWorksIE\SMTP\Checks\SpfCheck;
-use IWorksIE\SMTP\Cli\Command;
-use IWorksIE\SMTP\Log\Alerts;
-use IWorksIE\SMTP\Log\Logger;
-use IWorksIE\SMTP\Mail\Router;
-use IWorksIE\SMTP\Settings\Settings;
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\SiteHealthBridge;
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Core;
+use Cokama\SMTP\Admin\Actions;
+use Cokama\SMTP\Admin\Screens;
+use Cokama\SMTP\Checks\ConflictsCheck;
+use Cokama\SMTP\Checks\ConnectionCheck;
+use Cokama\SMTP\Checks\CredentialsCheck;
+use Cokama\SMTP\Checks\DkimCheck;
+use Cokama\SMTP\Checks\DmarcCheck;
+use Cokama\SMTP\Checks\FromAddressCheck;
+use Cokama\SMTP\Checks\MailerCheck;
+use Cokama\SMTP\Checks\RecentFailuresCheck;
+use Cokama\SMTP\Checks\SecretExpiryCheck;
+use Cokama\SMTP\Checks\SpfCheck;
+use Cokama\SMTP\Cli\Command;
+use Cokama\SMTP\Log\Alerts;
+use Cokama\SMTP\Log\Logger;
+use Cokama\SMTP\Mail\Router;
+use Cokama\SMTP\Settings\Settings;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\SiteHealthBridge;
+use Cokama\SMTP\Vendor\Cokama\Core\Core;
 
 /**
  * Singleton plugin entry.
@@ -106,19 +106,19 @@ final class Plugin {
 
 		$this->core = Core::boot(
 			array(
-				'plugin_file'   => IWIESM_FILE,
-				'slug'          => 'iworksie-smtp',
-				'prefix'        => 'iwiesm',
-				'name'          => __( 'SMTP', 'iworksie-smtp' ),
-				'version'       => IWIESM_VERSION,
-				'text_domain'   => 'iworksie-smtp',
+				'plugin_file'   => COKAMA_SMTP_FILE,
+				'slug'          => 'cokama-smtp',
+				'prefix'        => 'cokama_smtp',
+				'name'          => __( 'SMTP', 'cokama-smtp' ),
+				'version'       => COKAMA_SMTP_VERSION,
+				'text_domain'   => 'cokama-smtp',
 				'capability'    => self::capability(),
-				'wporg_url'     => 'https://wordpress.org/plugins/iworksie-smtp/',
-				'description'   => __( 'Send email through Microsoft 365, Google or any SMTP server, with plain-English errors and deliverability checks.', 'iworksie-smtp' ),
+				'wporg_url'     => 'https://wordpress.org/plugins/cokama-smtp/',
+				'description'   => __( 'Send email through Microsoft 365, Google or any SMTP server, with plain-English errors and deliverability checks.', 'cokama-smtp' ),
 				'icon'          => 'dashicons-email-alt',
-				'tagline'       => __( 'Reliable email for WordPress. Nothing locked, no upsells, nothing sent through third parties.', 'iworksie-smtp' ),
+				'tagline'       => __( 'Reliable email for WordPress. Nothing locked, no upsells, nothing sent through third parties.', 'cokama-smtp' ),
 				'site_page_url' => 'https://iworks.ie/wp-tools/smtp/',
-				'service_line'  => __( 'Want your email delivery looked after? iWorks can set it up and keep watch →', 'iworksie-smtp' ),
+				'service_line'  => __( 'Want your email delivery looked after? iWorks Ireland can set it up and keep watch →', 'cokama-smtp' ),
 			)
 		);
 
@@ -128,23 +128,23 @@ final class Plugin {
 
 		$screens = new Screens( $this->core );
 		$this->core->menu()->add_submenu(
-			__( 'SMTP', 'iworksie-smtp' ),
-			__( 'SMTP', 'iworksie-smtp' ),
-			'iworksie-smtp',
+			__( 'SMTP', 'cokama-smtp' ),
+			__( 'SMTP', 'cokama-smtp' ),
+			'cokama-smtp',
 			array( $screens, 'render' )
 		);
 
 		$bridge = new SiteHealthBridge(
 			$this->core->checks(),
 			array( 'mailer_configured', 'secret_expiry', 'recent_failures' ),
-			'iWorks.ie SMTP'
+			'Cokama SMTP'
 		);
 		$bridge->hooks();
 
 		( new Actions() )->hooks();
 
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( IWIESM_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( COKAMA_SMTP_FILE ), array( $this, 'action_links' ) );
 	}
 
 	/**
@@ -154,11 +154,11 @@ final class Plugin {
 	 * @return void
 	 */
 	public function enqueue_assets( $hook ) {
-		if ( null === $this->core || false === strpos( (string) $hook, 'iworksie-smtp' ) ) {
+		if ( null === $this->core || false === strpos( (string) $hook, 'cokama-smtp' ) ) {
 			return;
 		}
-		wp_enqueue_script( 'iwiesm-admin', IWIESM_URL . 'assets/js/admin.js', array( 'iwiesm-iwt-core' ), IWIESM_VERSION, true );
-		wp_enqueue_style( 'iwiesm-admin', IWIESM_URL . 'assets/css/admin.css', array( 'iwiesm-iwt-core' ), IWIESM_VERSION );
+		wp_enqueue_script( 'cokama-smtp-admin', COKAMA_SMTP_URL . 'assets/js/admin.js', array( 'cokama-smtp-iwt-core' ), COKAMA_SMTP_VERSION, true );
+		wp_enqueue_style( 'cokama-smtp-admin', COKAMA_SMTP_URL . 'assets/css/admin.css', array( 'cokama-smtp-iwt-core' ), COKAMA_SMTP_VERSION );
 	}
 
 	/**
@@ -168,7 +168,7 @@ final class Plugin {
 	 * @return array<int|string,string>
 	 */
 	public function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=iworksie-smtp' ) ) . '">' . esc_html__( 'Settings', 'iworksie-smtp' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=cokama-smtp' ) ) . '">' . esc_html__( 'Settings', 'cokama-smtp' ) . '</a>' );
 		return $links;
 	}
 

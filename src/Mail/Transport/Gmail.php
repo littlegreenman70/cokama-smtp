@@ -2,13 +2,13 @@
 /**
  * Google Workspace / Gmail via the Gmail API.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Mail\Transport;
+namespace Cokama\SMTP\Mail\Transport;
 
-use IWorksIE\SMTP\Settings\Settings;
-use IWorksIE\SMTP\Support\Crypto;
+use Cokama\SMTP\Settings\Settings;
+use Cokama\SMTP\Support\Crypto;
 
 /**
  * OAuth 2.0 authorisation-code flow with a refresh token, and
@@ -16,7 +16,7 @@ use IWorksIE\SMTP\Support\Crypto;
  */
 final class Gmail implements Transport {
 
-	const TOKEN_TRANSIENT = 'iwiesm_google_token';
+	const TOKEN_TRANSIENT = 'cokama_smtp_google_token';
 
 	const SCOPES = 'openid email https://www.googleapis.com/auth/gmail.send';
 
@@ -51,7 +51,7 @@ final class Gmail implements Transport {
 	 * @return string
 	 */
 	public static function redirect_uri() {
-		return admin_url( 'admin.php?page=iworksie-smtp' );
+		return admin_url( 'admin.php?page=cokama-smtp' );
 	}
 
 	/**
@@ -142,7 +142,7 @@ final class Gmail implements Transport {
 	 */
 	public function send( $mime ) {
 		if ( ! self::is_configured() ) {
-			throw new TransportException( __( 'Google is selected but not connected. Click "Connect with Google" on the Setup tab.', 'iworksie-smtp' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( __( 'Google is selected but not connected. Click "Connect with Google" on the Setup tab.', 'cokama-smtp' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
 		}
 		$token    = $this->access_token();
 		$response = wp_remote_post(
@@ -274,7 +274,7 @@ final class Gmail implements Transport {
 	 */
 	private static function record_token_status( $ok, $message ) {
 		update_option(
-			'iwiesm_token_status',
+			'cokama_smtp_token_status',
 			array(
 				'mailer'  => 'google',
 				'ok'      => (bool) $ok,

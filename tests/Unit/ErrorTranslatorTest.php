@@ -2,15 +2,15 @@
 /**
  * Error translation.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Tests\Unit;
+namespace Cokama\SMTP\Tests\Unit;
 
-use IWorksIE\SMTP\Support\ErrorTranslator;
+use Cokama\SMTP\Support\ErrorTranslator;
 
 /**
- * @covers \IWorksIE\SMTP\Support\ErrorTranslator
+ * @covers \Cokama\SMTP\Support\ErrorTranslator
  */
 final class ErrorTranslatorTest extends UnitTestCase {
 

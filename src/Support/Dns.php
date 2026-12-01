@@ -2,10 +2,10 @@
 /**
  * DNS lookups and SPF / DMARC / DKIM analysis.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Support;
+namespace Cokama\SMTP\Support;
 
 /**
  * Thin wrapper over dns_get_record() (filterable for tests and for hosts that
@@ -26,7 +26,7 @@ final class Dns {
 		 * @param array<int,string>|null $records Records or null.
 		 * @param string                 $name    Host name.
 		 */
-		$pre = apply_filters( 'iwiesm_pre_dns_txt', null, $name );
+		$pre = apply_filters( 'cokama_smtp_pre_dns_txt', null, $name );
 		if ( is_array( $pre ) ) {
 			return array_values( array_map( 'strval', $pre ) );
 		}
@@ -55,7 +55,7 @@ final class Dns {
 	 * @return string|null
 	 */
 	public static function cname( $name ) {
-		$pre = apply_filters( 'iwiesm_pre_dns_cname', null, $name );
+		$pre = apply_filters( 'cokama_smtp_pre_dns_cname', null, $name );
 		if ( is_string( $pre ) ) {
 			return $pre;
 		}

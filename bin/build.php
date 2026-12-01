@@ -5,7 +5,7 @@
  * Assumes a full `composer install` (with dev) has already produced vendor-prefixed/
  * via Strauss. This script refreshes Strauss, builds the pot, then copies a clean tree.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
 $root = dirname( __DIR__ );
@@ -26,7 +26,7 @@ if ( 0 !== $code ) {
 	exit( $code );
 }
 
-$pot_cmd = 'wp i18n make-pot . languages/iworksie-smtp.pot --domain=iworksie-smtp --include=iworksie-smtp.php,uninstall.php,src,vendor-prefixed --exclude=vendor,build,tests,bin,.github,.wordpress-org 2>/dev/null';
+$pot_cmd = 'wp i18n make-pot . languages/cokama-smtp.pot --domain=cokama-smtp --include=cokama-smtp.php,uninstall.php,src,vendor-prefixed --exclude=vendor,build,tests,bin,.github,.wordpress-org 2>/dev/null';
 passthru( $pot_cmd, $pot_code );
 if ( 0 !== $pot_code ) {
 	fwrite( STDERR, "Warning: wp i18n make-pot failed (code {$pot_code}); continuing build.\n" );
@@ -45,8 +45,8 @@ if ( is_readable( $ignore_file ) ) {
 	}
 }
 
-$build_dir = $root . '/build/iworksie-smtp';
-$zip_path  = $root . '/build/iworksie-smtp.zip';
+$build_dir = $root . '/build/cokama-smtp';
+$zip_path  = $root . '/build/cokama-smtp.zip';
 
 if ( is_dir( $root . '/build' ) ) {
 	passthru( 'rm -rf ' . escapeshellarg( $root . '/build' ) );
@@ -96,7 +96,7 @@ foreach ( $zip_it as $file ) {
 		continue;
 	}
 	$path    = $file->getRealPath();
-	$rel_zip = 'iworksie-smtp/' . substr( $path, strlen( $build_dir ) + 1 );
+	$rel_zip = 'cokama-smtp/' . substr( $path, strlen( $build_dir ) + 1 );
 	$zip->addFile( $path, $rel_zip );
 }
 $zip->close();

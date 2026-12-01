@@ -2,16 +2,16 @@
 /**
  * Failed emails in the last 7 days.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Checks;
+namespace Cokama\SMTP\Checks;
 
-use IWorksIE\SMTP\Log\Logger;
-use IWorksIE\SMTP\Settings\Settings;
-use IWorksIE\SMTP\Support\ErrorTranslator;
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\Check;
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SMTP\Log\Logger;
+use Cokama\SMTP\Settings\Settings;
+use Cokama\SMTP\Support\ErrorTranslator;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\Check;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Reads the email log.
@@ -29,7 +29,7 @@ final class RecentFailuresCheck implements Check {
 	 * {@inheritDoc}
 	 */
 	public function label() {
-		return __( 'Recent failed emails', 'iworksie-smtp' );
+		return __( 'Recent failed emails', 'cokama-smtp' );
 	}
 
 	/**
@@ -46,7 +46,7 @@ final class RecentFailuresCheck implements Check {
 		if ( ! Settings::get( 'log_enabled' ) ) {
 			return Result::info(
 				$this->label(),
-				__( 'The email log is switched off, so we cannot tell whether emails have been failing.', 'iworksie-smtp' )
+				__( 'The email log is switched off, so we cannot tell whether emails have been failing.', 'cokama-smtp' )
 			);
 		}
 		$since  = time() - 7 * DAY_IN_SECONDS;
@@ -54,9 +54,9 @@ final class RecentFailuresCheck implements Check {
 		$sent   = Logger::count_since( 'sent', $since );
 		if ( 0 === $failed ) {
 			return Result::good(
-				__( 'No failed emails in the last 7 days', 'iworksie-smtp' ),
+				__( 'No failed emails in the last 7 days', 'cokama-smtp' ),
 				/* translators: %d: count */
-				sprintf( _n( '%d email sent successfully.', '%d emails sent successfully.', $sent, 'iworksie-smtp' ), $sent )
+				sprintf( _n( '%d email sent successfully.', '%d emails sent successfully.', $sent, 'cokama-smtp' ), $sent )
 			);
 		}
 		$last      = Logger::last_failure_since( $since );
@@ -65,7 +65,7 @@ final class RecentFailuresCheck implements Check {
 		$status    = $failed > $sent ? 'critical' : 'recommended';
 		$label     = sprintf(
 			/* translators: %d: count */
-			_n( '%d email failed in the last 7 days', '%d emails failed in the last 7 days', $failed, 'iworksie-smtp' ),
+			_n( '%d email failed in the last 7 days', '%d emails failed in the last 7 days', $failed, 'cokama-smtp' ),
 			$failed
 		);
 		$extra = array(
@@ -73,13 +73,13 @@ final class RecentFailuresCheck implements Check {
 			'fix'     => $explained['fix'],
 			'actions' => array(
 				array(
-					'label' => __( 'View failed emails', 'iworksie-smtp' ),
-					'url'   => admin_url( 'admin.php?page=iworksie-smtp&tab=log&status=failed' ),
+					'label' => __( 'View failed emails', 'cokama-smtp' ),
+					'url'   => admin_url( 'admin.php?page=cokama-smtp&tab=log&status=failed' ),
 				),
 			),
 		);
 		/* translators: 1: plain-English title, 2: raw error */
-		$description = sprintf( __( 'Most recent: %1$s (%2$s)', 'iworksie-smtp' ), $explained['title'], $raw );
+		$description = sprintf( __( 'Most recent: %1$s (%2$s)', 'cokama-smtp' ), $explained['title'], $raw );
 		return 'critical' === $status ? Result::critical( $label, $description, $extra ) : Result::recommended( $label, $description, $extra );
 	}
 }

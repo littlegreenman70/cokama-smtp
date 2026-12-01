@@ -2,10 +2,10 @@
 /**
  * Base unit test with common WordPress stubs.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Tests\Unit;
+namespace Cokama\SMTP\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;

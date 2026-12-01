@@ -2,16 +2,16 @@
 /**
  * Email log with a retention cap.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Log;
+namespace Cokama\SMTP\Log;
 
-use IWorksIE\SMTP\Mail\Router;
-use IWorksIE\SMTP\Settings\Settings;
+use Cokama\SMTP\Mail\Router;
+use Cokama\SMTP\Settings\Settings;
 
 /**
- * Records every wp_mail() outcome in {prefix}iwiesm_log.
+ * Records every wp_mail() outcome in {prefix}cokama_smtp_log.
  *
  * Message content is only kept when the admin opts in (it can contain
  * password-reset links). Old rows are pruned daily by age and count so the
@@ -20,8 +20,8 @@ use IWorksIE\SMTP\Settings\Settings;
 final class Logger {
 
 	const DB_VERSION        = '1';
-	const DB_VERSION_OPTION = 'iwiesm_db_version';
-	const CRON_HOOK         = 'iwiesm_daily';
+	const DB_VERSION_OPTION = 'cokama_smtp_db_version';
+	const CRON_HOOK         = 'cokama_smtp_daily';
 
 	/**
 	 * True while resending, so the resend is logged as new row but
@@ -38,7 +38,7 @@ final class Logger {
 	 */
 	public static function table() {
 		global $wpdb;
-		return $wpdb->prefix . 'iwiesm_log';
+		return $wpdb->prefix . 'cokama_smtp_log';
 	}
 
 	/**
@@ -125,7 +125,7 @@ final class Logger {
 		$data = is_array( $data ) ? $data : array();
 		$this->insert( 'failed', $data, $error->get_error_message() );
 		update_option(
-			'iwiesm_last_failure',
+			'cokama_smtp_last_failure',
 			array(
 				'time'    => time(),
 				'mailer'  => Router::last_mailer(),

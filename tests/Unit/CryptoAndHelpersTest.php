@@ -2,19 +2,19 @@
 /**
  * Encryption round trip, ID token parsing, SMTP transcript redaction.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Tests\Unit;
+namespace Cokama\SMTP\Tests\Unit;
 
-use IWorksIE\SMTP\Mail\Router;
-use IWorksIE\SMTP\Mail\Transport\Gmail;
-use IWorksIE\SMTP\Support\Crypto;
+use Cokama\SMTP\Mail\Router;
+use Cokama\SMTP\Mail\Transport\Gmail;
+use Cokama\SMTP\Support\Crypto;
 
 /**
- * @covers \IWorksIE\SMTP\Support\Crypto
- * @covers \IWorksIE\SMTP\Mail\Transport\Gmail::email_from_id_token
- * @covers \IWorksIE\SMTP\Mail\Router::redact
+ * @covers \Cokama\SMTP\Support\Crypto
+ * @covers \Cokama\SMTP\Mail\Transport\Gmail::email_from_id_token
+ * @covers \Cokama\SMTP\Mail\Router::redact
  */
 final class CryptoAndHelpersTest extends UnitTestCase {
 

@@ -2,10 +2,10 @@
 /**
  * Transport failure.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Mail\Transport;
+namespace Cokama\SMTP\Mail\Transport;
 
 /**
  * Carries the provider's raw error text (translated for display elsewhere).

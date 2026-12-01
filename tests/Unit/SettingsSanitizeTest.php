@@ -2,15 +2,15 @@
 /**
  * Settings sanitising.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Tests\Unit;
+namespace Cokama\SMTP\Tests\Unit;
 
-use IWorksIE\SMTP\Settings\Settings;
+use Cokama\SMTP\Settings\Settings;
 
 /**
- * @covers \IWorksIE\SMTP\Settings\Settings
+ * @covers \Cokama\SMTP\Settings\Settings
  */
 final class SettingsSanitizeTest extends UnitTestCase {
 

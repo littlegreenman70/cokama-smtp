@@ -1,23 +1,23 @@
-# iWorks.ie SMTP
+# Cokama SMTP
 
-Free WordPress plugin: send email through **Microsoft 365 (Graph API)**, **Google (Gmail API)** or **any SMTP server**, with plain-English errors, SPF/DKIM/DMARC diagnostics, a size-capped email log and failure alerts. Part of the iWorks Tools suite; shares the `iworksie/tools-core` library (bundled with Strauss).
+Free WordPress plugin: send email through **Microsoft 365 (Graph API)**, **Google (Gmail API)** or **any SMTP server**, with plain-English errors, SPF/DKIM/DMARC diagnostics, a size-capped email log and failure alerts. Part of the Cokama Tools suite; shares the `cokama/tools-core` library (bundled with Strauss).
 
-- Slug / text domain: `iworksie-smtp`
-- Namespace: `IWorksIE\SMTP` · prefix `iwiesm_` / `IWIESM_`
+- Slug / text domain: `cokama-smtp`
+- Namespace: `Cokama\SMTP` · prefix `cokama_smtp_` / `COKAMA_SMTP_`
 - Requires WordPress 6.5+, PHP 7.4+
 
 ## Development
 
-Clone next to `iworks-tools-core` (the Composer path repository) or let Composer use the GitHub VCS repository:
+Clone next to `cokama-tools-core` (the Composer path repository) or let Composer use the GitHub VCS repository:
 
 ```bash
 composer install          # also runs Strauss into vendor-prefixed/
 composer lint             # PHPCS: WordPress standard + PHPCompatibilityWP 7.4+
 composer analyse          # PHPStan level 6
 composer test:unit
-bash bin/install-wp-tests.sh iworks_tests_sm root '' 127.0.0.1 latest
+bash bin/install-wp-tests.sh cokama_tests_sm root '' 127.0.0.1 latest
 composer test:integration
-composer build            # build/iworksie-smtp.zip
+composer build            # build/cokama-smtp.zip
 ```
 
 ## How sending works
@@ -34,11 +34,11 @@ WordPress builds the message as normal; for the API mailers only the final deliv
 
 | Constant | Purpose |
 |---|---|
-| `IWIESM_SMTP_PASSWORD` | SMTP password / API key |
-| `IWIESM_MS_CLIENT_SECRET` | Microsoft client secret |
-| `IWIESM_GOOGLE_CLIENT_SECRET` | Google client secret |
-| `IWIESM_ENCRYPTION_KEY` | Key for secrets stored in the database (otherwise derived from the salts) |
+| `COKAMA_SMTP_SMTP_PASSWORD` | SMTP password / API key |
+| `COKAMA_SMTP_MS_CLIENT_SECRET` | Microsoft client secret |
+| `COKAMA_SMTP_GOOGLE_CLIENT_SECRET` | Google client secret |
+| `COKAMA_SMTP_ENCRYPTION_KEY` | Key for secrets stored in the database (otherwise derived from the salts) |
 
 ## Hooks
 
-- `iwiesm_pre_dns_txt`, `iwiesm_pre_dns_cname`: short-circuit DNS lookups used by Diagnostics.
+- `cokama_smtp_pre_dns_txt`, `cokama_smtp_pre_dns_cname`: short-circuit DNS lookups used by Diagnostics.

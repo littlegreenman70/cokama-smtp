@@ -2,15 +2,15 @@
 /**
  * Diagnostics checks, admin wiring and uninstall.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Tests\Integration;
+namespace Cokama\SMTP\Tests\Integration;
 
-use IWorksIE\SMTP\Checks\SecretExpiryCheck;
-use IWorksIE\SMTP\Log\Logger;
-use IWorksIE\SMTP\Plugin;
-use IWorksIE\SMTP\Settings\Settings;
+use Cokama\SMTP\Checks\SecretExpiryCheck;
+use Cokama\SMTP\Log\Logger;
+use Cokama\SMTP\Plugin;
+use Cokama\SMTP\Settings\Settings;
 use WP_UnitTestCase;
 
 /**
@@ -30,14 +30,14 @@ final class ChecksAndLifecycleTest extends WP_UnitTestCase {
 		delete_option( Settings::OPTION );
 		Settings::flush();
 		$this->dns = array();
-		add_filter( 'iwiesm_pre_dns_txt', array( $this, 'fake_txt' ), 10, 2 );
-		add_filter( 'iwiesm_pre_dns_cname', array( $this, 'fake_cname' ), 10, 2 );
+		add_filter( 'cokama_smtp_pre_dns_txt', array( $this, 'fake_txt' ), 10, 2 );
+		add_filter( 'cokama_smtp_pre_dns_cname', array( $this, 'fake_cname' ), 10, 2 );
 		Plugin::instance()->boot();
 	}
 
 	public function tear_down() {
-		remove_filter( 'iwiesm_pre_dns_txt', array( $this, 'fake_txt' ), 10 );
-		remove_filter( 'iwiesm_pre_dns_cname', array( $this, 'fake_cname' ), 10 );
+		remove_filter( 'cokama_smtp_pre_dns_txt', array( $this, 'fake_txt' ), 10 );
+		remove_filter( 'cokama_smtp_pre_dns_cname', array( $this, 'fake_cname' ), 10 );
 		delete_option( Settings::OPTION );
 		Settings::flush();
 		parent::tear_down();
@@ -138,7 +138,7 @@ final class ChecksAndLifecycleTest extends WP_UnitTestCase {
 	}
 
 	public function test_unreadable_secret_is_flagged() {
-		Settings::update( array( 'smtp_password' => 'iwie1:' . base64_encode( str_repeat( 'x', 60 ) ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+		Settings::update( array( 'smtp_password' => 'cokama1:' . base64_encode( str_repeat( 'x', 60 ) ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 		$this->assertTrue( Settings::secret_unreadable( 'smtp_password' ) );
 		$this->assertSame( 'critical', $this->run_check( 'stored_credentials' )['status'] );
 	}
@@ -154,32 +154,32 @@ final class ChecksAndLifecycleTest extends WP_UnitTestCase {
 		}
 	}
 
-	public function test_submenu_registered_under_iworks_tools() {
+	public function test_submenu_registered_under_cokama_tools() {
 		global $submenu;
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		if ( is_multisite() ) {
 			grant_super_admin( get_current_user_id() );
 		}
 		do_action( 'admin_menu' );
-		$slugs = isset( $submenu['iworks-tools'] ) ? wp_list_pluck( $submenu['iworks-tools'], 2 ) : array();
-		$this->assertContains( 'iworksie-smtp', $slugs );
+		$slugs = isset( $submenu['cokama-tools'] ) ? wp_list_pluck( $submenu['cokama-tools'], 2 ) : array();
+		$this->assertContains( 'cokama-smtp', $slugs );
 	}
 
 	public function test_uninstall_removes_everything() {
 		global $wpdb;
 		Logger::install();
 		Settings::update( array( 'mailer' => 'smtp' ) );
-		set_transient( 'iwiesm_ms_token', 'x', 60 );
-		update_option( 'iwiesm_last_failure', array( 'time' => time() ) );
+		set_transient( 'cokama_smtp_ms_token', 'x', 60 );
+		update_option( 'cokama_smtp_last_failure', array( 'time' => time() ) );
 
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'iworksie-smtp/iworksie-smtp.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'cokama-smtp/cokama-smtp.php' );
 		}
 		include dirname( __DIR__, 2 ) . '/uninstall.php';
 
 		$this->assertFalse( get_option( Settings::OPTION ) );
-		$this->assertFalse( get_option( 'iwiesm_last_failure' ) );
-		$this->assertFalse( get_transient( 'iwiesm_ms_token' ) );
+		$this->assertFalse( get_option( 'cokama_smtp_last_failure' ) );
+		$this->assertFalse( get_transient( 'cokama_smtp_ms_token' ) );
 		$this->assertNull( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', Logger::table() ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		Logger::install();
 	}

@@ -2,14 +2,14 @@
 /**
  * WP-CLI commands.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Cli;
+namespace Cokama\SMTP\Cli;
 
-use IWorksIE\SMTP\Mail\Router;
-use IWorksIE\SMTP\Settings\Settings;
-use IWorksIE\SMTP\Support\ErrorTranslator;
+use Cokama\SMTP\Mail\Router;
+use Cokama\SMTP\Settings\Settings;
+use Cokama\SMTP\Support\ErrorTranslator;
 
 /**
  * Send a test email and show the current configuration from the command line.
@@ -23,7 +23,7 @@ final class Command {
 	 */
 	public static function register() {
 		if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( '\WP_CLI' ) ) {
-			\WP_CLI::add_command( 'iworksie-smtp', __CLASS__ );
+			\WP_CLI::add_command( 'cokama-smtp', __CLASS__ );
 		}
 	}
 
@@ -37,7 +37,7 @@ final class Command {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp iworksie-smtp test you@example.com
+	 *     wp cokama-smtp test you@example.com
 	 *
 	 * @param array<int,string>    $args       Positional.
 	 * @param array<string,string> $assoc_args Named.
@@ -56,7 +56,7 @@ final class Command {
 			}
 		};
 		add_action( 'wp_mail_failed', $capture );
-		$sent = wp_mail( $to, 'Test email from ' . wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ), 'This test email was sent by iWorks.ie SMTP from WP-CLI.' );
+		$sent = wp_mail( $to, 'Test email from ' . wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ), 'This test email was sent by Cokama SMTP from WP-CLI.' );
 		remove_action( 'wp_mail_failed', $capture );
 
 		if ( $sent ) {

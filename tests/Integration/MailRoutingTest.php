@@ -2,16 +2,16 @@
 /**
  * End-to-end routing through wp_mail() with mocked HTTP.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Tests\Integration;
+namespace Cokama\SMTP\Tests\Integration;
 
-use IWorksIE\SMTP\Log\Logger;
-use IWorksIE\SMTP\Mail\Catcher;
-use IWorksIE\SMTP\Mail\Transport\Gmail;
-use IWorksIE\SMTP\Mail\Transport\MicrosoftGraph;
-use IWorksIE\SMTP\Settings\Settings;
+use Cokama\SMTP\Log\Logger;
+use Cokama\SMTP\Mail\Catcher;
+use Cokama\SMTP\Mail\Transport\Gmail;
+use Cokama\SMTP\Mail\Transport\MicrosoftGraph;
+use Cokama\SMTP\Settings\Settings;
 use WP_UnitTestCase;
 
 /**
@@ -144,7 +144,7 @@ final class MailRoutingTest extends WP_UnitTestCase {
 			'body' => '',
 		);
 
-		$file = wp_tempnam( 'iwiesm-attach' );
+		$file = wp_tempnam( 'cokama-smtp-attach' );
 		file_put_contents( $file, 'attachment-body' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 
 		$sent = wp_mail(
@@ -224,7 +224,7 @@ final class MailRoutingTest extends WP_UnitTestCase {
 		$log = Logger::query( 'failed', 1, 10 );
 		$this->assertSame( 1, $log['total'] );
 		$this->assertStringContainsString( 'AADSTS7000215', (string) $log['rows'][0]['error'] );
-		$last = get_option( 'iwiesm_last_failure' );
+		$last = get_option( 'cokama_smtp_last_failure' );
 		$this->assertSame( 'microsoft', $last['mailer'] );
 	}
 

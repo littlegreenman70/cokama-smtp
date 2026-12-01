@@ -2,15 +2,15 @@
 /**
  * Is the From address one the mail service will accept and receivers trust?
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Checks;
+namespace Cokama\SMTP\Checks;
 
-use IWorksIE\SMTP\Settings\Settings;
-use IWorksIE\SMTP\Support\Dns;
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\Check;
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SMTP\Settings\Settings;
+use Cokama\SMTP\Support\Dns;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\Check;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * From address present, valid, matches the account, not a free mailbox.
@@ -36,7 +36,7 @@ final class FromAddressCheck implements Check {
 	 * {@inheritDoc}
 	 */
 	public function label() {
-		return __( 'From address', 'iworksie-smtp' );
+		return __( 'From address', 'cokama-smtp' );
 	}
 
 	/**
@@ -54,19 +54,19 @@ final class FromAddressCheck implements Check {
 		$from    = Settings::from_email();
 		$actions = array(
 			array(
-				'label' => __( 'Open Setup', 'iworksie-smtp' ),
-				'url'   => admin_url( 'admin.php?page=iworksie-smtp&tab=setup' ),
+				'label' => __( 'Open Setup', 'cokama-smtp' ),
+				'url'   => admin_url( 'admin.php?page=cokama-smtp&tab=setup' ),
 			),
 		);
 
 		if ( '' === $from ) {
 			$site = Dns::domain_of( 'x@' . (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
 			return Result::recommended(
-				__( 'No From address is set', 'iworksie-smtp' ),
+				__( 'No From address is set', 'cokama-smtp' ),
 				/* translators: %s: example address */
-				sprintf( __( 'WordPress will send from its default address (%s), which usually does not exist and is not allowed by your mail service.', 'iworksie-smtp' ), 'wordpress@' . preg_replace( '/^www\./', '', $site ) ),
+				sprintf( __( 'WordPress will send from its default address (%s), which usually does not exist and is not allowed by your mail service.', 'cokama-smtp' ), 'wordpress@' . preg_replace( '/^www\./', '', $site ) ),
 				array(
-					'fix'     => __( 'Enter a real address on your own domain, for example hello@yourdomain.com, on the Setup tab.', 'iworksie-smtp' ),
+					'fix'     => __( 'Enter a real address on your own domain, for example hello@yourdomain.com, on the Setup tab.', 'cokama-smtp' ),
 					'actions' => $actions,
 				)
 			);
@@ -76,10 +76,10 @@ final class FromAddressCheck implements Check {
 		if ( 'google' !== $mailer && in_array( $domain, self::FREE_DOMAINS, true ) ) {
 			return Result::critical(
 				/* translators: %s: domain */
-				sprintf( __( 'Sending from a free %s address', 'iworksie-smtp' ), $domain ),
-				__( 'Free mailbox providers publish strict DMARC policies, so email claiming to be from their domain but sent from somewhere else is rejected or sent to spam.', 'iworksie-smtp' ),
+				sprintf( __( 'Sending from a free %s address', 'cokama-smtp' ), $domain ),
+				__( 'Free mailbox providers publish strict DMARC policies, so email claiming to be from their domain but sent from somewhere else is rejected or sent to spam.', 'cokama-smtp' ),
 				array(
-					'fix'     => __( 'Use an address on your own domain. If you really want to send from a Gmail address, choose the Google mailer and connect that account.', 'iworksie-smtp' ),
+					'fix'     => __( 'Use an address on your own domain. If you really want to send from a Gmail address, choose the Google mailer and connect that account.', 'cokama-smtp' ),
 					'actions' => $actions,
 				)
 			);
@@ -89,11 +89,11 @@ final class FromAddressCheck implements Check {
 			$account = (string) Settings::get( 'google_email' );
 			if ( '' !== $account && strtolower( $account ) !== strtolower( $from ) ) {
 				return Result::recommended(
-					__( 'From address differs from the connected Google account', 'iworksie-smtp' ),
+					__( 'From address differs from the connected Google account', 'cokama-smtp' ),
 					/* translators: 1: from address, 2: Google account */
-					sprintf( __( 'Emails are set to come from %1$s but are sent through %2$s. Gmail replaces the From address with the account address unless %1$s is added as a "Send mail as" alias.', 'iworksie-smtp' ), $from, $account ),
+					sprintf( __( 'Emails are set to come from %1$s but are sent through %2$s. Gmail replaces the From address with the account address unless %1$s is added as a "Send mail as" alias.', 'cokama-smtp' ), $from, $account ),
 					array(
-						'fix'     => __( 'In Gmail settings → Accounts → "Send mail as", add the From address, or change the From address to the connected account.', 'iworksie-smtp' ),
+						'fix'     => __( 'In Gmail settings → Accounts → "Send mail as", add the From address, or change the From address to the connected account.', 'cokama-smtp' ),
 						'actions' => $actions,
 					)
 				);
@@ -104,11 +104,11 @@ final class FromAddressCheck implements Check {
 			$user = (string) Settings::get( 'smtp_username' );
 			if ( is_email( $user ) && Dns::domain_of( $user ) !== $domain ) {
 				return Result::recommended(
-					__( 'From address is on a different domain from the SMTP login', 'iworksie-smtp' ),
+					__( 'From address is on a different domain from the SMTP login', 'cokama-smtp' ),
 					/* translators: 1: from, 2: username */
-					sprintf( __( 'You sign in as %2$s but send from %1$s. Many providers reject this or rewrite the From address.', 'iworksie-smtp' ), $from, $user ),
+					sprintf( __( 'You sign in as %2$s but send from %1$s. Many providers reject this or rewrite the From address.', 'cokama-smtp' ), $from, $user ),
 					array(
-						'fix'     => __( 'Send from the address you sign in with, or confirm with your provider that the From domain is verified for your account.', 'iworksie-smtp' ),
+						'fix'     => __( 'Send from the address you sign in with, or confirm with your provider that the From domain is verified for your account.', 'cokama-smtp' ),
 						'actions' => $actions,
 					)
 				);
@@ -117,11 +117,11 @@ final class FromAddressCheck implements Check {
 
 		if ( ! Settings::get( 'force_from_email' ) && 'microsoft' !== $mailer ) {
 			return Result::recommended(
-				__( 'Other plugins can change the From address', 'iworksie-smtp' ),
+				__( 'Other plugins can change the From address', 'cokama-smtp' ),
 				/* translators: %s: from address */
-				sprintf( __( 'Your From address is %s, but "Force From address" is off, so a form or shop plugin can send from a different address that your mail service may reject.', 'iworksie-smtp' ), $from ),
+				sprintf( __( 'Your From address is %s, but "Force From address" is off, so a form or shop plugin can send from a different address that your mail service may reject.', 'cokama-smtp' ), $from ),
 				array(
-					'fix'     => __( 'Switch on "Force From address" unless you know you need plugins to set their own. Replies still go to the Reply-To they set.', 'iworksie-smtp' ),
+					'fix'     => __( 'Switch on "Force From address" unless you know you need plugins to set their own. Replies still go to the Reply-To they set.', 'cokama-smtp' ),
 					'actions' => $actions,
 				)
 			);
@@ -129,8 +129,8 @@ final class FromAddressCheck implements Check {
 
 		return Result::good(
 			/* translators: %s: from address */
-			sprintf( __( 'Sending from %s', 'iworksie-smtp' ), $from ),
-			__( 'The From address is on your own domain and matches how you send.', 'iworksie-smtp' )
+			sprintf( __( 'Sending from %s', 'cokama-smtp' ), $from ),
+			__( 'The From address is on your own domain and matches how you send.', 'cokama-smtp' )
 		);
 	}
 }

@@ -1,10 +1,10 @@
-=== iWorks.ie SMTP ===
+=== Cokama SMTP ===
 Contributors: littlegreenman
 Tags: smtp, email, microsoft 365, gmail, email log
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.19
+Stable tag: 1.2.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,15 +47,15 @@ If sending fails, you get one email an hour at most, sent with the server's own 
 
 = Privacy =
 
-Emails go straight from your server to Microsoft, Google or your SMTP provider. Nothing passes through iWorks. No tracking, no analytics. Passwords and secrets are encrypted in the database, or you can define them in wp-config.php instead.
+Emails go straight from your server to Microsoft, Google or your SMTP provider. Nothing passes through iWorks Ireland. No tracking, no analytics. Passwords and secrets are encrypted in the database, or you can define them in wp-config.php instead.
 
-Need a custom plugin? iWorks builds them: https://www.iworks.ie
+Need a custom plugin? iWorks Ireland builds them: https://www.iworks.ie
 
 == Installation ==
 
-1. Upload the `iworksie-smtp` folder to `/wp-content/plugins/`, or install the zip via Plugins → Add New.
+1. Upload the `cokama-smtp` folder to `/wp-content/plugins/`, or install the zip via Plugins → Add New.
 2. Activate the plugin.
-3. Open **iWorks Tools → SMTP**, choose how to send, follow the guide for your provider, and save.
+3. Open **Cokama Tools → SMTP**, choose how to send, follow the guide for your provider, and save.
 4. Use **Send a test**, then **Diagnostics**.
 
 == Frequently Asked Questions ==
@@ -76,11 +76,11 @@ Your Google Cloud app is still in "Testing". Google disconnects testing apps aft
 
 Yes. Add any of these to wp-config.php and the field is locked on the Setup tab:
 
-`define( 'IWIESM_SMTP_PASSWORD', '...' );`
-`define( 'IWIESM_MS_CLIENT_SECRET', '...' );`
-`define( 'IWIESM_GOOGLE_CLIENT_SECRET', '...' );`
+`define( 'COKAMA_SMTP_SMTP_PASSWORD', '...' );`
+`define( 'COKAMA_SMTP_MS_CLIENT_SECRET', '...' );`
+`define( 'COKAMA_SMTP_GOOGLE_CLIENT_SECRET', '...' );`
 
-Values saved in the database are encrypted with a key derived from your site's security salts. If a security plugin rotates your salts, saved secrets can no longer be read; Diagnostics tells you, and you re-enter them. To avoid that, define your own key: `define( 'IWIESM_ENCRYPTION_KEY', 'a long random string' );`
+Values saved in the database are encrypted with a key derived from your site's security salts. If a security plugin rotates your salts, saved secrets can no longer be read; Diagnostics tells you, and you re-enter them. To avoid that, define your own key: `define( 'COKAMA_SMTP_ENCRYPTION_KEY', 'a long random string' );`
 
 = Does it work with my contact form / shop plugin? =
 
@@ -92,7 +92,7 @@ Only run one. Diagnostics warns you if another email plugin is active.
 
 = Is there a WP-CLI command? =
 
-`wp iworksie-smtp test you@example.com` sends a test email and explains any error. `wp iworksie-smtp status` shows the active mailer.
+`wp cokama-smtp test you@example.com` sends a test email and explains any error. `wp cokama-smtp status` shows the active mailer.
 
 = What is removed when I delete the plugin? =
 
@@ -117,10 +117,13 @@ Diagnostics also makes DNS lookups for your From domain's SPF, DKIM and DMARC re
 
 == Changelog ==
 
+= 1.2.20 =
+* Renamed to Cokama SMTP. Improved file path handling and output escaping.
+
 = 1.2.19 =
 
 * Version set to 1.2.19 for wordpress.org submission.
 * Use singular/plural forms for the email-log retention description.
 * First release: Microsoft 365 (Graph API), Google (Gmail API) and SMTP mailers, plain-English errors, diagnostics, size-capped email log with resend, failure and secret-expiry alerts, WP-CLI commands.
 
-More free plugins and help from iWorks: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/

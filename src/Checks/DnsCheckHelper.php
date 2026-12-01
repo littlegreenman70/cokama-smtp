@@ -2,12 +2,12 @@
 /**
  * Shared results for DNS checks.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Checks;
+namespace Cokama\SMTP\Checks;
 
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Common "cannot check" results.
@@ -23,7 +23,7 @@ final class DnsCheckHelper {
 	public static function no_domain( $label ) {
 		return Result::info(
 			$label,
-			__( 'Set a From address on the Setup tab so we know which domain to check.', 'iworksie-smtp' )
+			__( 'Set a From address on the Setup tab so we know which domain to check.', 'cokama-smtp' )
 		);
 	}
 
@@ -36,7 +36,7 @@ final class DnsCheckHelper {
 	public static function dns_unavailable( $label ) {
 		return Result::info(
 			$label,
-			__( 'This server does not allow DNS lookups from PHP (dns_get_record is disabled), so this could not be checked here. Use an online tool such as MXToolbox to check it.', 'iworksie-smtp' )
+			__( 'This server does not allow DNS lookups from PHP (dns_get_record is disabled), so this could not be checked here. Use an online tool such as MXToolbox to check it.', 'cokama-smtp' )
 		);
 	}
 }

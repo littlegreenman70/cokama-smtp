@@ -2,20 +2,20 @@
 /**
  * Can we sign in to the mail service right now?
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
 // phpcs:disable WordPress.NamingConventions.ValidVariableName -- PHPMailer's own property names.
 
-namespace IWorksIE\SMTP\Checks;
+namespace Cokama\SMTP\Checks;
 
-use IWorksIE\SMTP\Mail\Transport\Gmail;
-use IWorksIE\SMTP\Mail\Transport\MicrosoftGraph;
-use IWorksIE\SMTP\Mail\Transport\TransportException;
-use IWorksIE\SMTP\Settings\Settings;
-use IWorksIE\SMTP\Support\ErrorTranslator;
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\Check;
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SMTP\Mail\Transport\Gmail;
+use Cokama\SMTP\Mail\Transport\MicrosoftGraph;
+use Cokama\SMTP\Mail\Transport\TransportException;
+use Cokama\SMTP\Settings\Settings;
+use Cokama\SMTP\Support\ErrorTranslator;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\Check;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Live sign-in test without sending an email: token request for the APIs,
@@ -35,7 +35,7 @@ final class ConnectionCheck implements Check {
 	 * {@inheritDoc}
 	 */
 	public function label() {
-		return __( 'Sign-in to the mail service', 'iworksie-smtp' );
+		return __( 'Sign-in to the mail service', 'cokama-smtp' );
 	}
 
 	/**
@@ -57,8 +57,8 @@ final class ConnectionCheck implements Check {
 				}
 				( new MicrosoftGraph() )->access_token( true );
 				return Result::good(
-					__( 'Signed in to Microsoft 365', 'iworksie-smtp' ),
-					__( 'Microsoft accepted the tenant ID, client ID and client secret. If test emails still fail, the problem is the Mail.Send permission or the mailbox; send a test email to see the exact reason.', 'iworksie-smtp' )
+					__( 'Signed in to Microsoft 365', 'cokama-smtp' ),
+					__( 'Microsoft accepted the tenant ID, client ID and client secret. If test emails still fail, the problem is the Mail.Send permission or the mailbox; send a test email to see the exact reason.', 'cokama-smtp' )
 				);
 			}
 			if ( 'google' === $mailer ) {
@@ -68,8 +68,8 @@ final class ConnectionCheck implements Check {
 				( new Gmail() )->access_token( true );
 				return Result::good(
 					/* translators: %s: Google account email */
-					sprintf( __( 'Connected to Google as %s', 'iworksie-smtp' ), (string) Settings::get( 'google_email' ) ),
-					__( 'Google accepted the saved connection and issued a fresh access token.', 'iworksie-smtp' )
+					sprintf( __( 'Connected to Google as %s', 'cokama-smtp' ), (string) Settings::get( 'google_email' ) ),
+					__( 'Google accepted the saved connection and issued a fresh access token.', 'cokama-smtp' )
 				);
 			}
 			if ( 'smtp' === $mailer ) {
@@ -135,11 +135,11 @@ final class ConnectionCheck implements Check {
 
 		return Result::good(
 			/* translators: 1: host, 2: port */
-			sprintf( __( 'Connected to %1$s on port %2$d', 'iworksie-smtp' ), $host, $port ),
+			sprintf( __( 'Connected to %1$s on port %2$d', 'cokama-smtp' ), $host, $port ),
 			$tls
-				? ( Settings::get( 'smtp_auth' ) ? __( 'The connection is encrypted and the username and password were accepted.', 'iworksie-smtp' ) : __( 'The connection is encrypted. No sign-in is configured.', 'iworksie-smtp' ) )
-				: __( 'Connected, but the connection is not encrypted. Passwords and emails travel in plain text.', 'iworksie-smtp' ),
-			$tls ? array() : array( 'fix' => __( 'Choose TLS (port 587) or SSL (port 465) if your provider supports it.', 'iworksie-smtp' ) )
+				? ( Settings::get( 'smtp_auth' ) ? __( 'The connection is encrypted and the username and password were accepted.', 'cokama-smtp' ) : __( 'The connection is encrypted. No sign-in is configured.', 'cokama-smtp' ) )
+				: __( 'Connected, but the connection is not encrypted. Passwords and emails travel in plain text.', 'cokama-smtp' ),
+			$tls ? array() : array( 'fix' => __( 'Choose TLS (port 587) or SSL (port 465) if your provider supports it.', 'cokama-smtp' ) )
 		);
 	}
 
@@ -172,15 +172,15 @@ final class ConnectionCheck implements Check {
 			$explained['title'],
 			$explained['explain'] . ' ' . sprintf(
 				/* translators: %s: raw error */
-				__( 'Technical message: %s', 'iworksie-smtp' ),
+				__( 'Technical message: %s', 'cokama-smtp' ),
 				$raw
 			),
 			array(
 				'fix'     => $explained['fix'],
 				'actions' => array(
 					array(
-						'label' => __( 'Open Setup', 'iworksie-smtp' ),
-						'url'   => admin_url( 'admin.php?page=iworksie-smtp&tab=setup' ),
+						'label' => __( 'Open Setup', 'cokama-smtp' ),
+						'url'   => admin_url( 'admin.php?page=cokama-smtp&tab=setup' ),
 					),
 				),
 			)
@@ -194,8 +194,8 @@ final class ConnectionCheck implements Check {
 	 */
 	private function skipped() {
 		return Result::info(
-			__( 'Sign-in not tested', 'iworksie-smtp' ),
-			__( 'Finish the Setup tab first; this check then signs in to your mail service without sending anything.', 'iworksie-smtp' )
+			__( 'Sign-in not tested', 'cokama-smtp' ),
+			__( 'Finish the Setup tab first; this check then signs in to your mail service without sending anything.', 'cokama-smtp' )
 		);
 	}
 }

@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
-<ruleset name="iWorks.ie SMTP">
-	<description>WordPress Coding Standards for iworksie-smtp.</description>
+<ruleset name="Cokama SMTP">
+	<description>WordPress Coding Standards for cokama-smtp.</description>
 
-	<file>iworksie-smtp.php</file>
+	<file>cokama-smtp.php</file>
 	<file>uninstall.php</file>
 	<file>src</file>
 
@@ -26,14 +26,22 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="IWorksIE"/>
-				<element value="iwiesm"/>
-				<element value="IWIESM"/>
-				<element value="iworks_tools"/>
+				<element value="Cokama"/>
+				<element value="cokama_smtp"/>
+				<element value="COKAMA_SMTP"/>
+				<element value="cokama_tools"/>
 			</property>
 		</properties>
 	</rule>
 
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="cokama-smtp"/>
+			</property>
+		</properties>
+	</rule>
 	<rule ref="PHPCompatibilityWP"/>
 	<config name="testVersion" value="7.4-"/>
 	<config name="minimum_supported_wp_version" value="6.5"/>

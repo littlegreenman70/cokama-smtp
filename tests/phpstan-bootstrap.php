@@ -2,7 +2,7 @@
 /**
  * PHPStan bootstrap stubs.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,25 +11,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! defined( 'WPINC' ) ) {
 	define( 'WPINC', 'wp-includes' );
 }
-if ( ! defined( 'IWIESM_VERSION' ) ) {
-	define( 'IWIESM_VERSION', '1.2.19' );
+if ( ! defined( 'COKAMA_SMTP_VERSION' ) ) {
+	define( 'COKAMA_SMTP_VERSION', '1.2.20' );
 }
-if ( ! defined( 'IWIESM_FILE' ) ) {
-	define( 'IWIESM_FILE', '/tmp/iworksie-smtp/iworksie-smtp.php' );
+if ( ! defined( 'COKAMA_SMTP_FILE' ) ) {
+	define( 'COKAMA_SMTP_FILE', '/tmp/cokama-smtp/cokama-smtp.php' );
 }
-if ( ! defined( 'IWIESM_PATH' ) ) {
-	define( 'IWIESM_PATH', '/tmp/iworksie-smtp/' );
+if ( ! defined( 'COKAMA_SMTP_PATH' ) ) {
+	define( 'COKAMA_SMTP_PATH', '/tmp/cokama-smtp/' );
 }
-if ( ! defined( 'IWIESM_URL' ) ) {
-	define( 'IWIESM_URL', 'https://example.com/wp-content/plugins/iworksie-smtp/' );
+if ( ! defined( 'COKAMA_SMTP_URL' ) ) {
+	define( 'COKAMA_SMTP_URL', 'https://example.com/wp-content/plugins/cokama-smtp/' );
 }
-if ( ! defined( 'IWIESM_MIN_PHP' ) ) {
-	define( 'IWIESM_MIN_PHP', '7.4' );
+if ( ! defined( 'COKAMA_SMTP_MIN_PHP' ) ) {
+	define( 'COKAMA_SMTP_MIN_PHP', '7.4' );
 }
-if ( ! defined( 'IWIESM_MIN_WP' ) ) {
-	define( 'IWIESM_MIN_WP', '6.5' );
+if ( ! defined( 'COKAMA_SMTP_MIN_WP' ) ) {
+	define( 'COKAMA_SMTP_MIN_WP', '6.5' );
 }
 
-if ( ! class_exists( '\IWorksIE\SMTP\Vendor\IWorksIE\Core\Core' ) && is_readable( dirname( __DIR__ ) . '/vendor-prefixed/autoload.php' ) ) {
+if ( ! class_exists( '\Cokama\SMTP\Vendor\Cokama\Core\Core' ) && is_readable( dirname( __DIR__ ) . '/vendor-prefixed/autoload.php' ) ) {
 	require_once dirname( __DIR__ ) . '/vendor-prefixed/autoload.php';
 }

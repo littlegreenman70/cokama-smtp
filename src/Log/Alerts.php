@@ -2,14 +2,14 @@
 /**
  * Failure and expiry alerts.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Log;
+namespace Cokama\SMTP\Log;
 
-use IWorksIE\SMTP\Mail\Router;
-use IWorksIE\SMTP\Settings\Settings;
-use IWorksIE\SMTP\Support\ErrorTranslator;
+use Cokama\SMTP\Mail\Router;
+use Cokama\SMTP\Settings\Settings;
+use Cokama\SMTP\Support\ErrorTranslator;
 
 /**
  * Emails the admin (through PHP mail(), not the failing connection) when
@@ -18,7 +18,7 @@ use IWorksIE\SMTP\Support\ErrorTranslator;
  */
 final class Alerts {
 
-	const THROTTLE_TRANSIENT = 'iwiesm_alert_sent';
+	const THROTTLE_TRANSIENT = 'cokama_smtp_alert_sent';
 
 	/**
 	 * Pending alert for this request.
@@ -96,28 +96,28 @@ final class Alerts {
 		$site      = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 		$lines     = array(
 			/* translators: %s: site name */
-			sprintf( __( 'An email from %s could not be sent.', 'iworksie-smtp' ), $site ),
+			sprintf( __( 'An email from %s could not be sent.', 'cokama-smtp' ), $site ),
 			'',
 			/* translators: %s: email subject */
-			sprintf( __( 'Subject: %s', 'iworksie-smtp' ), $pending['subject'] ),
+			sprintf( __( 'Subject: %s', 'cokama-smtp' ), $pending['subject'] ),
 			'',
 			$explained['title'],
 			$explained['explain'],
 			'',
-			__( 'How to fix it:', 'iworksie-smtp' ),
+			__( 'How to fix it:', 'cokama-smtp' ),
 			$explained['fix'],
 			'',
 			/* translators: %s: raw error */
-			sprintf( __( 'Technical message: %s', 'iworksie-smtp' ), $pending['message'] ),
+			sprintf( __( 'Technical message: %s', 'cokama-smtp' ), $pending['message'] ),
 			'',
 			/* translators: %s: URL */
-			sprintf( __( 'Email log: %s', 'iworksie-smtp' ), admin_url( 'admin.php?page=iworksie-smtp&tab=log&status=failed' ) ),
+			sprintf( __( 'Email log: %s', 'cokama-smtp' ), admin_url( 'admin.php?page=cokama-smtp&tab=log&status=failed' ) ),
 			'',
-			__( 'You will get at most one of these alerts per hour. Turn them off on the Setup tab.', 'iworksie-smtp' ),
+			__( 'You will get at most one of these alerts per hour. Turn them off on the Setup tab.', 'cokama-smtp' ),
 		);
 		self::send_alert(
 			/* translators: %s: site name */
-			sprintf( __( '[%s] Website email is failing', 'iworksie-smtp' ), $site ),
+			sprintf( __( '[%s] Website email is failing', 'cokama-smtp' ), $site ),
 			implode( "\n", $lines )
 		);
 	}
@@ -138,23 +138,23 @@ final class Alerts {
 			return;
 		}
 		$expiry = (string) Settings::get( 'ms_secret_expiry' );
-		if ( get_option( 'iwiesm_expiry_alerted' ) === $expiry ) {
+		if ( get_option( 'cokama_smtp_expiry_alerted' ) === $expiry ) {
 			return;
 		}
-		update_option( 'iwiesm_expiry_alerted', $expiry, false );
+		update_option( 'cokama_smtp_expiry_alerted', $expiry, false );
 		$site = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 		self::send_alert(
 			/* translators: %s: site name */
-			sprintf( __( '[%s] Microsoft 365 email secret expires soon', 'iworksie-smtp' ), $site ),
+			sprintf( __( '[%s] Microsoft 365 email secret expires soon', 'cokama-smtp' ), $site ),
 			implode(
 				"\n",
 				array(
 					/* translators: %s: date */
-					sprintf( __( 'The Microsoft client secret this website uses to send email expires on %s. When it expires, the website stops sending email.', 'iworksie-smtp' ), $expiry ),
+					sprintf( __( 'The Microsoft client secret this website uses to send email expires on %s. When it expires, the website stops sending email.', 'cokama-smtp' ), $expiry ),
 					'',
-					__( 'In the Entra admin centre open the app registration, go to Certificates & secrets, add a new client secret, then paste its Value and new expiry date on the Setup tab.', 'iworksie-smtp' ),
+					__( 'In the Entra admin centre open the app registration, go to Certificates & secrets, add a new client secret, then paste its Value and new expiry date on the Setup tab.', 'cokama-smtp' ),
 					'',
-					admin_url( 'admin.php?page=iworksie-smtp' ),
+					admin_url( 'admin.php?page=cokama-smtp' ),
 				)
 			)
 		);
@@ -211,26 +211,26 @@ final class Alerts {
 		if ( ! current_user_can( $cap ) ) {
 			return;
 		}
-		$last = get_option( 'iwiesm_last_failure' );
+		$last = get_option( 'cokama_smtp_last_failure' );
 		if ( ! is_array( $last ) || empty( $last['time'] ) ) {
 			return;
 		}
 		$time      = (int) $last['time'];
-		$dismissed = (int) get_option( 'iwiesm_notice_dismissed', 0 );
+		$dismissed = (int) get_option( 'cokama_smtp_notice_dismissed', 0 );
 		if ( $time <= $dismissed || $time < time() - 7 * DAY_IN_SECONDS ) {
 			return;
 		}
-		$log     = admin_url( 'admin.php?page=iworksie-smtp&tab=log&status=failed' );
-		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=iwiesm_dismiss_notice' ), 'iwiesm_dismiss_notice' );
-		echo '<div class="notice notice-error"><p><strong>' . esc_html__( 'iWorks.ie SMTP:', 'iworksie-smtp' ) . '</strong> ';
+		$log     = admin_url( 'admin.php?page=cokama-smtp&tab=log&status=failed' );
+		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=cokama_smtp_dismiss_notice' ), 'cokama_smtp_dismiss_notice' );
+		echo '<div class="notice notice-error"><p><strong>' . esc_html__( 'Cokama SMTP:', 'cokama-smtp' ) . '</strong> ';
 		echo esc_html(
 			sprintf(
 				/* translators: %s: human time difference, e.g. "2 hours" */
-				__( 'an email failed to send %s ago.', 'iworksie-smtp' ),
+				__( 'an email failed to send %s ago.', 'cokama-smtp' ),
 				human_time_diff( $time )
 			)
 		);
-		echo ' <a href="' . esc_url( $log ) . '">' . esc_html__( 'See what went wrong', 'iworksie-smtp' ) . '</a>';
-		echo ' &middot; <a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Dismiss', 'iworksie-smtp' ) . '</a></p></div>';
+		echo ' <a href="' . esc_url( $log ) . '">' . esc_html__( 'See what went wrong', 'cokama-smtp' ) . '</a>';
+		echo ' &middot; <a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Dismiss', 'cokama-smtp' ) . '</a></p></div>';
 	}
 }

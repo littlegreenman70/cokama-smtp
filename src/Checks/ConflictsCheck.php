@@ -2,13 +2,13 @@
 /**
  * Other plugins that also take over email.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Checks;
+namespace Cokama\SMTP\Checks;
 
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\Check;
-use IWorksIE\SMTP\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\Check;
+use Cokama\SMTP\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Known SMTP plugins active, or wp_mail() replaced.
@@ -54,7 +54,7 @@ final class ConflictsCheck implements Check {
 	 * {@inheritDoc}
 	 */
 	public function label() {
-		return __( 'Other email plugins', 'iworksie-smtp' );
+		return __( 'Other email plugins', 'cokama-smtp' );
 	}
 
 	/**
@@ -96,25 +96,25 @@ final class ConflictsCheck implements Check {
 		if ( '' !== $pluggable ) {
 			$relative = str_replace( wp_normalize_path( ABSPATH ), '', $pluggable );
 			return Result::critical(
-				__( 'Another plugin has replaced WordPress\'s wp_mail()', 'iworksie-smtp' ),
+				__( 'Another plugin has replaced WordPress\'s wp_mail()', 'cokama-smtp' ),
 				/* translators: %s: file path */
-				sprintf( __( 'wp_mail() is defined in %s instead of WordPress core, so emails may not go through iWorks.ie SMTP at all.', 'iworksie-smtp' ), $relative ),
+				sprintf( __( 'wp_mail() is defined in %s instead of WordPress core, so emails may not go through Cokama SMTP at all.', 'cokama-smtp' ), $relative ),
 				array(
-					'fix' => __( 'Deactivate the plugin that file belongs to, or deactivate iWorks.ie SMTP and use that plugin instead. Running both causes unpredictable results.', 'iworksie-smtp' ),
+					'fix' => __( 'Deactivate the plugin that file belongs to, or deactivate Cokama SMTP and use that plugin instead. Running both causes unpredictable results.', 'cokama-smtp' ),
 				)
 			);
 		}
 
 		if ( ! empty( $found ) ) {
 			return Result::recommended(
-				__( 'Another email plugin is active', 'iworksie-smtp' ),
+				__( 'Another email plugin is active', 'cokama-smtp' ),
 				/* translators: %s: plugin names */
-				sprintf( __( 'Also active: %s. Two plugins changing how email is sent will fight each other, and whichever runs last wins.', 'iworksie-smtp' ), implode( ', ', array_unique( $found ) ) ),
+				sprintf( __( 'Also active: %s. Two plugins changing how email is sent will fight each other, and whichever runs last wins.', 'cokama-smtp' ), implode( ', ', array_unique( $found ) ) ),
 				array(
-					'fix'     => __( 'Keep one. If you are switching to iWorks.ie SMTP, send a test email here first, then deactivate the other plugin.', 'iworksie-smtp' ),
+					'fix'     => __( 'Keep one. If you are switching to Cokama SMTP, send a test email here first, then deactivate the other plugin.', 'cokama-smtp' ),
 					'actions' => array(
 						array(
-							'label' => __( 'Open Plugins', 'iworksie-smtp' ),
+							'label' => __( 'Open Plugins', 'cokama-smtp' ),
 							'url'   => admin_url( 'plugins.php' ),
 						),
 					),
@@ -123,8 +123,8 @@ final class ConflictsCheck implements Check {
 		}
 
 		return Result::good(
-			__( 'No conflicting email plugins', 'iworksie-smtp' ),
-			__( 'No other SMTP plugin is active and wp_mail() is WordPress\'s own.', 'iworksie-smtp' )
+			__( 'No conflicting email plugins', 'cokama-smtp' ),
+			__( 'No other SMTP plugin is active and wp_mail() is WordPress\'s own.', 'cokama-smtp' )
 		);
 	}
 }

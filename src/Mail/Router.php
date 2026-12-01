@@ -2,17 +2,17 @@
 /**
  * Routes wp_mail() through the configured mailer.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
 // phpcs:disable WordPress.NamingConventions.ValidVariableName -- PHPMailer's own property names.
 
-namespace IWorksIE\SMTP\Mail;
+namespace Cokama\SMTP\Mail;
 
-use IWorksIE\SMTP\Mail\Transport\Gmail;
-use IWorksIE\SMTP\Mail\Transport\MicrosoftGraph;
-use IWorksIE\SMTP\Mail\Transport\Transport;
-use IWorksIE\SMTP\Settings\Settings;
+use Cokama\SMTP\Mail\Transport\Gmail;
+use Cokama\SMTP\Mail\Transport\MicrosoftGraph;
+use Cokama\SMTP\Mail\Transport\Transport;
+use Cokama\SMTP\Settings\Settings;
 
 /**
  * Hooks: wp_mail (swap in our PHPMailer for API mailers), phpmailer_init

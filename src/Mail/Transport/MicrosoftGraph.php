@@ -2,13 +2,13 @@
 /**
  * Microsoft 365 via Microsoft Graph (app-only, client credentials).
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Mail\Transport;
+namespace Cokama\SMTP\Mail\Transport;
 
-use IWorksIE\SMTP\Settings\Settings;
-use IWorksIE\SMTP\Support\Crypto;
+use Cokama\SMTP\Settings\Settings;
+use Cokama\SMTP\Support\Crypto;
 
 /**
  * Sends a ready-made MIME message with POST /users/{mailbox}/sendMail.
@@ -19,7 +19,7 @@ use IWorksIE\SMTP\Support\Crypto;
  */
 final class MicrosoftGraph implements Transport {
 
-	const TOKEN_TRANSIENT = 'iwiesm_ms_token';
+	const TOKEN_TRANSIENT = 'cokama_smtp_ms_token';
 
 	/**
 	 * Graph accepts requests up to 4 MB; base64 adds a third.
@@ -54,7 +54,7 @@ final class MicrosoftGraph implements Transport {
 	 */
 	public function send( $mime ) {
 		if ( ! self::is_configured() ) {
-			throw new TransportException( __( 'Microsoft 365 is selected but the tenant ID, client ID, client secret or mailbox is missing.', 'iworksie-smtp' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( __( 'Microsoft 365 is selected but the tenant ID, client ID, client secret or mailbox is missing.', 'cokama-smtp' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
 		}
 		if ( strlen( $mime ) > self::MAX_MIME_BYTES ) {
 			throw new TransportException( 'ErrorMessageSizeExceeded: message is ' . (int) strlen( $mime ) . ' bytes; Microsoft Graph accepts about 3 MB per request.' ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
@@ -156,7 +156,7 @@ final class MicrosoftGraph implements Transport {
 	 */
 	private static function record_token_status( $ok, $message ) {
 		update_option(
-			'iwiesm_token_status',
+			'cokama_smtp_token_status',
 			array(
 				'mailer'  => 'microsoft',
 				'ok'      => (bool) $ok,

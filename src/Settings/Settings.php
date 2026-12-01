@@ -2,15 +2,15 @@
 /**
  * Plugin settings storage.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Settings;
+namespace Cokama\SMTP\Settings;
 
-use IWorksIE\SMTP\Support\Crypto;
+use Cokama\SMTP\Support\Crypto;
 
 /**
- * Reads and writes the single `iwiesm_settings` option.
+ * Reads and writes the single `cokama_smtp_settings` option.
  *
  * Secrets (SMTP password, Microsoft client secret, Google client secret and
  * refresh token) are stored encrypted, and can instead be defined as constants
@@ -18,7 +18,7 @@ use IWorksIE\SMTP\Support\Crypto;
  */
 final class Settings {
 
-	const OPTION = 'iwiesm_settings';
+	const OPTION = 'cokama_smtp_settings';
 
 	const MAILERS = array( 'default', 'microsoft', 'google', 'smtp' );
 
@@ -28,9 +28,9 @@ final class Settings {
 	 * @var array<string,string>
 	 */
 	const SECRET_CONSTANTS = array(
-		'smtp_password'        => 'IWIESM_SMTP_PASSWORD',
-		'ms_client_secret'     => 'IWIESM_MS_CLIENT_SECRET',
-		'google_client_secret' => 'IWIESM_GOOGLE_CLIENT_SECRET',
+		'smtp_password'        => 'COKAMA_SMTP_SMTP_PASSWORD',
+		'ms_client_secret'     => 'COKAMA_SMTP_MS_CLIENT_SECRET',
+		'google_client_secret' => 'COKAMA_SMTP_GOOGLE_CLIENT_SECRET',
 	);
 
 	/**

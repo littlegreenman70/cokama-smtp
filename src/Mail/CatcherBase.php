@@ -5,10 +5,10 @@
  * WordPress 6.8+ uses WP_PHPMailer (translated error messages); earlier
  * versions use PHPMailer directly. The caller loads the right files first.
  *
- * @package IWorksIE\SMTP
+ * @package Cokama\SMTP
  */
 
-namespace IWorksIE\SMTP\Mail;
+namespace Cokama\SMTP\Mail;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
