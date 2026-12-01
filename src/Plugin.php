@@ -157,8 +157,8 @@ final class Plugin {
 		if ( null === $this->core || false === strpos( (string) $hook, 'cokama-smtp' ) ) {
 			return;
 		}
-		wp_enqueue_script( 'cokama-smtp-admin', COKAMA_SMTP_URL . 'assets/js/admin.js', array( 'cokama-smtp-iwt-core' ), COKAMA_SMTP_VERSION, true );
-		wp_enqueue_style( 'cokama-smtp-admin', COKAMA_SMTP_URL . 'assets/css/admin.css', array( 'cokama-smtp-iwt-core' ), COKAMA_SMTP_VERSION );
+		wp_enqueue_script( 'cokama-smtp-admin', COKAMA_SMTP_URL . 'assets/js/admin.js', array( 'cokama_smtp-iwt-core' ), COKAMA_SMTP_VERSION, true );
+		wp_enqueue_style( 'cokama-smtp-admin', COKAMA_SMTP_URL . 'assets/css/admin.css', array( 'cokama_smtp-iwt-core' ), COKAMA_SMTP_VERSION );
 	}
 
 	/**
