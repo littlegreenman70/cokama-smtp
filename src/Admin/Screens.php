@@ -522,12 +522,17 @@ final class Screens {
 	 * @return void
 	 */
 	private function render_log() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only filters.
-		$status = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( (string) $_GET['status'] ) ) : '';
-		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['s'] ) ) : '';
-		$page   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
-		$view   = isset( $_GET['view'] ) ? absint( $_GET['view'] ) : 0;
-		// phpcs:enable
+		$status = '';
+		$search = '';
+		$page   = 1;
+		$view   = 0;
+		if ( isset( $_GET['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_smtp_log_filter' ) ) {
+			$status = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( (string) $_GET['status'] ) ) : '';
+			$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['s'] ) ) : '';
+			$page   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+			$view   = isset( $_GET['view'] ) ? absint( $_GET['view'] ) : 0;
+		}
 
 		if ( ! Settings::get( 'log_enabled' ) ) {
 			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'The email log is switched off. Turn it on in Setup → Email log and alerts.', 'cokama-smtp' ) . '</p></div>';
@@ -551,7 +556,7 @@ final class Screens {
 		);
 		$links   = array();
 		foreach ( $filters as $key => $label ) {
-			$url     = Actions::url( 'log', '' === $key ? array() : array( 'status' => $key ) );
+			$url     = wp_nonce_url( Actions::url( 'log', '' === $key ? array() : array( 'status' => $key ) ), 'cokama_smtp_log_filter' );
 			$current = $key === $status ? ' class="current" aria-current="page"' : '';
 			$links[] = '<li><a href="' . esc_url( $url ) . '"' . $current . '>' . esc_html( $label ) . '</a>';
 		}
@@ -559,6 +564,7 @@ final class Screens {
 		echo '</ul>';
 		echo '<form method="get" class="cokama-smtp-log-search">';
 		echo '<input type="hidden" name="page" value="cokama-smtp" /><input type="hidden" name="tab" value="log" />';
+		wp_nonce_field( 'cokama_smtp_log_filter', '_wpnonce', false );
 		if ( '' !== $status ) {
 			echo '<input type="hidden" name="status" value="' . esc_attr( $status ) . '" />';
 		}
@@ -678,7 +684,7 @@ final class Screens {
 		if ( null !== $row['message'] ) {
 			echo '<h3>' . esc_html__( 'Message', 'cokama-smtp' ) . '</h3>';
 			echo '<pre class="cokama-smtp-pre cokama-smtp-message">' . esc_html( (string) $row['message'] ) . '</pre>';
-			$resend = wp_nonce_url( admin_url( 'admin-post.php?action=cokama_smtp_log_resend&id=' . (int) $row['id'] ), 'cokama_smtp_log_resend_' . (int) $row['id'] );
+			$resend = wp_nonce_url( admin_url( 'admin-post.php?action=cokama_smtp_log_resend&id=' . (int) $row['id'] ), 'cokama_smtp_log_resend' );
 			echo '<p><a class="button" href="' . esc_url( $resend ) . '">' . esc_html__( 'Resend this email', 'cokama-smtp' ) . '</a></p>';
 		} else {
 			echo '<p class="description">' . esc_html__( 'Message content was not kept, so this email cannot be resent. Switch on "Also keep message content" on the Setup tab to resend future emails.', 'cokama-smtp' ) . '</p>';

@@ -106,8 +106,10 @@ final class Actions {
 	public function save_settings() {
 		$this->guard( 'cokama_smtp_save_settings' );
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce checked in guard(); sanitised field by field in Settings::sanitize().
-		$input  = isset( $_POST['cokama_smtp'] ) && is_array( $_POST['cokama_smtp'] ) ? wp_unslash( $_POST['cokama_smtp'] ) : array();
+		check_admin_referer( 'cokama_smtp_save_settings' );
+		$input  = isset( $_POST['cokama_smtp'] ) && is_array( $_POST['cokama_smtp'] )
+			? map_deep( wp_unslash( $_POST['cokama_smtp'] ), 'sanitize_text_field' )
+			: array();
 		$before = Settings::all();
 		$clean  = Settings::sanitize( $input );
 		Settings::update( $clean );
@@ -167,12 +169,11 @@ final class Actions {
 	 * @return void
 	 */
 	public function send_test() {
+		check_admin_referer( 'cokama_smtp_send_test' );
 		$this->guard( 'cokama_smtp_send_test' );
 
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce checked in guard().
 		$to   = isset( $_POST['to'] ) ? sanitize_email( wp_unslash( (string) $_POST['to'] ) ) : '';
 		$html = ! empty( $_POST['html'] );
-		// phpcs:enable
 		if ( '' === $to || ! is_email( $to ) ) {
 			self::flash( 'error', __( 'Enter a valid email address to send the test to.', 'cokama-smtp' ) );
 			wp_safe_redirect( self::url( 'test' ) );
@@ -263,8 +264,15 @@ final class Actions {
 			wp_safe_redirect( self::url( 'setup' ) );
 			exit;
 		}
-		// Redirect to Google (an external host, so not wp_safe_redirect).
-		wp_redirect( Gmail::authorize_url( wp_create_nonce( 'cokama_smtp_google_oauth' ) ) ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- fixed accounts.google.com URL.
+		$auth_url = Gmail::authorize_url( wp_create_nonce( 'cokama_smtp_google_oauth' ) );
+		add_filter(
+			'allowed_redirect_hosts',
+			static function ( $hosts ) {
+				$hosts[] = 'accounts.google.com';
+				return $hosts;
+			}
+		);
+		wp_safe_redirect( $auth_url );
 		exit;
 	}
 
@@ -274,8 +282,7 @@ final class Actions {
 	 * @return void
 	 */
 	public function google_callback() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the OAuth state parameter is the nonce, verified below.
-		if ( ! isset( $_GET['page'] ) || 'cokama-smtp' !== $_GET['page'] ) {
+		if ( ! isset( $_GET['page'] ) || 'cokama-smtp' !== sanitize_key( wp_unslash( (string) $_GET['page'] ) ) ) {
 			return;
 		}
 		if ( ! isset( $_GET['state'] ) || ( ! isset( $_GET['code'] ) && ! isset( $_GET['error'] ) ) ) {
@@ -297,7 +304,6 @@ final class Actions {
 			exit;
 		}
 		$code = sanitize_text_field( wp_unslash( (string) $_GET['code'] ) );
-		// phpcs:enable
 
 		try {
 			$email = ( new Gmail() )->exchange_code( $code );
@@ -347,8 +353,9 @@ final class Actions {
 	 * @return void
 	 */
 	public function log_resend() {
-		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verified in guard().
-		$this->guard( 'cokama_smtp_log_resend_' . $id );
+		check_admin_referer( 'cokama_smtp_log_resend' );
+		$this->guard( 'cokama_smtp_log_resend' );
+		$id     = isset( $_GET['id'] ) ? absint( wp_unslash( $_GET['id'] ) ) : 0;
 		$result = Logger::resend( $id );
 		if ( null === $result ) {
 			self::flash( 'error', __( 'This email cannot be resent because its content was not kept.', 'cokama-smtp' ) );

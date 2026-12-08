@@ -190,11 +190,11 @@ final class Logger {
 		$max    = max( 100, (int) Settings::get( 'log_max_rows' ) );
 		$cutoff = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom table name from $wpdb->prefix.
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE created_gmt < %s", $cutoff ) );
-		$nth_id = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} ORDER BY id DESC LIMIT 1 OFFSET %d", $max ) );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table name from $wpdb->prefix.
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_gmt < %s', $table, $cutoff ) );
+		$nth_id = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i ORDER BY id DESC LIMIT 1 OFFSET %d', $table, $max ) );
 		if ( null !== $nth_id ) {
-			$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE id <= %d", (int) $nth_id ) );
+			$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE id <= %d', $table, (int) $nth_id ) );
 		}
 		// phpcs:enable
 	}
@@ -216,35 +216,92 @@ final class Logger {
 			);
 		}
 		global $wpdb;
-		$table  = self::table();
-		$where  = '1=1';
-		$params = array();
-		if ( in_array( $status, array( 'sent', 'failed' ), true ) ) {
-			$where   .= ' AND status = %s';
-			$params[] = $status;
-		}
-		if ( '' !== $search ) {
-			$like     = '%' . $wpdb->esc_like( $search ) . '%';
-			$where   .= ' AND ( to_addr LIKE %s OR subject LIKE %s )';
-			$params[] = $like;
-			$params[] = $like;
-		}
-		$offset = max( 0, ( $page - 1 ) * $per_page );
+		$table      = self::table();
+		$has_status = in_array( $status, array( 'sent', 'failed' ), true );
+		$has_search = '' !== $search;
+		$like       = $has_search ? '%' . $wpdb->esc_like( $search ) . '%' : '';
+		$offset     = max( 0, ( $page - 1 ) * $per_page );
+		$per_page   = (int) $per_page;
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where is built from fixed fragments with placeholders.
-		if ( empty( $params ) ) {
-			$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- custom log table queries.
+		if ( $has_status && $has_search ) {
+			$total = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					'SELECT COUNT(*) FROM %i WHERE status = %s AND ( to_addr LIKE %s OR subject LIKE %s )',
+					$table,
+					$status,
+					$like,
+					$like
+				)
+			);
+			$rows  = $wpdb->get_results(
+				$wpdb->prepare(
+					'SELECT id, created_gmt, status, mailer, to_addr, subject, error, ( message IS NOT NULL ) AS has_content, resend_of FROM %i WHERE status = %s AND ( to_addr LIKE %s OR subject LIKE %s ) ORDER BY id DESC LIMIT %d OFFSET %d',
+					$table,
+					$status,
+					$like,
+					$like,
+					$per_page,
+					$offset
+				),
+				ARRAY_A
+			);
+		} elseif ( $has_status ) {
+			$total = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					'SELECT COUNT(*) FROM %i WHERE status = %s',
+					$table,
+					$status
+				)
+			);
+			$rows  = $wpdb->get_results(
+				$wpdb->prepare(
+					'SELECT id, created_gmt, status, mailer, to_addr, subject, error, ( message IS NOT NULL ) AS has_content, resend_of FROM %i WHERE status = %s ORDER BY id DESC LIMIT %d OFFSET %d',
+					$table,
+					$status,
+					$per_page,
+					$offset
+				),
+				ARRAY_A
+			);
+		} elseif ( $has_search ) {
+			$total = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					'SELECT COUNT(*) FROM %i WHERE ( to_addr LIKE %s OR subject LIKE %s )',
+					$table,
+					$like,
+					$like
+				)
+			);
+			$rows  = $wpdb->get_results(
+				$wpdb->prepare(
+					'SELECT id, created_gmt, status, mailer, to_addr, subject, error, ( message IS NOT NULL ) AS has_content, resend_of FROM %i WHERE ( to_addr LIKE %s OR subject LIKE %s ) ORDER BY id DESC LIMIT %d OFFSET %d',
+					$table,
+					$like,
+					$like,
+					$per_page,
+					$offset
+				),
+				ARRAY_A
+			);
 		} else {
-			$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE {$where}", $params ) );
+			$total = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					'SELECT COUNT(*) FROM %i',
+					$table
+				)
+			);
+			$rows  = $wpdb->get_results(
+				$wpdb->prepare(
+					'SELECT id, created_gmt, status, mailer, to_addr, subject, error, ( message IS NOT NULL ) AS has_content, resend_of FROM %i ORDER BY id DESC LIMIT %d OFFSET %d',
+					$table,
+					$per_page,
+					$offset
+				),
+				ARRAY_A
+			);
 		}
-		$rows = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT id, created_gmt, status, mailer, to_addr, subject, error, ( message IS NOT NULL ) AS has_content, resend_of FROM {$table} WHERE {$where} ORDER BY id DESC LIMIT %d OFFSET %d",
-				array_merge( $params, array( $per_page, $offset ) )
-			),
-			ARRAY_A
-		);
-		// phpcs:enable
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		return array(
 			'rows'  => is_array( $rows ) ? $rows : array(),
@@ -264,8 +321,8 @@ final class Logger {
 		}
 		global $wpdb;
 		$table = self::table();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", (int) $id ), ARRAY_A );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, (int) $id ), ARRAY_A );
 		return is_array( $row ) ? $row : null;
 	}
 
@@ -282,8 +339,8 @@ final class Logger {
 		}
 		global $wpdb;
 		$table = self::table();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE status = %s AND created_gmt >= %s", $status, gmdate( 'Y-m-d H:i:s', $since ) ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE status = %s AND created_gmt >= %s', $table, $status, gmdate( 'Y-m-d H:i:s', $since ) ) );
 	}
 
 	/**
@@ -298,8 +355,8 @@ final class Logger {
 		}
 		global $wpdb;
 		$table = self::table();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT id, created_gmt, mailer, error FROM {$table} WHERE status = 'failed' AND created_gmt >= %s ORDER BY id DESC LIMIT 1", gmdate( 'Y-m-d H:i:s', $since ) ), ARRAY_A );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT id, created_gmt, mailer, error FROM %i WHERE status = 'failed' AND created_gmt >= %s ORDER BY id DESC LIMIT 1", $table, gmdate( 'Y-m-d H:i:s', $since ) ), ARRAY_A );
 		return is_array( $row ) ? $row : null;
 	}
 
@@ -314,7 +371,7 @@ final class Logger {
 		}
 		global $wpdb;
 		$table = self::table();
-		$wpdb->query( "TRUNCATE TABLE {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- plugin log table.
 	}
 
 	/**

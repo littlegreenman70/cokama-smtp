@@ -95,10 +95,10 @@ final class Gmail implements Transport {
 		);
 
 		if ( empty( $body['refresh_token'] ) ) {
-			throw new TransportException( 'invalid_grant: Google did not return a refresh token. Remove the app under myaccount.google.com/permissions and connect again.' ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( 'invalid_grant: Google did not return a refresh token. Remove the app under myaccount.google.com/permissions and connect again.' ) );
 		}
 		if ( isset( $body['scope'] ) && false === strpos( (string) $body['scope'], 'gmail.send' ) ) {
-			throw new TransportException( 'insufficientPermissions: the send-email permission was not granted.' ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( 'insufficientPermissions: the send-email permission was not granted.' ) );
 		}
 
 		$email = self::email_from_id_token( isset( $body['id_token'] ) ? (string) $body['id_token'] : '' );
@@ -142,7 +142,7 @@ final class Gmail implements Transport {
 	 */
 	public function send( $mime ) {
 		if ( ! self::is_configured() ) {
-			throw new TransportException( __( 'Google is selected but not connected. Click "Connect with Google" on the Setup tab.', 'cokama-smtp' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( __( 'Google is selected but not connected. Click "Connect with Google" on the Setup tab.', 'cokama-smtp' ) ) );
 		}
 		$token    = $this->access_token();
 		$response = wp_remote_post(
@@ -157,7 +157,7 @@ final class Gmail implements Transport {
 			)
 		);
 		if ( is_wp_error( $response ) ) {
-			throw new TransportException( $response->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( $response->get_error_message() ) );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( $code >= 200 && $code < 300 ) {
@@ -166,7 +166,7 @@ final class Gmail implements Transport {
 		if ( 401 === $code ) {
 			delete_transient( self::TOKEN_TRANSIENT );
 		}
-		throw new TransportException( self::api_error( $response, $code ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+		throw new TransportException( esc_html( self::api_error( $response, $code ) ) );
 	}
 
 	/**
@@ -188,7 +188,7 @@ final class Gmail implements Transport {
 		}
 		$refresh = Settings::secret( 'google_refresh_token' );
 		if ( '' === $refresh ) {
-			throw new TransportException( 'invalid_grant: no saved Google connection.' ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( 'invalid_grant: no saved Google connection.' ) );
 		}
 		$body = $this->token_request(
 			array(
@@ -218,7 +218,7 @@ final class Gmail implements Transport {
 		);
 		if ( is_wp_error( $response ) ) {
 			self::record_token_status( false, $response->get_error_message() );
-			throw new TransportException( $response->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( $response->get_error_message() ) );
 		}
 		$body = json_decode( (string) wp_remote_retrieve_body( $response ), true );
 		if ( ! is_array( $body ) || empty( $body['access_token'] ) ) {
@@ -226,7 +226,7 @@ final class Gmail implements Transport {
 			$desc  = is_array( $body ) && ! empty( $body['error_description'] ) ? (string) $body['error_description'] : '';
 			$msg   = trim( $error . ': ' . $desc, ': ' );
 			self::record_token_status( false, $msg );
-			throw new TransportException( $msg ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( $msg ) );
 		}
 		self::record_token_status( true, '' );
 		return $body;

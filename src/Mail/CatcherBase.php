@@ -28,4 +28,3 @@ if ( class_exists( '\WP_PHPMailer', false ) ) {
 	abstract class CatcherBase extends \PHPMailer\PHPMailer\PHPMailer {
 	}
 }
-// phpcs:enable

@@ -3,7 +3,7 @@
  * Plugin Name:       Cokama SMTP
  * Plugin URI:        https://cokama.com/tools/smtp/
  * Description:       Send WordPress email through Microsoft 365 (Graph API), Google (Gmail API) or any SMTP server. Plain-English errors, deliverability checks and a size-capped email log. Nothing locked.
- * Version:           1.2.20
+ * Version:           1.2.21
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COKAMA_SMTP_VERSION', '1.2.20' );
+define( 'COKAMA_SMTP_VERSION', '1.2.21' );
 define( 'COKAMA_SMTP_FILE', __FILE__ );
 define( 'COKAMA_SMTP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'COKAMA_SMTP_URL', plugin_dir_url( __FILE__ ) );

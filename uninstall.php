@@ -14,7 +14,7 @@ wp_clear_scheduled_hook( 'cokama_smtp_daily' );
 // Email log table (one per site on multisite).
 $cokama_smtp_drop_log = static function () use ( $wpdb ) {
 	$table = $wpdb->prefix . 'cokama_smtp_log';
-	$wpdb->query( "DROP TABLE IF EXISTS {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from $wpdb->prefix.
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- plugin log table.
 };
 
 $cokama_smtp_prefix = 'cokama_smtp_';
@@ -22,7 +22,8 @@ $cokama_smtp_prefix = 'cokama_smtp_';
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 $cokama_smtp_options = $wpdb->get_col(
 	$wpdb->prepare(
-		"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
+		'SELECT option_name FROM %i WHERE option_name LIKE %s',
+		$wpdb->options,
 		$wpdb->esc_like( $cokama_smtp_prefix ) . '%'
 	)
 );

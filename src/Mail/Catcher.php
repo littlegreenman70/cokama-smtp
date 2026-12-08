@@ -64,7 +64,7 @@ class Catcher extends CatcherBase {
 			$this->Mailer = $original;
 			$this->setError( $e->getMessage() );
 			if ( $this->exceptions ) {
-				throw new MailerException( $e->getMessage(), 0, $e ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+				throw new MailerException( esc_html( $e->getMessage() ) );
 			}
 			return false;
 		} catch ( MailerException $e ) {

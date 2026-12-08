@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cokama SMTP 1.2.20\n"
+"Project-Id-Version: Cokama SMTP 1.2.21\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-smtp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T10:33:01+00:00\n"
+"POT-Creation-Date: 2026-12-08T12:34:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cokama-smtp\n"
@@ -63,108 +63,108 @@ msgstr ""
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: src/Admin/Actions.php:153
+#: src/Admin/Actions.php:155
 msgid "Settings saved."
 msgstr ""
 
-#: src/Admin/Actions.php:155
+#: src/Admin/Actions.php:157
 msgid "Next: click \"Connect with Google\"."
 msgstr ""
 
-#: src/Admin/Actions.php:157
+#: src/Admin/Actions.php:159
 msgid "Next: send a test email."
 msgstr ""
 
-#: src/Admin/Actions.php:177
+#: src/Admin/Actions.php:178
 msgid "Enter a valid email address to send the test to."
 msgstr ""
 
 #. translators: %s: site name
-#: src/Admin/Actions.php:185
+#: src/Admin/Actions.php:186
 #, php-format
 msgid "Test email from %s"
 msgstr ""
 
-#: src/Admin/Actions.php:192
+#: src/Admin/Actions.php:193
 msgid "Good news: this email was sent by Cokama SMTP."
 msgstr ""
 
 #. translators: %s: mailer name
-#: src/Admin/Actions.php:194
+#: src/Admin/Actions.php:195
 #, php-format
 msgid "Sent through: %s"
 msgstr ""
 
 #. translators: %s: date and time
-#: src/Admin/Actions.php:196
+#: src/Admin/Actions.php:197
 #, php-format
 msgid "Sent at: %s"
 msgstr ""
 
 #. translators: %s: site URL
-#: src/Admin/Actions.php:198
+#: src/Admin/Actions.php:199
 #, php-format
 msgid "Website: %s"
 msgstr ""
 
-#: src/Admin/Actions.php:200
+#: src/Admin/Actions.php:201
 msgid "If this arrived in spam or junk, run Diagnostics in the plugin to check SPF, DKIM and DMARC for your domain."
 msgstr ""
 
 #. translators: 1: address, 2: milliseconds
-#: src/Admin/Actions.php:230
+#: src/Admin/Actions.php:231
 #, php-format
 msgid "Test email sent to %1$s in %2$d ms."
 msgstr ""
 
-#: src/Admin/Actions.php:240
+#: src/Admin/Actions.php:241
 msgid "The test email could not be sent."
 msgstr ""
 
-#: src/Admin/Actions.php:244
+#: src/Admin/Actions.php:245
 msgid "wp_mail() returned false without an error message. Another plugin may have blocked the email."
 msgstr ""
 
-#: src/Admin/Actions.php:262
+#: src/Admin/Actions.php:263
 msgid "Save the Google client ID and client secret first."
 msgstr ""
 
-#: src/Admin/Actions.php:289
+#: src/Admin/Actions.php:296
 msgid "The Google sign-in link expired. Click \"Connect with Google\" again."
 msgstr ""
 
-#: src/Admin/Actions.php:295
-#: src/Admin/Actions.php:312
+#: src/Admin/Actions.php:302
+#: src/Admin/Actions.php:318
 msgid "Google did not connect."
 msgstr ""
 
 #. translators: %s: email
-#: src/Admin/Actions.php:308
+#: src/Admin/Actions.php:314
 #, php-format
 msgid "Connected to Google as %s. Next: send a test email."
 msgstr ""
 
-#: src/Admin/Actions.php:309
+#: src/Admin/Actions.php:315
 msgid "Connected to Google. Next: send a test email."
 msgstr ""
 
-#: src/Admin/Actions.php:326
+#: src/Admin/Actions.php:332
 msgid "Disconnected from Google."
 msgstr ""
 
-#: src/Admin/Actions.php:339
+#: src/Admin/Actions.php:345
 msgid "Email log cleared."
 msgstr ""
 
-#: src/Admin/Actions.php:354
+#: src/Admin/Actions.php:361
 msgid "This email cannot be resent because its content was not kept."
 msgstr ""
 
-#: src/Admin/Actions.php:356
+#: src/Admin/Actions.php:363
 msgid "Email resent."
 msgstr ""
 
-#: src/Admin/Actions.php:358
+#: src/Admin/Actions.php:365
 msgid "Resending failed again. See the newest entry in the log for the reason."
 msgstr ""
 
@@ -186,12 +186,12 @@ msgid "Other SMTP"
 msgstr ""
 
 #: src/Admin/Screens.php:55
-#: src/Admin/Screens.php:549
+#: src/Admin/Screens.php:554
 msgid "Sent"
 msgstr ""
 
 #: src/Admin/Screens.php:55
-#: src/Admin/Screens.php:550
+#: src/Admin/Screens.php:555
 msgid "Failed"
 msgstr ""
 
@@ -600,66 +600,66 @@ msgstr ""
 msgid "SMTP conversation (passwords hidden)"
 msgstr ""
 
-#: src/Admin/Screens.php:533
+#: src/Admin/Screens.php:538
 msgid "The email log is switched off. Turn it on in Setup → Email log and alerts."
 msgstr ""
 
-#: src/Admin/Screens.php:548
+#: src/Admin/Screens.php:553
 msgid "All"
 msgstr ""
 
-#: src/Admin/Screens.php:565
+#: src/Admin/Screens.php:571
 msgid "Search recipient or subject"
 msgstr ""
 
-#: src/Admin/Screens.php:566
+#: src/Admin/Screens.php:572
 msgid "Recipient or subject"
 msgstr ""
 
-#: src/Admin/Screens.php:567
+#: src/Admin/Screens.php:573
 msgid "Search"
 msgstr ""
 
-#: src/Admin/Screens.php:571
+#: src/Admin/Screens.php:577
 msgid "No emails logged yet."
 msgstr ""
 
-#: src/Admin/Screens.php:575
-#: src/Admin/Screens.php:663
+#: src/Admin/Screens.php:581
+#: src/Admin/Screens.php:669
 msgid "Date"
 msgstr ""
 
-#: src/Admin/Screens.php:576
+#: src/Admin/Screens.php:582
 msgid "Status"
 msgstr ""
 
-#: src/Admin/Screens.php:577
-#: src/Admin/Screens.php:664
+#: src/Admin/Screens.php:583
+#: src/Admin/Screens.php:670
 msgid "To"
 msgstr ""
 
-#: src/Admin/Screens.php:578
+#: src/Admin/Screens.php:584
 msgid "Subject"
 msgstr ""
 
-#: src/Admin/Screens.php:579
-#: src/Admin/Screens.php:665
+#: src/Admin/Screens.php:585
+#: src/Admin/Screens.php:671
 msgid "Sent through"
 msgstr ""
 
-#: src/Admin/Screens.php:594
-#: src/Admin/Screens.php:661
+#: src/Admin/Screens.php:600
+#: src/Admin/Screens.php:667
 msgid "(no subject)"
 msgstr ""
 
 #. translators: 1: retention period, 2: number of log entries kept
-#: src/Admin/Screens.php:622
+#: src/Admin/Screens.php:628
 #, php-format
 msgid "Entries are deleted after %1$s, and only the newest %2$s are kept. Change this on the Setup tab."
 msgstr ""
 
 #. translators: %d: number of days
-#: src/Admin/Screens.php:625
+#: src/Admin/Screens.php:631
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
@@ -667,58 +667,58 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of log entries
-#: src/Admin/Screens.php:630
+#: src/Admin/Screens.php:636
 #, php-format
 msgid "%d entry"
 msgid_plural "%d entries"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Screens.php:640
+#: src/Admin/Screens.php:646
 msgid "Clear the log"
 msgstr ""
 
-#: src/Admin/Screens.php:653
+#: src/Admin/Screens.php:659
 msgid "Back to the log"
 msgstr ""
 
-#: src/Admin/Screens.php:655
+#: src/Admin/Screens.php:661
 msgid "This entry no longer exists."
 msgstr ""
 
-#: src/Admin/Screens.php:667
+#: src/Admin/Screens.php:673
 msgid "Resend of"
 msgstr ""
 
-#: src/Admin/Screens.php:670
+#: src/Admin/Screens.php:676
 msgid "Headers"
 msgstr ""
 
-#: src/Admin/Screens.php:679
+#: src/Admin/Screens.php:685
 msgid "Message"
 msgstr ""
 
-#: src/Admin/Screens.php:682
+#: src/Admin/Screens.php:688
 msgid "Resend this email"
 msgstr ""
 
-#: src/Admin/Screens.php:684
+#: src/Admin/Screens.php:690
 msgid "Message content was not kept, so this email cannot be resent. Switch on \"Also keep message content\" on the Setup tab to resend future emails."
 msgstr ""
 
-#: src/Admin/Screens.php:701
+#: src/Admin/Screens.php:707
 msgid "Check your email setup"
 msgstr ""
 
-#: src/Admin/Screens.php:702
+#: src/Admin/Screens.php:708
 msgid "Signs in to your mail service without sending anything, and looks up SPF, DKIM and DMARC for your From domain. Takes a few seconds and changes nothing."
 msgstr ""
 
-#: src/Admin/Screens.php:703
+#: src/Admin/Screens.php:709
 msgid "Run diagnostics"
 msgstr ""
 
-#: src/Admin/Screens.php:708
+#: src/Admin/Screens.php:714
 msgid "Diagnostics results"
 msgstr ""
 

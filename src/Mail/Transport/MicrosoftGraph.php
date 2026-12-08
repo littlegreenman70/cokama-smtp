@@ -54,10 +54,10 @@ final class MicrosoftGraph implements Transport {
 	 */
 	public function send( $mime ) {
 		if ( ! self::is_configured() ) {
-			throw new TransportException( __( 'Microsoft 365 is selected but the tenant ID, client ID, client secret or mailbox is missing.', 'cokama-smtp' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( __( 'Microsoft 365 is selected but the tenant ID, client ID, client secret or mailbox is missing.', 'cokama-smtp' ) ) );
 		}
 		if ( strlen( $mime ) > self::MAX_MIME_BYTES ) {
-			throw new TransportException( 'ErrorMessageSizeExceeded: message is ' . (int) strlen( $mime ) . ' bytes; Microsoft Graph accepts about 3 MB per request.' ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( 'ErrorMessageSizeExceeded: message is ' . (int) strlen( $mime ) . ' bytes; Microsoft Graph accepts about 3 MB per request.' ) );
 		}
 
 		$token   = $this->access_token();
@@ -77,7 +77,7 @@ final class MicrosoftGraph implements Transport {
 		);
 
 		if ( is_wp_error( $response ) ) {
-			throw new TransportException( $response->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( $response->get_error_message() ) );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( 202 === $code || 200 === $code ) {
@@ -86,7 +86,7 @@ final class MicrosoftGraph implements Transport {
 		if ( 401 === $code ) {
 			delete_transient( self::TOKEN_TRANSIENT );
 		}
-		throw new TransportException( self::graph_error( $response, $code ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+		throw new TransportException( esc_html( self::graph_error( $response, $code ) ) );
 	}
 
 	/**
@@ -125,7 +125,7 @@ final class MicrosoftGraph implements Transport {
 
 		if ( is_wp_error( $response ) ) {
 			self::record_token_status( false, $response->get_error_message() );
-			throw new TransportException( $response->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( $response->get_error_message() ) );
 		}
 
 		$body = json_decode( (string) wp_remote_retrieve_body( $response ), true );
@@ -137,7 +137,7 @@ final class MicrosoftGraph implements Transport {
 				$message = (string) $body['error'] . ': ' . $message;
 			}
 			self::record_token_status( false, $message );
-			throw new TransportException( self::first_line( $message ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output.
+			throw new TransportException( esc_html( self::first_line( $message ) ) );
 		}
 
 		$token   = (string) $body['access_token'];

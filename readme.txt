@@ -4,7 +4,7 @@ Tags: smtp, email, microsoft 365, gmail, email log
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.20
+Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Send WordPress email through Microsoft 365, Google or any SMTP server, with plai
 
 == Description ==
 
-WordPress email that actually arrives, set up with step-by-step guides and errors you can understand.
+Send WordPress email through a proper mail service, set up with step-by-step guides and errors you can understand.
 
 **Everything is free. Nothing is locked behind a Pro version.** Microsoft 365, Google, the email log, alerts and diagnostics are all included.
 
@@ -117,7 +117,8 @@ Diagnostics also makes DNS lookups for your From domain's SPF, DKIM and DMARC re
 
 == Changelog ==
 
-= 1.2.20 =
+= 1.2.21 =
+* Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama SMTP. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.
 
