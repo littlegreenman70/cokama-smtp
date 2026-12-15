@@ -108,6 +108,10 @@ This plugin connects to these services only when you choose them as your mailer,
 
 Diagnostics also makes DNS lookups for your From domain's SPF, DKIM and DMARC records through your server's normal DNS resolver, only when you click Run diagnostics.
 
+= Can I help translate it? =
+
+Yes. Translations can be improved on translate.wordpress.org.
+
 == Screenshots ==
 
 1. Setup: choose Microsoft 365, Google or Other SMTP and follow the guide.
@@ -118,6 +122,7 @@ Diagnostics also makes DNS lookups for your From domain's SPF, DKIM and DMARC re
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama SMTP. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.

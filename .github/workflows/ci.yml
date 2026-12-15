@@ -44,6 +44,9 @@ jobs:
       - name: PHPCS
         run: composer lint
 
+      - name: i18n check
+        run: bash bin/check-i18n.sh
+
       - name: PHPStan
         run: composer analyse
 

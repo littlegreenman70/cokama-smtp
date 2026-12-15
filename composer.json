@@ -62,7 +62,8 @@
 	"scripts": {
 		"prefix-namespaces": [
 			"@php vendor/bin/strauss",
-			"@php bin/copy-core-assets.php vendor-prefixed"
+			"@php bin/copy-core-assets.php vendor-prefixed",
+			"@php bin/rewrite-core-domain.php vendor-prefixed"
 		],
 		"post-install-cmd": [
 			"@prefix-namespaces"
@@ -78,7 +79,9 @@
 			"@test:unit",
 			"@test:integration"
 		],
-		"build": "@php bin/build.php"
+		"build": "@php bin/build.php",
+		"i18n": "bash bin/build-i18n.sh",
+		"check:i18n": "bash bin/check-i18n.sh"
 	},
 	"config": {
 		"allow-plugins": {

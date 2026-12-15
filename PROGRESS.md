@@ -44,3 +44,11 @@
 ## 2026-12-01 (Prompt 15 follow-up)
 
 - Require tagged `cokama/tools-core` ^1.3 so CI can resolve the renamed core on GitHub main.
+
+## Prompt 15: translation pass (2026-12-15)
+
+- Every PHP, JS and user-facing literal wrapped with gettext functions using the literal `cokama-smtp` domain, with `/* translators: */` comments and numbered placeholders where needed.
+- `languages/cokama-smtp.pot` regenerated after the core domain rewrite so it includes bundled core strings.
+- Draft `de_DE`, `fr_FR`, `es_ES`, `it_IT`, `nl_NL` `.po`, `.mo` and JS `.json` files added; `bin/build-i18n.sh` and `bin/build.php` include `languages/` in builds.
+- `bin/check-i18n.sh` added and wired into CI; readme changelog and translate.wordpress.org FAQ entry added under 1.2.21.
+- Translation proof PHPUnit integration test added; quick targeted run passed. Next: nightly review (full PHPUnit, Playwright, screenshots, local smoke, Plugin Check, zip build, CI checks).

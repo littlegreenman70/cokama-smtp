@@ -1,0 +1,3046 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama SMTP 1.2.21\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-smtp\n"
+"POT-Creation-Date: 2026-12-15T18:05:56+00:00\n"
+"PO-Revision-Date: 2026-12-15 18:00+0000\n"
+"Last-Translator: Cokama draft\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: cokama-smtp\n"
+"X-Generator: Cokama draft\n"
+
+#. Plugin Name of the plugin
+#: cokama-smtp.php
+msgid "Cokama SMTP"
+msgstr "Cokama SMTP"
+
+#. Plugin URI of the plugin
+#: cokama-smtp.php
+msgid "https://cokama.com/tools/smtp/"
+msgstr "https://cokama.com/tools/smtp/"
+
+#. Description of the plugin
+#: cokama-smtp.php
+msgid ""
+"Send WordPress email through Microsoft 365, Google or any SMTP server. "
+"Plain-English errors and a capped log."
+msgstr ""
+"Senden Sie WordPress-E-Mails über Microsoft 365, Google oder einen "
+"beliebigen SMTP-Server. Plain-English-Fehler und ein gedeckeltes Protokoll."
+
+#. Author of the plugin
+#: cokama-smtp.php
+msgid "iWorks Ireland"
+msgstr "iWorks Ireland"
+
+#. Author URI of the plugin
+#: cokama-smtp.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: cokama-smtp.php:47
+#, php-format
+msgid ""
+"Cokama SMTP requires PHP %1$s or higher. This site is running PHP %2$s."
+msgstr ""
+"Cokama SMTP erfordert PHP %1$s oder höher. Auf dieser Website läuft PHP "
+"%2$s."
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: cokama-smtp.php:60
+#, php-format
+msgid ""
+"Cokama SMTP requires WordPress %1$s or higher. This site is running "
+"WordPress %2$s."
+msgstr ""
+"Cokama SMTP erfordert WordPress %1$s oder höher. Auf dieser Website läuft "
+"WordPress %2$s."
+
+#: cokama-smtp.php:71
+msgid ""
+"Cokama SMTP is missing its vendor-prefixed library. Run composer install, or"
+" install the release zip from wordpress.org."
+msgstr ""
+"Cokama SMTP fehlt seine Vendor-präfixierte Bibliothek. Führen Sie Composer "
+"Install oder installieren Sie die Release-Zip von wordpress.org."
+
+#: cokama-smtp.php:109
+msgid "Cokama SMTP could not load its shared tools library."
+msgstr "Cokama SMTP konnte seine Shared Tools Library nicht laden."
+
+#: src/Admin/Actions.php:59
+msgid "Sorry, you are not allowed to do that."
+msgstr "Tut mir leid, das ist Ihnen nicht erlaubt."
+
+#: src/Admin/Actions.php:155
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: src/Admin/Actions.php:157
+msgid "Next: click \"Connect with Google\"."
+msgstr "Weiter: Klicken Sie auf \"Connect with Google\"."
+
+#: src/Admin/Actions.php:159
+msgid "Next: send a test email."
+msgstr "Weiter: Senden Sie eine Test-E-Mail."
+
+#: src/Admin/Actions.php:178
+msgid "Enter a valid email address to send the test to."
+msgstr "Geben Sie eine gültige E-Mail-Adresse ein, um den Test zu senden."
+
+#. translators: %s: site name
+#: src/Admin/Actions.php:186
+#, php-format
+msgid "Test email from %s"
+msgstr "Test-E-Mail von %s"
+
+#: src/Admin/Actions.php:193
+msgid "Good news: this email was sent by Cokama SMTP."
+msgstr "Gute Nachrichten: Diese E-Mail wurde von Cokama SMTP gesendet."
+
+#. translators: %s: mailer name
+#: src/Admin/Actions.php:195
+#, php-format
+msgid "Sent through: %s"
+msgstr "Gesendet durch: %s"
+
+#. translators: %s: date and time
+#: src/Admin/Actions.php:197
+#, php-format
+msgid "Sent at: %s"
+msgstr "Gesendet an: %s"
+
+#. translators: %s: site URL
+#: src/Admin/Actions.php:199
+#, php-format
+msgid "Website: %s"
+msgstr "Website: %s"
+
+#: src/Admin/Actions.php:201
+msgid ""
+"If this arrived in spam or junk, run Diagnostics in the plugin to check SPF,"
+" DKIM and DMARC for your domain."
+msgstr ""
+"Wenn dies in Spam oder Junk angekommen ist, führen Sie Diagnostics im Plugin"
+" aus, um SPF, DKIM und DMARC für Ihre Domain zu überprüfen."
+
+#. translators: 1: address, 2: milliseconds
+#: src/Admin/Actions.php:231
+#, php-format
+msgid "Test email sent to %1$s in %2$d ms."
+msgstr "Test-E-Mail an %1$s in %2$d ms."
+
+#: src/Admin/Actions.php:241
+msgid "The test email could not be sent."
+msgstr "Die Test-E-Mail konnte nicht gesendet werden."
+
+#: src/Admin/Actions.php:245
+msgid ""
+"wp_mail() returned false without an error message. Another plugin may have "
+"blocked the email."
+msgstr ""
+"wp_mail() hat false ohne Fehlermeldung zurückgegeben. Ein anderes Plugin hat"
+" die E-Mail möglicherweise blockiert."
+
+#: src/Admin/Actions.php:263
+msgid "Save the Google client ID and client secret first."
+msgstr "Speichern Sie zuerst die Google-Client-ID und das Clientgeheimnis."
+
+#: src/Admin/Actions.php:296
+msgid "The Google sign-in link expired. Click \"Connect with Google\" again."
+msgstr ""
+"Der Google-Anmeldelink ist abgelaufen. Klicken Sie erneut auf \"Connect with"
+" Google\"."
+
+#: src/Admin/Actions.php:302 src/Admin/Actions.php:318
+msgid "Google did not connect."
+msgstr "Google hat sich nicht angeschlossen."
+
+#. translators: %s: email
+#: src/Admin/Actions.php:314
+#, php-format
+msgid "Connected to Google as %s. Next: send a test email."
+msgstr "Verbunden mit Google als %s. Weiter: Senden Sie eine Test-E-Mail."
+
+#: src/Admin/Actions.php:315
+msgid "Connected to Google. Next: send a test email."
+msgstr "Verbunden mit Google. Weiter: Senden Sie eine Test-E-Mail."
+
+#: src/Admin/Actions.php:332
+msgid "Disconnected from Google."
+msgstr "Von Google getrennt."
+
+#: src/Admin/Actions.php:345
+msgid "Email log cleared."
+msgstr "E-Mail-Log gelöscht."
+
+#: src/Admin/Actions.php:361
+msgid "This email cannot be resent because its content was not kept."
+msgstr ""
+"Diese E-Mail kann nicht erneut gesendet werden, da ihr Inhalt nicht "
+"gespeichert wurde."
+
+#: src/Admin/Actions.php:363
+msgid "Email resent."
+msgstr "E-Mail erneut gesendet."
+
+#: src/Admin/Actions.php:365
+msgid ""
+"Resending failed again. See the newest entry in the log for the reason."
+msgstr ""
+"Resending scheiterte erneut. Sehen Sie den neuesten Eintrag im Protokoll für"
+" den Grund."
+
+#: src/Admin/Screens.php:41
+msgid "WordPress default (PHP mail)"
+msgstr "WordPress Standard (PHP Mail)"
+
+#: src/Admin/Screens.php:42
+msgid "Microsoft 365"
+msgstr "Microsoft 365"
+
+#: src/Admin/Screens.php:43
+msgid "Google Workspace / Gmail"
+msgstr "Google Arbeitsbereich / Gmail"
+
+#: src/Admin/Screens.php:44 src/Checks/MailerCheck.php:69
+msgid "Other SMTP"
+msgstr "Sonstige SMTP"
+
+#: src/Admin/Screens.php:55 src/Admin/Screens.php:554
+msgid "Sent"
+msgstr "Gesendet"
+
+#: src/Admin/Screens.php:55 src/Admin/Screens.php:555
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: src/Admin/Screens.php:65
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:104
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Sie haben keine Berechtigung, auf diese Seite zuzugreifen."
+
+#: src/Admin/Screens.php:69
+msgid "Setup"
+msgstr "Einrichtung"
+
+#: src/Admin/Screens.php:70
+msgid "Send a test"
+msgstr "Test senden"
+
+#: src/Admin/Screens.php:71
+msgid "Email log"
+msgstr "E-Mail-Protokoll"
+
+#: src/Admin/Screens.php:72
+msgid "Diagnostics"
+msgstr "Diagnose"
+
+#: src/Admin/Screens.php:132
+msgid "How to fix it"
+msgstr "Wie man es repariert"
+
+#: src/Admin/Screens.php:134
+msgid "Technical message"
+msgstr "Technische Meldung"
+
+#: src/Admin/Screens.php:157
+msgid "1. How should this site send email?"
+msgstr "1. Wie sollte diese Website E-Mails versenden?"
+
+#: src/Admin/Screens.php:158
+msgid "Mailer"
+msgstr "Mailer"
+
+#: src/Admin/Screens.php:160
+msgid ""
+"Your Microsoft 365 / Outlook business mailbox, through the Microsoft Graph "
+"API. No SMTP password, no redirect loop."
+msgstr ""
+"Ihre Microsoft 365 / Outlook Business-Mailbox, über die Microsoft Graph API."
+" Kein SMTP-Passwort, keine Umleitungsschleife."
+
+#: src/Admin/Screens.php:161
+msgid ""
+"Google Workspace or a Gmail account, through the Gmail API with Google sign-"
+"in."
+msgstr ""
+"Google Workspace oder ein Gmail-Konto über Gmail API mit Google-Anmeldung."
+
+#: src/Admin/Screens.php:162
+msgid ""
+"Any SMTP server: your host, Brevo, Mailgun, SendGrid, Amazon SES, Postmark, "
+"Zoho and others."
+msgstr ""
+"Jeder SMTP-Server: Ihr Host, Brevo, Mailgun, SendGrid, Amazon SES, Postmark,"
+" Zoho und andere."
+
+#: src/Admin/Screens.php:163
+msgid "Leave email to the web server. Often blocked or sent to spam."
+msgstr ""
+"Hinterlassen Sie E-Mails an den Webserver. Oft blockiert oder an Spam "
+"gesendet."
+
+#: src/Admin/Screens.php:177
+msgid "2. Connect it"
+msgstr "2. Verbinden Sie es"
+
+#: src/Admin/Screens.php:182
+msgid ""
+"Nothing to connect. WordPress will hand emails to the web server, as it does"
+" without this plugin. The email log and alerts below still work."
+msgstr ""
+"Nichts zu verbinden. WordPress wird E-Mails an den Webserver übergeben, wie "
+"es ohne dieses Plugin der Fall ist. Das E-Mail-Log und die "
+"Benachrichtigungen unten funktionieren immer noch."
+
+#: src/Admin/Screens.php:188
+msgid "3. Who emails come from"
+msgstr "3. Von wem E-Mails kommen"
+
+#: src/Admin/Screens.php:192 src/Checks/FromAddressCheck.php:39
+msgid "From address"
+msgstr "Von der Anschrift"
+
+#: src/Admin/Screens.php:196
+msgid ""
+"With Microsoft 365, emails are always sent from the mailbox above, so this "
+"is not used."
+msgstr ""
+"Mit Microsoft 365 werden E-Mails immer von der oben genannten Mailbox "
+"gesendet, so dass diese nicht verwendet wird."
+
+#: src/Admin/Screens.php:197
+msgid ""
+"A real address on your own domain, for example hello@yourdomain.com. With "
+"Google, leave it empty to use the connected account."
+msgstr ""
+"Eine echte Adresse auf Ihrer eigenen Domain, zum Beispiel "
+"hello@yourdomain.com. Lassen Sie es bei Google leer, um das verbundene Konto"
+" zu verwenden."
+
+#: src/Admin/Screens.php:199
+msgid "Force From address"
+msgstr "Kraft von der Adresse"
+
+#: src/Admin/Screens.php:199
+msgid ""
+"Use this address for every email, even when another plugin sets its own. "
+"Recommended: mail services reject addresses you do not own. Replies still go"
+" to the Reply-To a form sets."
+msgstr ""
+"Verwenden Sie diese Adresse für jede E-Mail, auch wenn ein anderes Plugin "
+"seine eigenen setzt. Empfohlen: E-Mail-Dienste lehnen Adressen ab, die Sie "
+"nicht besitzen. Antworten gehen immer noch zu den Antwort-auf ein Formular-"
+"Sets."
+
+#: src/Admin/Screens.php:200
+msgid "From name"
+msgstr "Vom Namen"
+
+#: src/Admin/Screens.php:200
+msgid ""
+"For example your business name. Used when a plugin does not set its own name"
+" (or always, if forced below)."
+msgstr ""
+"Zum Beispiel Ihren Firmennamen. Wird verwendet, wenn ein Plugin keinen "
+"eigenen Namen festlegt (oder immer, wenn unten erzwungen)."
+
+#: src/Admin/Screens.php:201
+msgid "Force From name"
+msgstr "Kraft vom Namen"
+
+#: src/Admin/Screens.php:201
+msgid "Use this name for every email."
+msgstr "Verwenden Sie diesen Namen für jede E-Mail."
+
+#: src/Admin/Screens.php:202
+msgid "Return path (SMTP only)"
+msgstr "Rückweg (nur SMTP)"
+
+#: src/Admin/Screens.php:202
+msgid ""
+"Send bounce messages to the From address. Helps SPF alignment with most SMTP"
+" providers."
+msgstr ""
+"Senden Sie Bounce-Nachrichten an die From-Adresse. Hilft SPF bei der "
+"Ausrichtung auf die meisten SMTP-Anbieter."
+
+#: src/Admin/Screens.php:203
+msgid "DKIM selector (optional)"
+msgstr "DKIM-Selektor (fakultativ)"
+
+#: src/Admin/Screens.php:203
+msgid ""
+"Only for Diagnostics. If your SMTP provider gave you a DKIM record like "
+"abc._domainkey.yourdomain.com, enter abc. Microsoft 365 and Google are "
+"detected automatically."
+msgstr ""
+"Nur für Diagnostik. Wenn Ihr SMTP-Anbieter Ihnen einen DKIM-Datensatz wie "
+"abc. domainkey.yourdomain.com gegeben hat, geben Sie abc ein. Microsoft 365 "
+"und Google werden automatisch erkannt."
+
+#: src/Admin/Screens.php:208
+msgid "4. Email log and alerts"
+msgstr "4. E-Mail-Protokoll und Warnungen"
+
+#: src/Admin/Screens.php:210
+msgid "Keep an email log"
+msgstr "Führen Sie ein E-Mail-Log"
+
+#: src/Admin/Screens.php:210
+msgid "Records the date, recipient, subject, result and error for each email."
+msgstr ""
+"Registriert Datum, Empfänger, Betreff, Ergebnis und Fehler für jede E-Mail."
+
+#: src/Admin/Screens.php:211
+msgid "Also keep message content"
+msgstr "Halten Sie auch Nachrichteninhalte"
+
+#: src/Admin/Screens.php:211
+msgid ""
+"Needed to resend an email from the log. Off by default because emails such "
+"as password resets contain private links."
+msgstr ""
+"Sie müssen eine E-Mail aus dem Protokoll erneut senden. Standardmäßig "
+"ausgeschaltet, da E-Mails wie Passwort-Resets private Links enthalten."
+
+#: src/Admin/Screens.php:212
+msgid "Delete log entries after"
+msgstr "Log-Einträge löschen nach"
+
+#: src/Admin/Screens.php:212
+msgid "days"
+msgstr "Tage"
+
+#: src/Admin/Screens.php:213
+msgid "Keep at most"
+msgstr "höchstens halten"
+
+#: src/Admin/Screens.php:213
+msgid "entries (oldest are deleted first)"
+msgstr "Einträge (älteste werden zuerst gelöscht)"
+
+#: src/Admin/Screens.php:214
+msgid "Email me when sending fails"
+msgstr "E-Mail an mich, wenn das Senden fehlschlägt"
+
+#: src/Admin/Screens.php:214
+msgid ""
+"At most one alert per hour, sent with the server's own mail() so it does not"
+" depend on the connection that failed. With Microsoft 365, also warns two "
+"weeks before the client secret expires."
+msgstr ""
+"Höchstens eine Warnung pro Stunde, gesendet mit dem eigenen mail() des "
+"Servers, so dass es nicht von der Verbindung abhängt, die fehlgeschlagen "
+"ist. Mit Microsoft 365 warnt auch zwei Wochen, bevor das Kundengeheimnis "
+"abläuft."
+
+#: src/Admin/Screens.php:215
+msgid "Alert address"
+msgstr "Warnanschrift"
+
+#: src/Admin/Screens.php:215
+msgid ""
+"Leave empty to use the site admin email. Use an address on a different "
+"provider if you can."
+msgstr ""
+"Lassen Sie leer, um die Website Admin E-Mail zu verwenden. Verwenden Sie "
+"eine Adresse bei einem anderen Anbieter, wenn Sie können."
+
+#: src/Admin/Screens.php:218
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+#: src/Admin/Screens.php:232
+msgid "Set up Microsoft 365 (about 10 minutes, needs a Microsoft 365 admin)"
+msgstr ""
+"Microsoft 365 einrichten (ca. 10 Minuten, benötigt einen Microsoft "
+"365-Admin)"
+
+#: src/Admin/Screens.php:234
+msgid ""
+"Sign in to the <a "
+"href=\"https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade\""
+" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft Entra admin "
+"centre</a> and go to <strong>App registrations → New registration</strong>."
+msgstr ""
+"Melden Sie sich bei <a "
+"href=\"https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade\""
+" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft Entra Admin "
+"Center</a> an und gehen Sie zu <strong>App Registrierungen → Neue "
+"Registrierung</strong>."
+
+#. translators: %s: suggested app name
+#: src/Admin/Screens.php:236
+#, php-format
+msgid ""
+"Name it something you will recognise, for example <code>%s</code>. Choose "
+"<strong>Accounts in this organizational directory only</strong>. Leave "
+"Redirect URI empty. Click Register."
+msgstr ""
+"Nennen Sie es etwas, das Sie erkennen werden, zum Beispiel <code>%s</code>. "
+"Wählen Sie <strong>Accounts in diesem Organisationsverzeichnis "
+"only</strong>. Lassen Sie Redirect URI leer. Klicken Sie auf Register."
+
+#: src/Admin/Screens.php:237
+msgid ""
+"On the app's <strong>Overview</strong> page, copy the <strong>Application "
+"(client) ID</strong> and the <strong>Directory (tenant) ID</strong> into the"
+" fields below."
+msgstr ""
+"Kopieren Sie auf der <strong>Overview</strong>-Seite der App die "
+"<strong>Application (Client) ID</strong> und die <strong>Directory (Mieter) "
+"ID</strong> in die folgenden Felder."
+
+#: src/Admin/Screens.php:238
+msgid ""
+"Go to <strong>Certificates &amp; secrets → Client secrets → New client "
+"secret</strong>. Pick the longest expiry offered. Copy the "
+"<strong>Value</strong> column straight away (not the Secret ID; the Value is"
+" only shown once) and note the <strong>Expires</strong> date."
+msgstr ""
+"Gehen Sie zu <strong>Certificates &amp; Secrets → Client Secrets → New "
+"Client Secret</strong>. Wählen Sie das längste angebotene Ablaufdatum. "
+"Kopieren Sie die <strong>Value</strong>-Spalte sofort (nicht die Secret ID; "
+"der Wert wird nur einmal angezeigt) und notieren Sie sich das "
+"<strong>Expires</strong>-Datum."
+
+#: src/Admin/Screens.php:239
+msgid ""
+"Go to <strong>API permissions → Add a permission → Microsoft Graph → "
+"Application permissions</strong>, tick <strong>Mail.Send</strong>, and click"
+" Add. Then click <strong>Grant admin consent for &lt;your "
+"organisation&gt;</strong> and check the status shows a green tick."
+msgstr ""
+"Gehen Sie zu <strong>API-Berechtigungen → Hinzufügen einer Berechtigung → "
+"Microsoft Graph → Anwendungsberechtigungen</strong>, kreuzen Sie "
+"<strong>Mail.Send</strong> an und klicken Sie auf Hinzufügen. Klicken Sie "
+"dann auf <strong>Grant Administrator Zustimmung für &lt;your "
+"Organisation&gt;</strong> und überprüfen Sie den Status zeigt ein grünes "
+"Häkchen."
+
+#: src/Admin/Screens.php:240
+msgid ""
+"Recommended: Mail.Send as an application permission can send as any mailbox "
+"in your organisation. Ask your admin to limit the app to the one mailbox "
+"below with <a href=\"https://learn.microsoft.com/en-us/exchange/permissions-"
+"exo/application-rbac\" target=\"_blank\" rel=\"noopener noreferrer\">RBAC "
+"for Applications in Exchange Online</a>."
+msgstr ""
+"Empfohlen: Mail.Send als Anwendungsberechtigung kann wie jedes Postfach in "
+"Ihrer Organisation gesendet werden. Bitten Sie Ihren Administrator, die App "
+"mit <a href=\"https://learn.microsoft.com/en-us/exchange/permissions-"
+"exo/application-rbac\" target=\"_blank\" rel=\"noopener noreferrer\">RBAC "
+"für Anwendungen in Exchange Online</a> auf das eine Postfach unten zu "
+"beschränken."
+
+#: src/Admin/Screens.php:242
+msgid ""
+"Why not SMTP? Microsoft is retiring password sign-in over SMTP. The Graph "
+"API is Microsoft's supported way for apps to send mail, and this setup never"
+" needs a browser redirect, so there is no sign-in loop to get stuck in."
+msgstr ""
+"Warum nicht SMTP? Microsoft zieht die Passwort-Anmeldung über SMTP zurück. "
+"Der Graph API ist eine Microsoft's-unterstützte Methode für Apps, um E-Mails"
+" zu senden, und dieses Setup benötigt niemals eine Browserumleitung, so dass"
+" es keine Anmeldeschleife gibt, in der man stecken bleiben kann."
+
+#: src/Admin/Screens.php:246
+msgid "Directory (tenant) ID"
+msgstr "Verzeichnis (Mieter) ID"
+
+#: src/Admin/Screens.php:246
+msgid "A GUID like 1a2b3c4d-..., or yourcompany.onmicrosoft.com."
+msgstr "Eine GUID wie 1a2b3c4d-... oder yourcompany.onmicrosoft.com."
+
+#: src/Admin/Screens.php:247
+msgid "Application (client) ID"
+msgstr "ID des Antrags (Client)"
+
+#: src/Admin/Screens.php:248
+msgid "Client secret value"
+msgstr "Geheimwert des Kunden"
+
+#: src/Admin/Screens.php:249
+msgid "Client secret expires on"
+msgstr "Client Secret läuft ab am"
+
+#: src/Admin/Screens.php:249
+msgid "From the Expires column. We email you two weeks before it runs out."
+msgstr ""
+"Aus der Spalte Expires. Wir schicken Ihnen eine E-Mail, zwei Wochen bevor es"
+" abläuft."
+
+#: src/Admin/Screens.php:250
+msgid "Send from mailbox"
+msgstr "Senden aus Mailbox"
+
+#: src/Admin/Screens.php:250
+msgid ""
+"The primary address of a licensed user or a shared mailbox, for example "
+"hello@yourdomain.com. Every email is sent from this address."
+msgstr ""
+"Die primäre Adresse eines lizenzierten Benutzers oder einer freigegebenen "
+"Mailbox, zum Beispiel hello@yourdomain.com. Jede E-Mail wird von dieser "
+"Adresse gesendet."
+
+#. translators: %s: Google account email
+#: src/Admin/Screens.php:271
+#, php-format
+msgid "Connected as %s"
+msgstr "Verbunden als %s"
+
+#: src/Admin/Screens.php:272
+msgid "your Google account"
+msgstr "Ihr Google-Konto"
+
+#: src/Admin/Screens.php:275
+msgid "Disconnect"
+msgstr "Trennung"
+
+#: src/Admin/Screens.php:280
+msgid "Set up Google (about 10 minutes)"
+msgstr "Google einrichten (ca. 10 Minuten)"
+
+#: src/Admin/Screens.php:282
+msgid ""
+"Open the <a href=\"https://console.cloud.google.com/projectcreate\" "
+"target=\"_blank\" rel=\"noopener noreferrer\">Google Cloud console</a>, "
+"signed in as the account that will send the email, and create a project (for"
+" example \"Website email\")."
+msgstr ""
+"Öffnen Sie die <a href=\"https://console.cloud.google.com/projectcreate\" "
+"target=\"_blank\" rel=\"noopener noreferrer\">Google Cloud-Konsole</a>, die "
+"als Konto angemeldet ist, das die E-Mail sendet, und erstellen Sie ein "
+"Projekt (z. B. \"Website-E-Mail\")."
+
+#: src/Admin/Screens.php:283
+msgid ""
+"Go to <strong>APIs &amp; Services → Library</strong>, search for "
+"<strong>Gmail API</strong> and click <strong>Enable</strong>."
+msgstr ""
+"Gehen Sie zu <strong>APIs &amp; Services → Library</strong>, suchen Sie nach"
+" <strong>Gmail API</strong> und klicken Sie auf <strong>Enable</strong>."
+
+#: src/Admin/Screens.php:284
+msgid ""
+"Go to <strong>Google Auth Platform</strong> (OAuth consent screen) and click"
+" Get started. For <strong>Audience</strong>: with Google Workspace choose "
+"<strong>Internal</strong>. With a personal Gmail account choose "
+"<strong>External</strong>, then on the Audience page click <strong>Publish "
+"app</strong> so it is \"In production\". Apps left in \"Testing\" are "
+"disconnected by Google after 7 days."
+msgstr ""
+"Gehen Sie zu <strong>Google Auth Platform</strong> (OAuth "
+"Zustimmungsbildschirm) und klicken Sie auf Starten. Für "
+"<strong>Audience</strong>: mit Google Workspace wählen Sie "
+"<strong>Internal</strong>. Mit einem persönlichen Gmail-Konto wählen Sie "
+"<strong>External</strong>, dann auf der Publikumsseite auf <strong>Publish "
+"app</strong>, so dass es \"In Produktion\" ist. Apps, die in \"Testen\" "
+"gelassen wurden, werden von Google nach 7 Tagen getrennt."
+
+#: src/Admin/Screens.php:285
+msgid ""
+"Go to <strong>Clients → Create client</strong>, choose <strong>Web "
+"application</strong>, and under <strong>Authorised redirect URIs</strong> "
+"add exactly this address:"
+msgstr ""
+"Gehen Sie zu <strong>Clients → Erstellen Sie client</strong>, wählen Sie "
+"<strong>Web application</strong> und fügen Sie unter <strong>Authorized "
+"redirect URIs</strong> genau diese Adresse hinzu:"
+
+#: src/Admin/Screens.php:287
+msgid ""
+"Click Create, copy the <strong>Client ID</strong> and <strong>Client "
+"secret</strong> into the fields below, and save."
+msgstr ""
+"Klicken Sie auf Erstellen, kopieren Sie die <strong>Client ID</strong> und "
+"<strong>Client secret</strong> in die folgenden Felder und speichern Sie."
+
+#: src/Admin/Screens.php:288
+msgid ""
+"Click <strong>Connect with Google</strong> and approve \"Send email on your "
+"behalf\". With External apps Google shows \"Google hasn't verified this "
+"app\": click <strong>Advanced → Go to (your app)</strong>. That is expected,"
+" because the app is yours."
+msgstr ""
+"Klicken Sie auf <strong>Connect mit Google</strong> und genehmigen Sie "
+"\"E-Mail in Ihrem Namen senden\". Mit externen Apps zeigt Google \"Google "
+"hat diese App nicht verifiziert\": Klicken Sie auf <strong>Advanced → Gehen "
+"Sie zu (Ihre App)</strong>. Das wird erwartet, denn die App gehört Ihnen."
+
+#: src/Admin/Screens.php:290
+msgid ""
+"Your credentials stay on this site. Emails go straight from your server to "
+"Google; nothing passes through iWorks Ireland."
+msgstr ""
+"Ihre Anmeldeinformationen bleiben auf dieser Website. E-Mails gehen direkt "
+"von Ihrem Server zu Google; nichts geht durch iWorks Ireland."
+
+#: src/Admin/Screens.php:295
+msgid "Client ID"
+msgstr "Kunden-ID"
+
+#: src/Admin/Screens.php:295
+msgid "Ends in .apps.googleusercontent.com"
+msgstr "Enden in .apps.googleusercontent.com"
+
+#: src/Admin/Screens.php:296
+msgid "Client secret"
+msgstr "Kundengeheimnis"
+
+#: src/Admin/Screens.php:300
+msgid "Connect with Google"
+msgstr "Verbindung mit Google"
+
+#: src/Admin/Screens.php:302
+msgid ""
+"Save the client ID and secret, then a \"Connect with Google\" button appears"
+" here."
+msgstr ""
+"Speichern Sie die Client-ID und das Geheimnis, dann erscheint hier eine "
+"Schaltfläche \"Connect with Google\"."
+
+#: src/Admin/Screens.php:316
+msgid "Fill in for:"
+msgstr "Ausfüllen für:"
+
+#: src/Admin/Screens.php:329
+msgid ""
+"Using Microsoft 365 or Gmail? Choose them above instead: both are retiring "
+"password sign-in over SMTP."
+msgstr ""
+"Mit Microsoft 365 oder Gmail? Wählen Sie sie stattdessen oben aus: Beide "
+"ziehen die Passwortanmeldung über SMTP zurück."
+
+#: src/Admin/Screens.php:332
+msgid "SMTP host"
+msgstr "SMTP-Host"
+
+#: src/Admin/Screens.php:333
+msgid "Encryption"
+msgstr "Verschlüsselung"
+
+#: src/Admin/Screens.php:336
+msgid "TLS / STARTTLS (usually port 587)"
+msgstr "TLS / STARTTLS (in der Regel Port 587)"
+
+#: src/Admin/Screens.php:337
+msgid "SSL (usually port 465)"
+msgstr "SSL (normalerweise Port 465)"
+
+#: src/Admin/Screens.php:338
+msgid "None (upgrades to TLS if the server offers it)"
+msgstr "Keine (Upgrades auf TLS, wenn der Server es anbietet)"
+
+#: src/Admin/Screens.php:344
+msgid "Port"
+msgstr "Hafen"
+
+#: src/Admin/Screens.php:345
+msgid "Sign in"
+msgstr "Zeichen"
+
+#: src/Admin/Screens.php:345
+msgid "Almost every provider needs a username and password (or API key)."
+msgstr ""
+"Fast jeder Anbieter benötigt einen Benutzernamen und ein Passwort (oder "
+"einen API-Schlüssel)."
+
+#: src/Admin/Screens.php:346
+msgid "Username"
+msgstr "Benutzername"
+
+#: src/Admin/Screens.php:347
+msgid "Password or API key"
+msgstr "Passwort oder API Schlüssel"
+
+#: src/Admin/Screens.php:436
+msgid "Set in wp-config.php"
+msgstr "In wp-config.php festlegen"
+
+#. translators: %s: constant name
+#: src/Admin/Screens.php:438
+#, php-format
+msgid "Defined by the %s constant in wp-config.php."
+msgstr "Definiert durch die %s-Konstante in wp-config.php."
+
+#: src/Admin/Screens.php:442
+msgid "Saved. Leave empty to keep it."
+msgstr "Gerettet. Lassen Sie es leer, um es zu behalten."
+
+#: src/Admin/Screens.php:445
+msgid ""
+"The saved value can no longer be decrypted (the site's security keys "
+"changed). Please enter it again."
+msgstr ""
+"Der gespeicherte Wert kann nicht mehr entschlüsselt werden (die "
+"Sicherheitsschlüssel der Site wurden geändert). Bitte geben Sie es noch "
+"einmal ein."
+
+#: src/Admin/Screens.php:447
+msgid "Remove the saved value"
+msgstr "Entfernen Sie den gespeicherten Wert"
+
+#. translators: %s: mailer name
+#: src/Admin/Screens.php:478
+#, php-format
+msgid "Currently sending through: %s"
+msgstr "Derzeit senden durch: %s"
+
+#: src/Admin/Screens.php:482
+msgid "Send a test email to"
+msgstr "Eine Test-E-Mail an"
+
+#: src/Admin/Screens.php:484
+msgid "Send as HTML"
+msgstr "Senden Sie als HTML"
+
+#: src/Admin/Screens.php:485
+msgid ""
+"Tip: send it to an address at a different provider (for example a Gmail "
+"address if you send from Microsoft 365) to see whether it lands in the inbox"
+" or spam."
+msgstr ""
+"Tipp: Senden Sie es an eine Adresse bei einem anderen Anbieter (z. B. eine "
+"Gmail-Adresse, wenn Sie von Microsoft 365 senden), um zu sehen, ob es im "
+"Posteingang oder Spam landet."
+
+#: src/Admin/Screens.php:486
+msgid "Send test email"
+msgstr "Test-E-Mail senden"
+
+#: src/Admin/Screens.php:502
+msgid ""
+"\"Sent\" means the mail service accepted it. Check the inbox (and the spam "
+"folder) to confirm delivery. If it went to spam, run Diagnostics."
+msgstr ""
+"\"Gesendet\" bedeutet, dass der Postdienst es akzeptiert hat. Überprüfen Sie"
+" den Posteingang (und den Spam-Ordner), um die Lieferung zu bestätigen. Wenn"
+" es zu Spam ging, führen Sie Diagnose aus."
+
+#: src/Admin/Screens.php:507
+msgid "SMTP conversation (passwords hidden)"
+msgstr "SMTP Konversation (Passwörter versteckt)"
+
+#: src/Admin/Screens.php:538
+msgid ""
+"The email log is switched off. Turn it on in Setup → Email log and alerts."
+msgstr ""
+"Das E-Mail-Log ist ausgeschaltet. Schalten Sie es in Setup → E-Mail-"
+"Protokoll und Warnungen ein."
+
+#: src/Admin/Screens.php:553
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:118
+#: vendor-prefixed/assets/js/iwt-core.js:250
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:250
+msgid "All"
+msgstr "Alle"
+
+#: src/Admin/Screens.php:571
+msgid "Search recipient or subject"
+msgstr "Suchempfänger oder -subjekt"
+
+#: src/Admin/Screens.php:572
+msgid "Recipient or subject"
+msgstr "Empfänger oder Subjekt"
+
+#: src/Admin/Screens.php:573
+msgid "Search"
+msgstr "Suchen"
+
+#: src/Admin/Screens.php:577
+msgid "No emails logged yet."
+msgstr "Noch keine E-Mails protokolliert."
+
+#: src/Admin/Screens.php:581 src/Admin/Screens.php:669
+#: vendor-prefixed/cokama/tools-core/src/Report.php:59
+msgid "Date"
+msgstr "Datum"
+
+#: src/Admin/Screens.php:582
+msgid "Status"
+msgstr "Status"
+
+#: src/Admin/Screens.php:583 src/Admin/Screens.php:670
+msgid "To"
+msgstr "bis"
+
+#: src/Admin/Screens.php:584
+msgid "Subject"
+msgstr "Thema"
+
+#: src/Admin/Screens.php:585 src/Admin/Screens.php:671
+msgid "Sent through"
+msgstr "Gesendet durch"
+
+#: src/Admin/Screens.php:600 src/Admin/Screens.php:667
+msgid "(no subject)"
+msgstr "(kein Thema)"
+
+#. translators: 1: retention period, 2: number of log entries kept
+#: src/Admin/Screens.php:628
+#, php-format
+msgid ""
+"Entries are deleted after %1$s, and only the newest %2$s are kept. Change "
+"this on the Setup tab."
+msgstr ""
+"Einträge werden nach %1$s gelöscht und nur die neueste %2$s behalten. Ändern"
+" Sie dies auf dem Setup-Tab."
+
+#. translators: %d: number of days
+#: src/Admin/Screens.php:631
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d Tag"
+msgstr[1] "%d Tage"
+
+#. translators: %d: number of log entries
+#: src/Admin/Screens.php:636
+#, php-format
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d-Eintrag"
+msgstr[1] "%d-Einträge"
+
+#: src/Admin/Screens.php:646
+msgid "Clear the log"
+msgstr "Löschen Sie das Protokoll"
+
+#: src/Admin/Screens.php:659
+msgid "Back to the log"
+msgstr "Zurück zum Logbuch"
+
+#: src/Admin/Screens.php:661
+msgid "This entry no longer exists."
+msgstr "Dieser Eintrag existiert nicht mehr."
+
+#: src/Admin/Screens.php:673
+msgid "Resend of"
+msgstr "Weitersendung von"
+
+#: src/Admin/Screens.php:676
+msgid "Headers"
+msgstr "Kopfzeilen"
+
+#: src/Admin/Screens.php:685
+msgid "Message"
+msgstr "Nachricht"
+
+#: src/Admin/Screens.php:688
+msgid "Resend this email"
+msgstr "Senden Sie diese E-Mail erneut"
+
+#: src/Admin/Screens.php:690
+msgid ""
+"Message content was not kept, so this email cannot be resent. Switch on "
+"\"Also keep message content\" on the Setup tab to resend future emails."
+msgstr ""
+"Der Inhalt der Nachricht wurde nicht gespeichert, so dass diese E-Mail nicht"
+" erneut gesendet werden kann. Schalten Sie auf der Registerkarte Einrichtung"
+" \"Auch Nachrichteninhalte behalten\" ein, um zukünftige E-Mails erneut zu "
+"senden."
+
+#: src/Admin/Screens.php:707
+msgid "Check your email setup"
+msgstr "Überprüfen Sie Ihre E-Mail-Einrichtung"
+
+#: src/Admin/Screens.php:708
+msgid ""
+"Signs in to your mail service without sending anything, and looks up SPF, "
+"DKIM and DMARC for your From domain. Takes a few seconds and changes "
+"nothing."
+msgstr ""
+"Melden Sie sich bei Ihrem E-Mail-Service an, ohne etwas zu senden, und "
+"suchen Sie nach SPF, DKIM und DMARC für Ihre From-Domain. Es dauert ein paar"
+" Sekunden und ändert nichts."
+
+#: src/Admin/Screens.php:709
+msgid "Run diagnostics"
+msgstr "Laufdiagnosen"
+
+#: src/Admin/Screens.php:714
+msgid "Diagnostics results"
+msgstr "Diagnoseergebnisse"
+
+#: src/Checks/ConflictsCheck.php:57
+msgid "Other email plugins"
+msgstr "Weitere E-Mail-Plugins"
+
+#: src/Checks/ConflictsCheck.php:99
+msgid "Another plugin has replaced WordPress's wp_mail()"
+msgstr "Ein weiteres Plugin ersetzt WordPress's wp_mail()"
+
+#. translators: %s: file path
+#: src/Checks/ConflictsCheck.php:101
+#, php-format
+msgid ""
+"wp_mail() is defined in %s instead of WordPress core, so emails may not go "
+"through Cokama SMTP at all."
+msgstr ""
+"wp_mail() ist in %s anstelle von WordPress-Kern definiert, so dass E-Mails "
+"möglicherweise überhaupt nicht durch Cokama SMTP gehen."
+
+#: src/Checks/ConflictsCheck.php:103
+msgid ""
+"Deactivate the plugin that file belongs to, or deactivate Cokama SMTP and "
+"use that plugin instead. Running both causes unpredictable results."
+msgstr ""
+"Deaktivieren Sie das Plugin, zu dem die Datei gehört, oder deaktivieren Sie "
+"Cokama SMTP und verwenden Sie stattdessen dieses Plugin. Beides führt zu "
+"unvorhersehbaren Ergebnissen."
+
+#: src/Checks/ConflictsCheck.php:110
+msgid "Another email plugin is active"
+msgstr "Ein weiteres E-Mail-Plugin ist aktiv"
+
+#. translators: %s: plugin names
+#: src/Checks/ConflictsCheck.php:112
+#, php-format
+msgid ""
+"Also active: %s. Two plugins changing how email is sent will fight each "
+"other, and whichever runs last wins."
+msgstr ""
+"Auch aktiv: %s. Zwei Plugins, die ändern, wie E-Mails gesendet werden, "
+"werden sich gegenseitig bekämpfen, und je nachdem, was zuletzt läuft, "
+"gewinnt."
+
+#: src/Checks/ConflictsCheck.php:114
+msgid ""
+"Keep one. If you are switching to Cokama SMTP, send a test email here first,"
+" then deactivate the other plugin."
+msgstr ""
+"Halten Sie einen. Wenn Sie zu Cokama SMTP wechseln, senden Sie hier zuerst "
+"eine Test-E-Mail und deaktivieren Sie dann das andere Plugin."
+
+#: src/Checks/ConflictsCheck.php:117
+msgid "Open Plugins"
+msgstr "Offene Plugins"
+
+#: src/Checks/ConflictsCheck.php:126
+msgid "No conflicting email plugins"
+msgstr "Keine widersprüchlichen E-Mail-Plugins"
+
+#: src/Checks/ConflictsCheck.php:127
+msgid "No other SMTP plugin is active and wp_mail() is WordPress's own."
+msgstr "Kein anderes SMTP-Plugin ist aktiv und wp_mail() ist WordPress's."
+
+#: src/Checks/ConnectionCheck.php:38
+msgid "Sign-in to the mail service"
+msgstr "Anmeldung zum Mail-Service"
+
+#: src/Checks/ConnectionCheck.php:60
+msgid "Signed in to Microsoft 365"
+msgstr "Unterzeichnet bei Microsoft 365"
+
+#: src/Checks/ConnectionCheck.php:61
+msgid ""
+"Microsoft accepted the tenant ID, client ID and client secret. If test "
+"emails still fail, the problem is the Mail.Send permission or the mailbox; "
+"send a test email to see the exact reason."
+msgstr ""
+"Microsoft akzeptierte die Mandanten-ID, die Client-ID und das "
+"Clientgeheimnis. Wenn Test-E-Mails immer noch fehlschlagen, ist das Problem "
+"die Mail.Send-Berechtigung oder die Mailbox; Senden Sie eine Test-E-Mail, um"
+" den genauen Grund zu sehen."
+
+#. translators: %s: Google account email
+#: src/Checks/ConnectionCheck.php:71
+#, php-format
+msgid "Connected to Google as %s"
+msgstr "Verbunden mit Google als %s"
+
+#: src/Checks/ConnectionCheck.php:72
+msgid "Google accepted the saved connection and issued a fresh access token."
+msgstr ""
+"Google akzeptierte die gespeicherte Verbindung und gab ein neues "
+"Zugangstoken aus."
+
+#. translators: 1: host, 2: port
+#: src/Checks/ConnectionCheck.php:138
+#, php-format
+msgid "Connected to %1$s on port %2$d"
+msgstr "Angeschlossen an %1$s am Port %2$d"
+
+#: src/Checks/ConnectionCheck.php:140
+msgid ""
+"The connection is encrypted and the username and password were accepted."
+msgstr ""
+"Die Verbindung ist verschlüsselt und der Benutzername und das Passwort "
+"wurden akzeptiert."
+
+#: src/Checks/ConnectionCheck.php:140
+msgid "The connection is encrypted. No sign-in is configured."
+msgstr "Die Verbindung ist verschlüsselt. Es ist kein Sign-in konfiguriert."
+
+#: src/Checks/ConnectionCheck.php:141
+msgid ""
+"Connected, but the connection is not encrypted. Passwords and emails travel "
+"in plain text."
+msgstr ""
+"Verbunden, aber die Verbindung ist nicht verschlüsselt. Passwörter und "
+"E-Mails reisen im Klartext."
+
+#: src/Checks/ConnectionCheck.php:142
+msgid "Choose TLS (port 587) or SSL (port 465) if your provider supports it."
+msgstr ""
+"Wählen Sie TLS (Port 587) oder SSL (Port 465), wenn Ihr Provider es "
+"unterstützt."
+
+#. translators: %s: raw error
+#: src/Checks/ConnectionCheck.php:175 src/Cli/Command.php:81
+#: src/Log/Alerts.php:111
+#, php-format
+msgid "Technical message: %s"
+msgstr "Technische Meldung: %s"
+
+#: src/Checks/ConnectionCheck.php:182 src/Checks/CredentialsCheck.php:65
+#: src/Checks/DkimCheck.php:72 src/Checks/FromAddressCheck.php:57
+#: src/Checks/MailerCheck.php:48 src/Checks/SecretExpiryCheck.php:54
+msgid "Open Setup"
+msgstr "Offenes Setup"
+
+#: src/Checks/ConnectionCheck.php:197
+msgid "Sign-in not tested"
+msgstr "Anmelden nicht getestet"
+
+#: src/Checks/ConnectionCheck.php:198
+msgid ""
+"Finish the Setup tab first; this check then signs in to your mail service "
+"without sending anything."
+msgstr ""
+"Beenden Sie zuerst den Setup-Tab; Dieser Check meldet sich dann bei Ihrem "
+"E-Mail-Service an, ohne etwas zu senden."
+
+#: src/Checks/CredentialsCheck.php:31
+msgid "Saved passwords and secrets"
+msgstr "Gespeicherte Passwörter und Geheimnisse"
+
+#: src/Checks/CredentialsCheck.php:59
+msgid "A saved password can no longer be read"
+msgstr "Ein gespeichertes Passwort kann nicht mehr gelesen werden"
+
+#: src/Checks/CredentialsCheck.php:60
+msgid ""
+"Secrets are encrypted with your site's security keys (salts) in wp-"
+"config.php. Those keys have changed since the secret was saved (a security "
+"plugin or host may rotate them), so it cannot be decrypted and sending will "
+"fail."
+msgstr ""
+"Geheimnisse werden mit den Sicherheitsschlüsseln (Salzen) Ihrer Website in "
+"wp-config.php verschlüsselt. Diese Schlüssel haben sich geändert, seit das "
+"Geheimnis gespeichert wurde (ein Sicherheits-Plugin oder Host kann sie "
+"drehen), so dass es nicht entschlüsselt werden kann und das Senden "
+"fehlschlägt."
+
+#: src/Checks/CredentialsCheck.php:62
+msgid ""
+"Re-enter the password or client secret on the Setup tab (or reconnect "
+"Google). To stop this happening again, add define( "
+"'COKAMA_SMTP_ENCRYPTION_KEY', 'a long random string' ); to wp-config.php "
+"before re-entering them."
+msgstr ""
+"Geben Sie das Passwort oder das Clientgeheimnis auf der Registerkarte "
+"Einrichtung erneut ein (oder verbinden Sie Google erneut). Um dies zu "
+"verhindern, fügen Sie define( 'COKAMA_SMTP_ENCRYPTION_KEY', 'eine lange "
+"zufällige Zeichenfolge') zu wp-config.php hinzu, bevor Sie sie erneut "
+"eingeben."
+
+#: src/Checks/CredentialsCheck.php:75
+msgid "Secrets are kept in wp-config.php"
+msgstr "Geheimnisse werden in wp-config.php aufbewahrt"
+
+#. translators: %s: constant names
+#: src/Checks/CredentialsCheck.php:77
+#, php-format
+msgid "Defined there: %s. They are never stored in the database."
+msgstr "Dort definiert: %s. Sie werden niemals in der Datenbank gespeichert."
+
+#: src/Checks/CredentialsCheck.php:82
+msgid "Saved secrets are encrypted"
+msgstr "Gespeicherte Geheimnisse werden verschlüsselt"
+
+#: src/Checks/CredentialsCheck.php:84
+msgid ""
+"Secrets are encrypted in the database with your COKAMA_SMTP_ENCRYPTION_KEY."
+msgstr ""
+"Geheimnisse werden in der Datenbank mit Ihrem COKAMA_SMTP_ENCRYPTION_KEY "
+"verschlüsselt."
+
+#: src/Checks/CredentialsCheck.php:85
+msgid ""
+"Secrets are encrypted in the database with a key derived from your site's "
+"security salts. For extra safety you can define them as constants in wp-"
+"config.php instead (see the plugin FAQ)."
+msgstr ""
+"Geheimnisse werden in der Datenbank mit einem Schlüssel verschlüsselt, der "
+"von den Sicherheitssalzen Ihrer Website abgeleitet wird. Für zusätzliche "
+"Sicherheit können Sie sie stattdessen in wp-config.php als Konstanten "
+"definieren (siehe die Plugin FAQ)."
+
+#: src/Checks/DkimCheck.php:31
+msgid "DKIM signing"
+msgstr "DKIM-Unterzeichnung"
+
+#: src/Checks/DkimCheck.php:52
+msgid ""
+"DKIM adds a digital signature that proves an email really came from your "
+"domain and was not changed. It is the most important signal for getting into"
+" the inbox, and it is required for DMARC to pass when you send through a "
+"third-party service."
+msgstr ""
+"DKIM fügt eine digitale Signatur hinzu, die beweist, dass eine E-Mail "
+"wirklich von Ihrer Domain stammt und nicht geändert wurde. Es ist das "
+"wichtigste Signal, um in den Posteingang zu gelangen, und es ist "
+"erforderlich, dass DMARC übergeben wird, wenn Sie über einen "
+"Drittanbieterdienst senden."
+
+#: src/Checks/DkimCheck.php:66
+msgid ""
+"We do not know which DKIM selector your email provider uses, so we cannot "
+"look it up."
+msgstr ""
+"Wir wissen nicht, welchen DKIM-Selektor Ihr E-Mail-Provider verwendet, daher"
+" können wir ihn nicht nachschlagen."
+
+#: src/Checks/DkimCheck.php:69
+msgid ""
+"Find the selector in your provider's domain authentication settings (the "
+"part before ._domainkey) and enter it under \"DKIM selector\" on the Setup "
+"tab."
+msgstr ""
+"Suchen Sie den Selektor in den Domain-Authentifizierungseinstellungen Ihres "
+"Providers (den Teil vor . domainkey) und geben Sie ihn unter \"DKIM-"
+"Selektor\" auf der Registerkarte Einrichtung ein."
+
+#. translators: %s: domain
+#: src/Checks/DkimCheck.php:100
+#, php-format
+msgid "DKIM key found for %s"
+msgstr "DKIM-Schlüssel für %s gefunden"
+
+#. translators: %s: selectors
+#: src/Checks/DkimCheck.php:102
+#, php-format
+msgid "Selector(s) found: %s."
+msgstr "Selector(s) gefunden: %s."
+
+#: src/Checks/DkimCheck.php:107
+msgid ""
+"In the Microsoft Defender portal go to Email & collaboration → Policies → "
+"Email authentication settings → DKIM, select your domain, publish the two "
+"CNAME records it shows (selector1._domainkey and selector2._domainkey), then"
+" switch signing on."
+msgstr ""
+"Gehen Sie im Microsoft Defender-Portal zu E-Mail & Collaboration → Policies "
+"→ E-Mail-Authentifizierungseinstellungen → DKIM, wählen Sie Ihre Domain aus,"
+" veröffentlichen Sie die beiden CNAME-Einträge, die angezeigt werden "
+"(selector1. domainkey und selector2. domainkey), und schalten Sie dann die "
+"Anmeldung ein."
+
+#: src/Checks/DkimCheck.php:109
+msgid ""
+"In the Google Admin console go to Apps → Google Workspace → Gmail → "
+"Authenticate email, generate a new record, add the TXT record "
+"google._domainkey to your DNS, then click Start authentication. Personal "
+"Gmail addresses cannot set this up."
+msgstr ""
+"Gehen Sie in der Google Admin-Konsole zu Apps → Google Workspace → Gmail → "
+"E-Mail authentifizieren, generieren Sie einen neuen Datensatz, fügen Sie den"
+" TXT-Datensatz google. domainkey zu Ihrem DNS hinzu und klicken Sie dann auf"
+" Authentifizierung starten. Persönliche Gmail-Adressen können dies nicht "
+"einrichten."
+
+#: src/Checks/DkimCheck.php:111
+msgid ""
+"Follow your email provider's \"domain authentication\" or \"DKIM\" guide and"
+" add the records it gives you. If it uses a different selector, enter it on "
+"the Setup tab."
+msgstr ""
+"Folgen Sie Ihrem E-Mail-Provider \"Domain-Authentifizierung\" oder \"DKIM\" "
+"und fügen Sie die Datensätze hinzu, die es Ihnen gibt. Wenn es einen anderen"
+" Selektor verwendet, geben Sie ihn auf der Registerkarte Setup ein."
+
+#. translators: %s: domain
+#: src/Checks/DkimCheck.php:116
+#, php-format
+msgid "No DKIM key found for %s"
+msgstr "Kein DKIM-Schlüssel für %s gefunden"
+
+#. translators: %s: selectors
+#: src/Checks/DkimCheck.php:118
+#, php-format
+msgid "We looked for these selectors and found none: %s."
+msgstr "Wir haben nach diesen Selektoren gesucht und keine gefunden: %s."
+
+#: src/Checks/DmarcCheck.php:31
+msgid "DMARC policy"
+msgstr "DMARC-Politik"
+
+#: src/Checks/DmarcCheck.php:49
+msgid ""
+"DMARC tells receivers what to do with email that fails SPF and DKIM, and "
+"stops others sending as your domain. Google, Yahoo and Microsoft now expect "
+"a DMARC record from domains that send a lot of email."
+msgstr ""
+"DMARC teilt den Empfängern mit, was sie mit E-Mails tun sollen, die SPF und "
+"DKIM nicht mehr erfüllen, und verhindert, dass andere als Ihre Domain "
+"senden. Google, Yahoo und Microsoft erwarten nun einen DMARC-Datensatz von "
+"Domains, die viele E-Mails senden."
+
+#. translators: %s: domain
+#: src/Checks/DmarcCheck.php:68
+#, php-format
+msgid "No DMARC record for %s"
+msgstr "Kein DMARC-Datensatz für %s"
+
+#: src/Checks/DmarcCheck.php:69
+msgid "Your domain does not publish a DMARC policy."
+msgstr "Ihre Domain veröffentlicht keine DMARC-Richtlinie."
+
+#. translators: %s: domain
+#: src/Checks/DmarcCheck.php:73
+#, php-format
+msgid ""
+"Once SPF and DKIM pass, add a TXT record named _dmarc.%s with the value: "
+"v=DMARC1; p=none; rua=mailto:you@yourdomain.com. After a few weeks of clean "
+"reports, change p=none to p=quarantine."
+msgstr ""
+"Nachdem SPF und DKIM übergeben wurden, fügen Sie einen TXT-Datensatz mit dem"
+" Namen  dmarc.%s mit dem Wert hinzu: v=DMARC1; p=none; "
+"rua=mailto:you@yourdomain.com. Nach einigen Wochen sauberer Berichte ändern "
+"Sie p=none zu p=Quarantäne."
+
+#. translators: %s: domain
+#: src/Checks/DmarcCheck.php:81
+#, php-format
+msgid "%s has more than one DMARC record"
+msgstr "%s hat mehr als einen DMARC Rekord"
+
+#: src/Checks/DmarcCheck.php:82
+msgid "With more than one DMARC record, receivers ignore DMARC entirely."
+msgstr ""
+"Mit mehr als einem DMARC-Datensatz ignorieren Empfänger DMARC vollständig."
+
+#: src/Checks/DmarcCheck.php:85
+msgid "Delete all but one of the _dmarc TXT records."
+msgstr "Löschen Sie alle bis auf einen der  dmarc TXT-Datensätze."
+
+#: src/Checks/DmarcCheck.php:95
+msgid "DMARC is in monitoring mode (p=none)"
+msgstr "DMARC befindet sich im Überwachungsmodus (p=none)"
+
+#. translators: %s: record
+#: src/Checks/DmarcCheck.php:97
+#, php-format
+msgid ""
+"Found: %s. This meets the bulk-sender requirement but does not protect your "
+"domain from spoofing."
+msgstr ""
+"Gefunden: %s. Dies erfüllt die Anforderung des Massensenders, schützt Ihre "
+"Domain jedoch nicht vor Spoofing."
+
+#: src/Checks/DmarcCheck.php:100
+msgid ""
+"When your DMARC reports show your real email passing, change p=none to "
+"p=quarantine (and later p=reject)."
+msgstr ""
+"Wenn Ihre DMARC-Berichte Ihre echte E-Mail-Übergabe anzeigen, ändern Sie "
+"p=none in p=Quarantäne (und später p=reject)."
+
+#. translators: %s: policy
+#: src/Checks/DmarcCheck.php:107
+#, php-format
+msgid "DMARC policy is %s"
+msgstr "DMARC Politik ist %s"
+
+#. translators: %s: record
+#: src/Checks/DmarcCheck.php:109 src/Checks/SpfCheck.php:119
+#, php-format
+msgid "Found: %s"
+msgstr "Gefunden: %s"
+
+#: src/Checks/DnsCheckHelper.php:26
+msgid "Set a From address on the Setup tab so we know which domain to check."
+msgstr ""
+"Legen Sie eine From-Adresse auf der Registerkarte Setup fest, damit wir "
+"wissen, welche Domain überprüft werden soll."
+
+#: src/Checks/DnsCheckHelper.php:39
+msgid ""
+"This server does not allow DNS lookups from PHP (dns_get_record is "
+"disabled), so this could not be checked here. Use an online tool such as "
+"MXToolbox to check it."
+msgstr ""
+"Dieser Server erlaubt keine DNS-Lookups von PHP (dns_get_record ist "
+"deaktiviert), so dass dies hier nicht überprüft werden konnte. Verwenden Sie"
+" ein Online-Tool wie MXToolbox, um es zu überprüfen."
+
+#: src/Checks/FromAddressCheck.php:65
+msgid "No From address is set"
+msgstr "No From Adresse ist gesetzt"
+
+#. translators: %s: example address
+#: src/Checks/FromAddressCheck.php:67
+#, php-format
+msgid ""
+"WordPress will send from its default address (%s), which usually does not "
+"exist and is not allowed by your mail service."
+msgstr ""
+"WordPress sendet von seiner Standardadresse (%s), die normalerweise nicht "
+"existiert und von Ihrem Postdienst nicht erlaubt ist."
+
+#: src/Checks/FromAddressCheck.php:69
+msgid ""
+"Enter a real address on your own domain, for example hello@yourdomain.com, "
+"on the Setup tab."
+msgstr ""
+"Geben Sie eine echte Adresse auf Ihrer eigenen Domain ein, z. B. "
+"hello@yourdomain.com, auf der Registerkarte Einrichtung."
+
+#. translators: %s: domain
+#: src/Checks/FromAddressCheck.php:79
+#, php-format
+msgid "Sending from a free %s address"
+msgstr "Senden von einer kostenlosen %s-Adresse"
+
+#: src/Checks/FromAddressCheck.php:80
+msgid ""
+"Free mailbox providers publish strict DMARC policies, so email claiming to "
+"be from their domain but sent from somewhere else is rejected or sent to "
+"spam."
+msgstr ""
+"Kostenlose Mailbox-Anbieter veröffentlichen strenge DMARC-Richtlinien, so "
+"dass E-Mails, die behaupten, von ihrer Domain zu stammen, aber von woanders "
+"gesendet werden, abgelehnt oder an Spam gesendet werden."
+
+#: src/Checks/FromAddressCheck.php:82
+msgid ""
+"Use an address on your own domain. If you really want to send from a Gmail "
+"address, choose the Google mailer and connect that account."
+msgstr ""
+"Verwenden Sie eine Adresse auf Ihrer eigenen Domain. Wenn Sie wirklich von "
+"einer Gmail-Adresse aus senden möchten, wählen Sie den Google-Mailer und "
+"verbinden Sie dieses Konto."
+
+#: src/Checks/FromAddressCheck.php:92
+msgid "From address differs from the connected Google account"
+msgstr ""
+"Von der Adresse unterscheidet sich von dem angeschlossenen Google-Konto"
+
+#. translators: 1: from address, 2: Google account
+#: src/Checks/FromAddressCheck.php:94
+#, php-format
+msgid ""
+"Emails are set to come from %1$s but are sent through %2$s. Gmail replaces "
+"the From address with the account address unless %1$s is added as a \"Send "
+"mail as\" alias."
+msgstr ""
+"E-Mails werden so eingestellt, dass sie von %1$s stammen, werden jedoch über"
+" %2$s gesendet. Gmail ersetzt die From-Adresse durch die Kontoadresse, es "
+"sei denn, %1$s wird als \"Send mail as\"-Alias hinzugefügt."
+
+#: src/Checks/FromAddressCheck.php:96
+msgid ""
+"In Gmail settings → Accounts → \"Send mail as\", add the From address, or "
+"change the From address to the connected account."
+msgstr ""
+"In den Gmail-Einstellungen → Konten → \"Send mail as\" fügen Sie die From-"
+"Adresse hinzu oder ändern Sie die From-Adresse in das verbundene Konto."
+
+#: src/Checks/FromAddressCheck.php:107
+msgid "From address is on a different domain from the SMTP login"
+msgstr "Die Adresse befindet sich in einer anderen Domain als das SMTP-Login"
+
+#. translators: 1: from, 2: username
+#: src/Checks/FromAddressCheck.php:109
+#, php-format
+msgid ""
+"You sign in as %2$s but send from %1$s. Many providers reject this or "
+"rewrite the From address."
+msgstr ""
+"Sie melden sich als %2$s an, senden aber von %1$s. Viele Anbieter lehnen "
+"dies ab oder schreiben die From-Adresse um."
+
+#: src/Checks/FromAddressCheck.php:111
+msgid ""
+"Send from the address you sign in with, or confirm with your provider that "
+"the From domain is verified for your account."
+msgstr ""
+"Senden Sie von der Adresse, mit der Sie sich anmelden, oder bestätigen Sie "
+"mit Ihrem Provider, dass die From-Domain für Ihr Konto verifiziert ist."
+
+#: src/Checks/FromAddressCheck.php:120
+msgid "Other plugins can change the From address"
+msgstr "Andere Plugins können die From-Adresse ändern"
+
+#. translators: %s: from address
+#: src/Checks/FromAddressCheck.php:122
+#, php-format
+msgid ""
+"Your From address is %s, but \"Force From address\" is off, so a form or "
+"shop plugin can send from a different address that your mail service may "
+"reject."
+msgstr ""
+"Ihre From-Adresse ist %s, aber \"Force From Address\" ist ausgeschaltet, so "
+"dass ein Formular oder ein Shop-Plugin von einer anderen Adresse aus "
+"gesendet werden kann, die Ihr Mail-Service möglicherweise ablehnt."
+
+#: src/Checks/FromAddressCheck.php:124
+msgid ""
+"Switch on \"Force From address\" unless you know you need plugins to set "
+"their own. Replies still go to the Reply-To they set."
+msgstr ""
+"Schalten Sie \"Force From address\" ein, es sei denn, Sie wissen, dass Sie "
+"Plugins benötigen, um ihre eigenen zu setzen. Antworten gehen immer noch zu "
+"der Antwort-To, die sie eingestellt haben."
+
+#. translators: %s: from address
+#: src/Checks/FromAddressCheck.php:132
+#, php-format
+msgid "Sending from %s"
+msgstr "Senden von %s"
+
+#: src/Checks/FromAddressCheck.php:133
+msgid "The From address is on your own domain and matches how you send."
+msgstr ""
+"Die From-Adresse befindet sich auf Ihrer eigenen Domain und entspricht dem, "
+"wie Sie senden."
+
+#: src/Checks/MailerCheck.php:32
+msgid "Email sending method"
+msgstr "E-Mail-Versandmethode"
+
+#: src/Checks/MailerCheck.php:56
+msgid "WordPress is sending email with PHP mail()"
+msgstr "WordPress sendet E-Mail mit PHP mail()"
+
+#: src/Checks/MailerCheck.php:57
+msgid ""
+"No mail service is set up, so emails are handed to the web server to "
+"deliver. Many hosts block this, and mail that does get out often lands in "
+"spam because it is not authenticated for your domain."
+msgstr ""
+"Es ist kein E-Mail-Service eingerichtet, daher werden E-Mails an den "
+"Webserver übergeben, um zu liefern. Viele Hosts blockieren dies, und "
+"E-Mails, die herauskommen, landen oft in Spam, weil sie nicht für Ihre "
+"Domain authentifiziert sind."
+
+#: src/Checks/MailerCheck.php:59
+msgid ""
+"Password resets, order confirmations and contact form messages may silently "
+"never arrive."
+msgstr ""
+"Passwort-Resets, Bestellbestätigungen und Kontaktformularnachrichten können "
+"stillschweigend niemals ankommen."
+
+#: src/Checks/MailerCheck.php:60
+msgid ""
+"On the Setup tab choose Microsoft 365, Google or Other SMTP and follow the "
+"steps."
+msgstr ""
+"Wählen Sie auf der Registerkarte Einrichtung Microsoft 365, Google oder "
+"andere SMTP und folgen Sie den Schritten."
+
+#: src/Checks/MailerCheck.php:67
+msgid "Microsoft 365 (Graph API)"
+msgstr "Microsoft 365 (Grafik API)"
+
+#: src/Checks/MailerCheck.php:68
+msgid "Google (Gmail API)"
+msgstr "Google (Gmail API)"
+
+#. translators: %s: mailer name
+#: src/Checks/MailerCheck.php:83
+#, php-format
+msgid "%s is selected but not finished"
+msgstr "%s ist ausgewählt, aber nicht fertig"
+
+#: src/Checks/MailerCheck.php:85
+msgid ""
+"The Google client details are missing, or \"Connect with Google\" has not "
+"been completed."
+msgstr ""
+"Die Google-Clientdaten fehlen oder \"Connect with Google\" wurde nicht "
+"abgeschlossen."
+
+#: src/Checks/MailerCheck.php:86
+msgid "Some required fields on the Setup tab are empty, so emails will fail."
+msgstr ""
+"Einige erforderliche Felder auf der Registerkarte Einrichtung sind leer, so "
+"dass E-Mails fehlschlagen."
+
+#: src/Checks/MailerCheck.php:88
+msgid ""
+"Complete the highlighted steps on the Setup tab, save, then send a test "
+"email."
+msgstr ""
+"Füllen Sie die hervorgehobenen Schritte auf der Registerkarte Setup aus, "
+"speichern Sie und senden Sie dann eine Test-E-Mail."
+
+#. translators: %s: mailer name
+#: src/Checks/MailerCheck.php:96
+#, php-format
+msgid "Sending through %s"
+msgstr "Versand durch %s"
+
+#: src/Checks/MailerCheck.php:97
+msgid "Email is handed to a real mail service instead of the web server."
+msgstr ""
+"E-Mail wird an einen echten Mail-Service anstelle des Webservers übergeben."
+
+#: src/Checks/RecentFailuresCheck.php:32
+msgid "Recent failed emails"
+msgstr "Letzte fehlgeschlagene E-Mails"
+
+#: src/Checks/RecentFailuresCheck.php:49
+msgid ""
+"The email log is switched off, so we cannot tell whether emails have been "
+"failing."
+msgstr ""
+"Das E-Mail-Log ist ausgeschaltet, so dass wir nicht sagen können, ob E-Mails"
+" fehlgeschlagen sind."
+
+#: src/Checks/RecentFailuresCheck.php:57
+msgid "No failed emails in the last 7 days"
+msgstr "Keine fehlgeschlagenen E-Mails in den letzten 7 Tagen"
+
+#. translators: %d: count
+#: src/Checks/RecentFailuresCheck.php:59
+#, php-format
+msgid "%d email sent successfully."
+msgid_plural "%d emails sent successfully."
+msgstr[0] "%d E-Mail erfolgreich gesendet."
+msgstr[1] "%d E-Mails erfolgreich gesendet."
+
+#. translators: %d: count
+#: src/Checks/RecentFailuresCheck.php:68
+#, php-format
+msgid "%d email failed in the last 7 days"
+msgid_plural "%d emails failed in the last 7 days"
+msgstr[0] "%d E-Mail in den letzten 7 Tagen fehlgeschlagen"
+msgstr[1] "%d E-Mails sind in den letzten 7 Tagen fehlgeschlagen"
+
+#: src/Checks/RecentFailuresCheck.php:76
+msgid "View failed emails"
+msgstr "Ansicht fehlgeschlagener E-Mails"
+
+#. translators: 1: plain-English title, 2: raw error
+#: src/Checks/RecentFailuresCheck.php:82
+#, php-format
+msgid "Most recent: %1$s (%2$s)"
+msgstr "Zuletzt: %1$s (%2$s)"
+
+#: src/Checks/SecretExpiryCheck.php:31
+msgid "Microsoft client secret expiry"
+msgstr "Microsoft Client Secret Execution"
+
+#: src/Checks/SecretExpiryCheck.php:48
+msgid "Only used with the Microsoft 365 mailer."
+msgstr "Nur mit dem Microsoft 365 Mailer verwendet."
+
+#: src/Checks/SecretExpiryCheck.php:51
+msgid ""
+"In the Entra admin centre open the app registration → Certificates & secrets"
+" → New client secret. Paste the new Value and its expiry date on the Setup "
+"tab, then delete the old secret."
+msgstr ""
+"Im Entra Admin Center öffnen Sie die App-Registrierung → Zertifikate & "
+"Geheimnisse → Neues Clientgeheimnis. Fügen Sie den neuen Wert und sein "
+"Ablaufdatum auf der Registerkarte Setup ein und löschen Sie dann das alte "
+"Geheimnis."
+
+#: src/Checks/SecretExpiryCheck.php:63
+msgid "Secret expiry date not entered"
+msgstr "Geheimes Ablaufdatum nicht angegeben"
+
+#: src/Checks/SecretExpiryCheck.php:64
+msgid ""
+"Microsoft client secrets stop working on a fixed date, and email silently "
+"stops when they do. Enter the date shown in the \"Expires\" column under "
+"Certificates & secrets so we can warn you two weeks before."
+msgstr ""
+"Microsoft-Clientgeheimnisse hören auf, an einem festen Datum zu arbeiten, "
+"und E-Mails hören stillschweigend auf, wenn sie es tun. Geben Sie das Datum "
+"ein, das in der Spalte \"Abläuft\" unter Zertifikate & Geheimnisse angezeigt"
+" wird, damit wir Sie zwei Wochen vorher warnen können."
+
+#. translators: %s: date
+#: src/Checks/SecretExpiryCheck.php:71
+#, php-format
+msgid "The client secret expired on %s"
+msgstr "Das Client-Geheimnis ist auf %s abgelaufen"
+
+#: src/Checks/SecretExpiryCheck.php:72
+msgid "Microsoft no longer accepts it, so the site cannot send email."
+msgstr ""
+"Microsoft akzeptiert es nicht mehr, so dass die Website keine E-Mails senden"
+" kann."
+
+#. translators: %d: days
+#: src/Checks/SecretExpiryCheck.php:82
+#, php-format
+msgid "The client secret expires in %d day"
+msgid_plural "The client secret expires in %d days"
+msgstr[0] "Das Clientgeheimnis läuft am %d-Tag ab"
+msgstr[1] "Das Clientgeheimnis läuft in %d Tagen ab"
+
+#. translators: %s: date
+#: src/Checks/SecretExpiryCheck.php:84
+#, php-format
+msgid "It expires on %s. Replace it before then to avoid an outage."
+msgstr ""
+"Es läuft am %s ab. Ersetzen Sie es vorher, um einen Ausfall zu vermeiden."
+
+#. translators: %d: days
+#: src/Checks/SecretExpiryCheck.php:93
+#, php-format
+msgid "Client secret valid for %d more day"
+msgid_plural "Client secret valid for %d more days"
+msgstr[0] "Kundengeheimnis gültig für %d mehr Tag"
+msgstr[1] "Kundengeheimnis gültig für %d mehr Tage"
+
+#. translators: %s: date
+#: src/Checks/SecretExpiryCheck.php:95
+#, php-format
+msgid "Expires on %s. We will email you two weeks before."
+msgstr ""
+"Läuft auf %s ab. Wir werden Ihnen zwei Wochen vorher eine E-Mail schicken."
+
+#: src/Checks/SpfCheck.php:31
+msgid "SPF record"
+msgstr "SPF-Datensatz"
+
+#: src/Checks/SpfCheck.php:55
+msgid ""
+"SPF tells receiving mail servers which services may send email for your "
+"domain. Without it, or if your mail service is not listed, your emails are "
+"more likely to be marked as spam. Google and Yahoo require SPF or DKIM for "
+"all senders."
+msgstr ""
+"SPF teilt empfangenden E-Mail-Servern mit, welche Dienste E-Mails für Ihre "
+"Domain senden können. Ohne sie oder wenn Ihr E-Mail-Service nicht aufgeführt"
+" ist, werden Ihre E-Mails mit größerer Wahrscheinlichkeit als Spam markiert."
+" Google und Yahoo erfordern SPF oder DKIM für alle Absender."
+
+#. translators: %s: domain
+#: src/Checks/SpfCheck.php:60
+#, php-format
+msgid "No SPF record for %s"
+msgstr "Kein SPF-Datensatz für %s"
+
+#: src/Checks/SpfCheck.php:61
+msgid "Your domain does not publish an SPF record."
+msgstr "Ihre Domain veröffentlicht keinen SPF-Record."
+
+#. translators: 1: include domain, 2: provider
+#: src/Checks/SpfCheck.php:66
+#, php-format
+msgid ""
+"Add a TXT record on your domain with the value: v=spf1 include:%1$s ~all "
+"(this authorises %2$s). Add other services you send from before ~all."
+msgstr ""
+"Fügen Sie einen TXT-Eintrag auf Ihrer Domain mit dem Wert hinzu: v=spf1 "
+"include:%1$s ~all (dies autorisiert %2$s). Fügen Sie andere Dienste hinzu, "
+"die Sie von vor ~ allen senden."
+
+#: src/Checks/SpfCheck.php:67
+msgid ""
+"Add a TXT record starting v=spf1 that lists the services you send from. Your"
+" email provider documents the exact value."
+msgstr ""
+"Fügen Sie einen TXT-Datensatz hinzu, der mit v=spf1 beginnt und die Dienste "
+"auflistet, von denen Sie senden. Ihr E-Mail-Anbieter dokumentiert den "
+"genauen Wert."
+
+#. translators: %s: domain
+#: src/Checks/SpfCheck.php:75
+#, php-format
+msgid "%s has more than one SPF record"
+msgstr "%s hat mehr als einen SPF Rekord"
+
+#: src/Checks/SpfCheck.php:76
+msgid ""
+"A domain may only have one SPF record. With two or more, receivers treat SPF"
+" as broken for all of them."
+msgstr ""
+"Eine Domäne hat möglicherweise nur einen SPF-Eintrag. Mit zwei oder mehr, "
+"Empfänger behandeln SPF als für alle gebrochen."
+
+#: src/Checks/SpfCheck.php:79
+msgid ""
+"Merge them into one TXT record: keep one v=spf1 at the start, put every "
+"include: from both records in the middle, and one ~all at the end. Delete "
+"the other record."
+msgstr ""
+"Fügen Sie sie zu einem TXT-Datensatz zusammen: Halten Sie einen v=spf1 am "
+"Anfang, setzen Sie jeden Einschluss: von beiden Datensätzen in die Mitte und"
+" einen ~ alle am Ende. Löschen Sie den anderen Datensatz."
+
+#: src/Checks/SpfCheck.php:88
+msgid "SPF allows anyone to send as your domain"
+msgstr "SPF ermöglicht es jedem, als Ihre Domain zu senden"
+
+#. translators: %s: SPF record
+#: src/Checks/SpfCheck.php:90
+#, php-format
+msgid ""
+"Your SPF record ends in +all (or all), which authorises every server on the "
+"internet: %s"
+msgstr ""
+"Ihr SPF-Datensatz endet in +all (oder all), was jeden Server im Internet "
+"autorisiert: %s"
+
+#: src/Checks/SpfCheck.php:93
+msgid "Change the ending to ~all (soft fail) or -all (fail)."
+msgstr "Ändern Sie das Ende in ~all (Soft Fail) oder -all (Fail)."
+
+#. translators: %s: provider
+#: src/Checks/SpfCheck.php:101
+#, php-format
+msgid "SPF does not mention %s"
+msgstr "SPF erwähnt %s nicht"
+
+#. translators: 1: record, 2: include
+#: src/Checks/SpfCheck.php:103
+#, php-format
+msgid ""
+"Your SPF record is: %1$s. We expected it to contain include:%2$s for the "
+"service you send through."
+msgstr ""
+"Ihr SPF-Datensatz ist: %1$s. Wir haben erwartet, dass es Folgendes enthält: "
+"%2$s für den Service, den Sie durch senden."
+
+#. translators: %s: include
+#: src/Checks/SpfCheck.php:107
+#, php-format
+msgid ""
+"Add include:%s to the record, just before the ~all or -all at the end. If "
+"your provider told you to use a different include, you can ignore this."
+msgstr ""
+"Fügen Sie hinzu: %s zum Datensatz, kurz vor dem ~all oder -all am Ende. Wenn"
+" Ihr Anbieter Ihnen gesagt hat, dass Sie ein anderes Angebot verwenden "
+"sollen, können Sie dies ignorieren."
+
+#. translators: %s: domain
+#: src/Checks/SpfCheck.php:114
+#, php-format
+msgid "SPF is set up for %s"
+msgstr "SPF ist für %s eingerichtet"
+
+#. translators: %s: record
+#: src/Checks/SpfCheck.php:117
+#, php-format
+msgid ""
+"Found: %s. We cannot tell which include your SMTP provider needs, so check "
+"it is listed."
+msgstr ""
+"Gefunden: %s. Wir können nicht sagen, welche Ihre SMTP-Provider Bedürfnisse "
+"enthalten, also überprüfen Sie, ob es aufgeführt ist."
+
+#: src/Cli/Command.php:50
+msgid "Give a valid email address."
+msgstr "Geben Sie eine gültige E-Mail-Adresse an."
+
+#. translators: 1: recipient email address, 2: mailer name
+#: src/Cli/Command.php:65
+#, php-format
+msgid "Sent to %1$s through %2$s."
+msgstr "Gesendet an %1$s durch %2$s."
+
+#. translators: %s: suggested fix
+#: src/Cli/Command.php:76
+#, php-format
+msgid "Fix: %s"
+msgstr "Lösung: %s"
+
+#. translators: %s: active mailer name
+#: src/Cli/Command.php:97
+#, php-format
+msgid "Mailer:       %s"
+msgstr "Poster: %s"
+
+#. translators: %s: sender email address
+#: src/Cli/Command.php:102
+#, php-format
+msgid "From address: %s"
+msgstr "Von der Adresse: %s"
+
+#. translators: %s: whether logging is on or off
+#: src/Cli/Command.php:107
+#, php-format
+msgid "Logging:      %s"
+msgstr "Protokollierung: %s"
+
+#: src/Cli/Command.php:108
+msgid "on"
+msgstr "am"
+
+#: src/Cli/Command.php:108
+msgid "off"
+msgstr "ausgeschaltet"
+
+#. translators: %s: site name
+#: src/Log/Alerts.php:99
+#, php-format
+msgid "An email from %s could not be sent."
+msgstr "Eine E-Mail von %s konnte nicht gesendet werden."
+
+#. translators: %s: email subject
+#: src/Log/Alerts.php:102
+#, php-format
+msgid "Subject: %s"
+msgstr "Betrifft: %s"
+
+#: src/Log/Alerts.php:107
+msgid "How to fix it:"
+msgstr "Wie man es repariert:"
+
+#. translators: %s: URL
+#: src/Log/Alerts.php:114
+#, php-format
+msgid "Email log: %s"
+msgstr "E-Mail-Log: %s"
+
+#: src/Log/Alerts.php:116
+msgid ""
+"You will get at most one of these alerts per hour. Turn them off on the "
+"Setup tab."
+msgstr ""
+"Sie erhalten höchstens eine dieser Warnungen pro Stunde. Schalten Sie sie "
+"auf dem Setup-Tab aus."
+
+#. translators: %s: site name
+#: src/Log/Alerts.php:120
+#, php-format
+msgid "[%s] Website email is failing"
+msgstr "[%s] Website E-Mail ist fehlgeschlagen"
+
+#. translators: %s: site name
+#: src/Log/Alerts.php:148
+#, php-format
+msgid "[%s] Microsoft 365 email secret expires soon"
+msgstr "[%s] Das E-Mail-Geheimnis Microsoft 365 läuft bald ab"
+
+#. translators: %s: date
+#: src/Log/Alerts.php:153
+#, php-format
+msgid ""
+"The Microsoft client secret this website uses to send email expires on %s. "
+"When it expires, the website stops sending email."
+msgstr ""
+"Das Microsoft-Clientgeheimnis, das diese Website zum Senden von E-Mails "
+"verwendet, läuft auf %s ab. Wenn es abläuft, stoppt die Website das "
+"Versenden von E-Mails."
+
+#: src/Log/Alerts.php:155
+msgid ""
+"In the Entra admin centre open the app registration, go to Certificates & "
+"secrets, add a new client secret, then paste its Value and new expiry date "
+"on the Setup tab."
+msgstr ""
+"Im Entra Admin Center öffnen Sie die App-Registrierung, gehen Sie zu "
+"Zertifikate & Geheimnisse, fügen Sie ein neues Client-Geheimnis hinzu und "
+"fügen dann den Wert und das neue Ablaufdatum auf der Registerkarte "
+"Einrichtung ein."
+
+#: src/Log/Alerts.php:225
+msgid "Cokama SMTP:"
+msgstr "Cokama SMTP:"
+
+#. translators: %s: human time difference, e.g. "2 hours"
+#: src/Log/Alerts.php:229
+#, php-format
+msgid "an email failed to send %s ago."
+msgstr "Eine E-Mail hat %s vor kurzem nicht gesendet."
+
+#: src/Log/Alerts.php:233
+msgid "See what went wrong"
+msgstr "Sehen Sie, was schief gelaufen ist"
+
+#: src/Log/Alerts.php:234
+msgid "Dismiss"
+msgstr "Entlassung"
+
+#: src/Mail/Transport/Gmail.php:98
+msgid ""
+"invalid_grant: Google did not return a refresh token. Remove the app under "
+"myaccount.google.com/permissions and connect again."
+msgstr ""
+"invalid_grant: Google hat kein Refresh-Token zurückgegeben. Entfernen Sie "
+"die App unter myaccount.google.com/permissions und verbinden Sie sich "
+"erneut."
+
+#: src/Mail/Transport/Gmail.php:101
+msgid "insufficientPermissions: the send-email permission was not granted."
+msgstr ""
+"Unzureichende Berechtigungen: Die Sende-E-Mail-Erlaubnis wurde nicht "
+"erteilt."
+
+#: src/Mail/Transport/Gmail.php:145
+msgid ""
+"Google is selected but not connected. Click \"Connect with Google\" on the "
+"Setup tab."
+msgstr ""
+"Google ist ausgewählt, aber nicht angeschlossen. Klicken Sie auf \"Connect "
+"with Google\" auf der Registerkarte Einrichtung."
+
+#. translators: %d: HTTP status code
+#: src/Mail/Transport/Gmail.php:309
+#, php-format
+msgid "Gmail API returned HTTP %d"
+msgstr "Gmail API zurückgegeben HTTP %d"
+
+#: src/Mail/Transport/MicrosoftGraph.php:57
+msgid ""
+"Microsoft 365 is selected but the tenant ID, client ID, client secret or "
+"mailbox is missing."
+msgstr ""
+"Microsoft 365 ist ausgewählt, aber die Mandanten-ID, Client-ID, Client-"
+"Geheimnis oder Mailbox fehlt."
+
+#. translators: %d: message size in bytes
+#: src/Mail/Transport/MicrosoftGraph.php:62
+#, php-format
+msgid ""
+"ErrorMessageSizeExceeded: message is %d bytes; Microsoft Graph accepts about"
+" 3 MB per request."
+msgstr ""
+"ErrorMessageSizeExceeded: Die Nachricht lautet %d Bytes; Microsoft Graph "
+"akzeptiert ca. 3 MB pro Anfrage."
+
+#. translators: %d: HTTP status code
+#: src/Mail/Transport/MicrosoftGraph.php:141
+#, php-format
+msgid "Token request failed with HTTP %d"
+msgstr "Token Request fehlgeschlagen mit HTTP %d"
+
+#. translators: %d: HTTP status code
+#: src/Mail/Transport/MicrosoftGraph.php:194
+#, php-format
+msgid "Microsoft Graph returned HTTP %d"
+msgstr "Microsoft Graph zurückgegeben HTTP %d"
+
+#: src/Plugin.php:112 src/Plugin.php:131 src/Plugin.php:132
+msgid "SMTP"
+msgstr "SMTP"
+
+#: src/Plugin.php:117
+msgid ""
+"Send email through Microsoft 365, Google or any SMTP server, with plain-"
+"English errors and deliverability checks."
+msgstr ""
+"Senden Sie E-Mails über Microsoft 365, Google oder einen beliebigen SMTP-"
+"Server mit einfachen englischen Fehlern und Zustellbarkeitsprüfungen."
+
+#: src/Plugin.php:119
+msgid ""
+"Reliable email for WordPress. Nothing locked, no upsells, nothing sent "
+"through third parties."
+msgstr ""
+"Zuverlässige E-Mail für WordPress. Nichts gesperrt, keine Upsells, nichts "
+"durch Dritte gesendet."
+
+#: src/Plugin.php:121
+msgid ""
+"Want your email delivery looked after? iWorks Ireland can set it up and keep"
+" watch →"
+msgstr ""
+"Möchten Sie, dass Ihre E-Mail-Zustellung betreut wird? iWorks Ireland kann "
+"es einrichten und beobachten"
+
+#: src/Plugin.php:172
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/Support/ErrorTranslator.php:40
+msgid "The email could not be sent"
+msgstr "Die E-Mail konnte nicht gesendet werden"
+
+#: src/Support/ErrorTranslator.php:41
+msgid ""
+"The mail service returned an error we do not have a plain-English "
+"explanation for yet. The technical message below says what it reported."
+msgstr ""
+"Der Postdienst hat einen Fehler zurückgegeben, für den wir noch keine "
+"einfache englische Erklärung haben. Die technische Nachricht unten sagt, was"
+" sie berichtet hat."
+
+#: src/Support/ErrorTranslator.php:42
+msgid ""
+"Check the settings on the Setup tab, then run Diagnostics. If it still "
+"fails, send the technical message to whoever manages your email."
+msgstr ""
+"Überprüfen Sie die Einstellungen auf der Registerkarte Setup und führen Sie "
+"dann Diagnose aus. Wenn es immer noch fehlschlägt, senden Sie die technische"
+" Nachricht an denjenigen, der Ihre E-Mail verwaltet."
+
+#: src/Support/ErrorTranslator.php:60
+msgid "The Microsoft client secret has expired"
+msgstr "Das Microsoft-Clientgeheimnis ist abgelaufen"
+
+#: src/Support/ErrorTranslator.php:61
+msgid ""
+"Client secrets in Microsoft Entra only last for a set time (often 6, 12 or "
+"24 months). This one has run out, so Microsoft refuses to let the site sign "
+"in."
+msgstr ""
+"Kundengeheimnisse in Microsoft Entra dauern nur eine bestimmte Zeit (oft 6, "
+"12 oder 24 Monate). Dieser ist abgelaufen, so dass Microsoft sich weigert, "
+"die Site anmelden zu lassen."
+
+#: src/Support/ErrorTranslator.php:62
+msgid ""
+"In the Entra admin centre open your app registration, go to Certificates & "
+"secrets, create a new client secret, and paste its Value (not the Secret ID)"
+" on the Setup tab. Enter the new expiry date too so we can warn you next "
+"time."
+msgstr ""
+"Im Entra Admin Center öffnen Sie Ihre App-Registrierung, gehen Sie zu "
+"Zertifikate & Geheimnisse, erstellen Sie ein neues Client-Geheimnis und "
+"fügen Sie dessen Wert (nicht die Secret ID) auf der Registerkarte "
+"Einrichtung ein. Geben Sie auch das neue Ablaufdatum ein, damit wir Sie beim"
+" nächsten Mal warnen können."
+
+#: src/Support/ErrorTranslator.php:68
+msgid "The Microsoft client secret is wrong"
+msgstr "Das Microsoft-Clientgeheimnis ist falsch"
+
+#: src/Support/ErrorTranslator.php:69
+msgid ""
+"Microsoft did not recognise the client secret. The most common cause is "
+"copying the \"Secret ID\" column instead of the \"Value\" column."
+msgstr ""
+"Microsoft erkannte das Kundengeheimnis nicht an. Die häufigste Ursache ist "
+"das Kopieren der Spalte \"Secret ID\" anstelle der Spalte \"Value\"."
+
+#: src/Support/ErrorTranslator.php:70
+msgid ""
+"Create a new client secret under Certificates & secrets and copy the Value "
+"straight away (Microsoft only shows it once). Paste it on the Setup tab and "
+"save."
+msgstr ""
+"Erstellen Sie ein neues Clientgeheimnis unter Zertifikate & Geheimnisse und "
+"kopieren Sie den Wert sofort (Microsoft zeigt ihn nur einmal an). Fügen Sie "
+"es auf den Tab Setup und speichern."
+
+#: src/Support/ErrorTranslator.php:76
+msgid "Microsoft cannot find this app in your tenant"
+msgstr "Microsoft kann diese App nicht in Ihrem Mieter finden"
+
+#: src/Support/ErrorTranslator.php:77
+msgid ""
+"The Application (client) ID does not exist in the directory (tenant) you "
+"entered. Either the client ID is mistyped, or the tenant ID belongs to a "
+"different Microsoft 365 organisation."
+msgstr ""
+"Die Application (Client) ID existiert nicht in dem von Ihnen eingegebenen "
+"Verzeichnis (Mieter). Entweder ist die Client-ID falsch eingegeben, oder die"
+" Mandant-ID gehört zu einer anderen Microsoft 365-Organisation."
+
+#: src/Support/ErrorTranslator.php:78
+msgid ""
+"Copy both the Application (client) ID and the Directory (tenant) ID from the"
+" Overview page of the same app registration."
+msgstr ""
+"Kopieren Sie sowohl die Application (Client) ID als auch die Directory "
+"(Mieter) ID von der Übersichtsseite derselben App-Registrierung."
+
+#: src/Support/ErrorTranslator.php:84
+msgid "The Microsoft tenant ID is not valid"
+msgstr "Die Microsoft Mieter-ID ist nicht gültig"
+
+#: src/Support/ErrorTranslator.php:85
+msgid "Microsoft could not find a directory with the tenant ID you entered."
+msgstr ""
+"Microsoft konnte kein Verzeichnis mit der von Ihnen eingegebenen Mieter-ID "
+"finden."
+
+#: src/Support/ErrorTranslator.php:86
+msgid ""
+"Copy the Directory (tenant) ID from the app registration's Overview page. It"
+" looks like 12345678-abcd-... You can also use your tenant domain, for "
+"example yourcompany.onmicrosoft.com."
+msgstr ""
+"Kopieren Sie die Verzeichnis-ID (Mieter) von der Übersichtsseite der App-"
+"Registrierung. Es sieht aus wie 12345678-abcd-... Sie können auch Ihre "
+"Mandanten-Domain nutzen, zum Beispiel yourcompany.onmicrosoft.com."
+
+#: src/Support/ErrorTranslator.php:92
+msgid "Admin consent has not been granted"
+msgstr "Die Admin-Zustimmung wurde nicht erteilt"
+
+#: src/Support/ErrorTranslator.php:93
+msgid ""
+"The app has been registered but a Microsoft 365 administrator has not "
+"approved its permission to send mail."
+msgstr ""
+"Die App wurde registriert, aber ein Microsoft 365-Administrator hat seine "
+"Berechtigung zum Versenden von E-Mails nicht genehmigt."
+
+#: src/Support/ErrorTranslator.php:94
+msgid ""
+"In the app registration go to API permissions and click \"Grant admin "
+"consent for <your organisation>\". You need to be a Global Administrator, "
+"Privileged Role Administrator or Cloud Application Administrator."
+msgstr ""
+"Gehen Sie in der App-Registrierung zu API-Berechtigungen und klicken Sie auf"
+" \"Admin-Zustimmung für <your organisation> erteilen\". Sie müssen ein "
+"globaler Administrator, Privileged Role Administrator oder Cloud Application"
+" Administrator sein."
+
+#: src/Support/ErrorTranslator.php:100
+msgid "The Microsoft app is disabled"
+msgstr "Die Microsoft App ist deaktiviert"
+
+#: src/Support/ErrorTranslator.php:101
+msgid ""
+"The app registration exists but has been disabled by an administrator, or "
+"its credentials are not valid for sign-in."
+msgstr ""
+"Die App-Registrierung existiert, wurde jedoch von einem Administrator "
+"deaktiviert oder ihre Anmeldeinformationen sind nicht für die Anmeldung "
+"gültig."
+
+#: src/Support/ErrorTranslator.php:102
+msgid ""
+"Ask your Microsoft 365 administrator to check the app under Enterprise "
+"applications and make sure \"Enabled for users to sign in\" is set to Yes."
+msgstr ""
+"Bitten Sie Ihren Microsoft 365-Administrator, die App unter Enterprise-"
+"Anwendungen zu überprüfen und sicherzustellen, dass \"Für Benutzer "
+"aktiviert\" auf Ja gesetzt ist."
+
+#: src/Support/ErrorTranslator.php:108
+msgid "Blocked by a Conditional Access policy"
+msgstr "Blockiert durch eine Conditional Access Policy"
+
+#: src/Support/ErrorTranslator.php:109
+msgid ""
+"Your organisation has a Conditional Access rule (for example \"only allow "
+"sign-ins from our office network\") that blocked the website's sign-in."
+msgstr ""
+"Ihre Organisation verfügt über eine Regel für den bedingten Zugriff (z. B. "
+"\"Nur Anmeldungen aus unserem Büronetzwerk zulassen\"), die die Anmeldung "
+"der Website blockiert hat."
+
+#: src/Support/ErrorTranslator.php:110
+msgid ""
+"Ask your Microsoft 365 administrator to exclude this app (workload identity)"
+" from the policy, or to allow your web server's IP address."
+msgstr ""
+"Bitten Sie Ihren Microsoft 365-Administrator, diese App (Workload-Identität)"
+" von der Richtlinie auszuschließen oder die IP-Adresse Ihres Webservers "
+"zuzulassen."
+
+#: src/Support/ErrorTranslator.php:117
+msgid "The app is not allowed to send from this mailbox"
+msgstr "Die App darf nicht aus dieser Mailbox senden"
+
+#: src/Support/ErrorTranslator.php:118
+msgid ""
+"Sign-in worked, but Microsoft refused to send. Usually the Mail.Send "
+"permission was added as \"Delegated\" instead of \"Application\", admin "
+"consent is missing, or an RBAC / Application Access Policy limits the app to"
+" a different mailbox."
+msgstr ""
+"Die Anmeldung funktionierte, aber Microsoft weigerte sich zu senden. "
+"Normalerweise wurde die Mail.Send-Berechtigung als \"Delegiert\" anstelle "
+"von \"Anwendung\" hinzugefügt, die Admin-Zustimmung fehlt oder eine RBAC / "
+"Application Access Policy beschränkt die App auf ein anderes Postfach."
+
+#: src/Support/ErrorTranslator.php:119
+msgid ""
+"In API permissions make sure Microsoft Graph → Mail.Send is listed with type"
+" \"Application\" and a green \"Granted\" tick. If your admin limited the app"
+" to certain mailboxes, add the From mailbox to that scope. Changes can take "
+"up to an hour to apply."
+msgstr ""
+"In API-Berechtigungen stellen Sie sicher, dass Microsoft Graph → Mail.Send "
+"mit dem Typ \"Application\" und einem grünen \"Granted\"-Häkchen aufgeführt "
+"ist. Wenn Ihr Administrator die App auf bestimmte Postfächer beschränkt hat,"
+" fügen Sie die Mailbox From zu diesem Bereich hinzu. Änderungen können bis "
+"zu einer Stunde dauern, um sich zu bewerben."
+
+#: src/Support/ErrorTranslator.php:125
+msgid "The From mailbox was not found in Microsoft 365"
+msgstr "Die Mailbox From wurde in Microsoft 365 nicht gefunden"
+
+#: src/Support/ErrorTranslator.php:126
+msgid ""
+"Microsoft could not find a licensed mailbox for the From address. It may be "
+"mistyped, an alias rather than the main address, a distribution list, or a "
+"user without an Exchange Online licence."
+msgstr ""
+"Microsoft konnte keine lizenzierte Mailbox für die From-Adresse finden. Es "
+"kann falsch eingegeben werden, ein Alias anstelle der Hauptadresse, eine "
+"Verteilerliste oder ein Benutzer ohne Exchange Online-Lizenz."
+
+#: src/Support/ErrorTranslator.php:127
+msgid ""
+"Use the primary email address of a real mailbox (a licensed user or a shared"
+" mailbox) in \"Send from mailbox\" on the Setup tab."
+msgstr ""
+"Verwenden Sie die primäre E-Mail-Adresse einer echten Mailbox (ein "
+"lizenzierter Benutzer oder eine freigegebene Mailbox) in \"Aus der Mailbox "
+"senden\" auf der Registerkarte Einrichtung."
+
+#: src/Support/ErrorTranslator.php:133
+msgid "Not allowed to send as that address"
+msgstr "Nicht als diese Adresse senden dürfen"
+
+#: src/Support/ErrorTranslator.php:134
+msgid ""
+"The email's From address is different from the mailbox it is being sent "
+"through, and that mailbox does not have \"Send As\" rights for it."
+msgstr ""
+"Die E-Mail-Adresse von From unterscheidet sich von der Mailbox, durch die "
+"sie gesendet wird, und diese Mailbox hat keine \"Send As\" -Rechte dafür."
+
+#: src/Support/ErrorTranslator.php:135
+msgid ""
+"Leave \"Force From address\" switched on so every email is sent from the "
+"mailbox itself, or ask your admin to grant Send As permission."
+msgstr ""
+"Lassen Sie \"Force From address\" eingeschaltet, damit jede E-Mail aus dem "
+"Postfach selbst gesendet wird, oder bitten Sie Ihren Administrator, Send As "
+"zu erteilen."
+
+#: src/Support/ErrorTranslator.php:141
+msgid "The email is too large"
+msgstr "Die E-Mail ist zu groß"
+
+#: src/Support/ErrorTranslator.php:142
+msgid ""
+"The email with its attachments is bigger than the service accepts. Microsoft"
+" Graph accepts up to about 3 MB of attachments in one request; Gmail accepts"
+" up to 25 MB."
+msgstr ""
+"Die E-Mail mit ihren Anhängen ist größer als der Dienst akzeptiert. "
+"Microsoft Graph akzeptiert bis zu etwa 3 MB Anhänge in einer Anforderung; "
+"Gmail akzeptiert bis zu 25 MB."
+
+#: src/Support/ErrorTranslator.php:143
+msgid ""
+"Send a link to the file instead of attaching it, or reduce the attachment "
+"size."
+msgstr ""
+"Senden Sie einen Link zur Datei, anstatt sie anzubringen, oder reduzieren "
+"Sie die Größe des Anhangs."
+
+#: src/Support/ErrorTranslator.php:149
+msgid "Sending limit reached"
+msgstr "Sendelimit erreicht"
+
+#: src/Support/ErrorTranslator.php:150
+msgid ""
+"The mail service is temporarily refusing emails because too many were sent "
+"in a short time, or a daily limit was reached."
+msgstr ""
+"Der Postdienst lehnt E-Mails vorübergehend ab, weil zu viele in kurzer Zeit "
+"gesendet wurden oder ein Tageslimit erreicht wurde."
+
+#: src/Support/ErrorTranslator.php:151
+msgid ""
+"Wait a while and try again. If this happens regularly, the site is sending "
+"more than a normal mailbox allows; use a transactional email service (for "
+"example via Other SMTP) for bulk mail."
+msgstr ""
+"Warten Sie eine Weile und versuchen Sie es noch einmal. Wenn dies regelmäßig"
+" geschieht, sendet die Website mehr als eine normale Mailbox erlaubt; "
+"Verwenden Sie einen Transaktions-E-Mail-Service (z. B. über Other SMTP) für "
+"Massenpost."
+
+#: src/Support/ErrorTranslator.php:157
+msgid "The access token was rejected"
+msgstr "Das Access Token wurde abgelehnt"
+
+#: src/Support/ErrorTranslator.php:158
+msgid ""
+"The short-lived sign-in token was refused. This normally fixes itself on the"
+" next email."
+msgstr ""
+"Das kurzlebige Anmelde-Token wurde abgelehnt. Dies wird normalerweise bei "
+"der nächsten E-Mail behoben."
+
+#: src/Support/ErrorTranslator.php:159
+msgid ""
+"Send a test email. If it keeps failing, re-save the settings on the Setup "
+"tab to force a fresh sign-in."
+msgstr ""
+"Senden Sie eine Test-E-Mail. Wenn es weiterhin fehlschlägt, speichern Sie "
+"die Einstellungen auf der Registerkarte Setup erneut, um eine neue Anmeldung"
+" zu erzwingen."
+
+#: src/Support/ErrorTranslator.php:166
+msgid "The Google connection has expired or was revoked"
+msgstr "Die Google-Verbindung ist abgelaufen oder wurde widerrufen"
+
+#: src/Support/ErrorTranslator.php:167
+msgid ""
+"Google no longer accepts the saved sign-in. Common causes: the Google Cloud "
+"app is still in \"Testing\" (Google expires those connections after 7 days),"
+" the account password was changed, or access was removed in the Google "
+"account's security settings."
+msgstr ""
+"Google akzeptiert die gespeicherte Anmeldung nicht mehr. Häufige Ursachen: "
+"Die Google Cloud-App befindet sich noch im \"Test\" (Google läuft diese "
+"Verbindungen nach 7 Tagen ab), das Kontokennwort wurde geändert oder der "
+"Zugriff wurde in den Sicherheitseinstellungen des Google-Kontos entfernt."
+
+#: src/Support/ErrorTranslator.php:168
+msgid ""
+"In Google Cloud set the app's audience to Internal (Workspace) or publish it"
+" \"In production\" (Gmail), then click \"Connect with Google\" again on the "
+"Setup tab."
+msgstr ""
+"In Google Cloud setzen Sie die Zielgruppe der App auf Intern (Workspace) "
+"oder veröffentlichen Sie sie \"In Produktion\" (Gmail), dann klicken Sie auf"
+" \"Verbinden mit Google\" erneut auf der Registerkarte Einrichtung."
+
+#: src/Support/ErrorTranslator.php:174
+msgid "The Google client ID or secret is wrong"
+msgstr "Die Google Client ID oder das Geheimnis ist falsch"
+
+#: src/Support/ErrorTranslator.php:175
+msgid ""
+"Google did not recognise the OAuth client ID and secret pair, or the client "
+"was deleted."
+msgstr ""
+"Google erkannte die OAuth-Client-ID und das geheime Paar nicht oder der "
+"Client wurde gelöscht."
+
+#: src/Support/ErrorTranslator.php:176
+msgid ""
+"In Google Cloud open Clients, select the Web application client, and copy "
+"the Client ID and Client secret again."
+msgstr ""
+"Wählen Sie in Google Cloud geöffnete Clients den Webanwendungsclient aus und"
+" kopieren Sie die Client-ID und das Clientgeheimnis erneut."
+
+#: src/Support/ErrorTranslator.php:182
+msgid "The redirect URI does not match"
+msgstr "Der Redirect URI stimmt nicht überein"
+
+#: src/Support/ErrorTranslator.php:183
+msgid ""
+"Google only sends you back to addresses listed on the OAuth client. The "
+"address for this site is missing or slightly different (http vs https, www, "
+"or a trailing character)."
+msgstr ""
+"Google sendet Sie nur an Adressen zurück, die auf dem OAuth-Client "
+"aufgeführt sind. Die Adresse für diese Website fehlt oder ist etwas anders "
+"(http vs https, www, oder ein Trailing-Zeichen)."
+
+#: src/Support/ErrorTranslator.php:184
+msgid ""
+"Copy the redirect URI shown on the Setup tab with the Copy button and paste "
+"it, unchanged, under \"Authorised redirect URIs\" on your Google OAuth "
+"client."
+msgstr ""
+"Kopieren Sie den Redirect-URI auf der Registerkarte Einrichtung mit der "
+"Schaltfläche Kopieren und fügen Sie ihn unverändert unter \"Authorized "
+"Redirect-URIs\" auf Ihrem Google OAuth-Client ein."
+
+#: src/Support/ErrorTranslator.php:190
+msgid "Google access was not approved"
+msgstr "Der Google-Zugang wurde nicht genehmigt"
+
+#: src/Support/ErrorTranslator.php:191
+msgid ""
+"The Google consent screen was cancelled, or the account is not allowed to "
+"use this app (in Testing mode only listed test users can connect)."
+msgstr ""
+"Der Google-Einwilligungsbildschirm wurde abgebrochen oder das Konto darf "
+"diese App nicht verwenden (im Testmodus können sich nur aufgelistete "
+"Testbenutzer verbinden)."
+
+#: src/Support/ErrorTranslator.php:192
+msgid ""
+"Click \"Connect with Google\" again and approve the \"Send email on your "
+"behalf\" permission. If the app is in Testing, add the account as a test "
+"user or publish the app."
+msgstr ""
+"Klicken Sie erneut auf \"Verbindung mit Google\" und genehmigen Sie die "
+"Berechtigung \"E-Mail in Ihrem Namen senden\". Wenn sich die App im Testen "
+"befindet, fügen Sie das Konto als Testbenutzer hinzu oder veröffentlichen "
+"Sie die App."
+
+#: src/Support/ErrorTranslator.php:198
+msgid "The Gmail API is not switched on"
+msgstr "Der Gmail API ist nicht eingeschaltet"
+
+#: src/Support/ErrorTranslator.php:199
+msgid ""
+"The Google Cloud project behind your OAuth client does not have the Gmail "
+"API enabled."
+msgstr ""
+"Das Google Cloud-Projekt hinter Ihrem OAuth-Client hat nicht die Gmail API "
+"aktiviert."
+
+#: src/Support/ErrorTranslator.php:200
+msgid ""
+"In Google Cloud go to APIs & Services → Library, search for \"Gmail API\" "
+"and click Enable. Wait a minute, then send a test email."
+msgstr ""
+"Gehen Sie in Google Cloud zu APIs & Services → Library, suchen Sie nach "
+"\"Gmail API\" und klicken Sie auf Aktivieren. Warten Sie eine Minute und "
+"senden Sie dann eine Test-E-Mail."
+
+#: src/Support/ErrorTranslator.php:206
+msgid "Google did not grant permission to send"
+msgstr "Google erteilte keine Erlaubnis zum Senden"
+
+#: src/Support/ErrorTranslator.php:207
+msgid ""
+"The connection was made without the \"Send email on your behalf\" permission"
+" (the checkbox on Google's consent screen may have been left unticked)."
+msgstr ""
+"Die Verbindung wurde ohne die Erlaubnis \"E-Mail in Ihrem Namen senden\" "
+"hergestellt (das Kontrollkästchen auf dem Google's-Zustimmungsbildschirm "
+"wurde möglicherweise nicht markiert)."
+
+#: src/Support/ErrorTranslator.php:208
+msgid ""
+"Click Disconnect, then \"Connect with Google\" again and make sure the send-"
+"email permission is ticked."
+msgstr ""
+"Klicken Sie auf Trennen, dann erneut \"Verbindung mit Google\" und stellen "
+"Sie sicher, dass die Sende-E-Mail-Berechtigung angekreuzt ist."
+
+#: src/Support/ErrorTranslator.php:214
+msgid "Gmail is not enabled for this account"
+msgstr "Gmail ist für dieses Konto nicht aktiviert"
+
+#: src/Support/ErrorTranslator.php:215
+msgid ""
+"The Google account you connected does not have Gmail switched on (common for"
+" Workspace accounts where Gmail is disabled by the admin)."
+msgstr ""
+"Auf dem Google-Konto, das Sie angeschlossen haben, ist Gmail nicht "
+"eingeschaltet (üblich für Workspace-Konten, bei denen Gmail vom "
+"Administrator deaktiviert wird)."
+
+#: src/Support/ErrorTranslator.php:216
+msgid ""
+"Connect an account that has a Gmail mailbox, or ask your Workspace admin to "
+"enable Gmail for it."
+msgstr ""
+"Verbinden Sie ein Konto mit einem Gmail-Postfach oder bitten Sie Ihren "
+"Workspace-Administrator, Gmail dafür zu aktivieren."
+
+#: src/Support/ErrorTranslator.php:223
+msgid "Microsoft 365 has SMTP sign-in switched off"
+msgstr "Microsoft 365: SMTP-Anmeldung abgeschaltet"
+
+#: src/Support/ErrorTranslator.php:224
+msgid ""
+"Microsoft is retiring password sign-in over SMTP (Basic auth). Most "
+"Microsoft 365 tenants now refuse it, even with the right password."
+msgstr ""
+"Microsoft zieht sich die Passwortanmeldung über SMTP (Basic auth) zurück. "
+"Die meisten Microsoft 365-Mieter lehnen es jetzt ab, auch mit dem richtigen "
+"Passwort."
+
+#: src/Support/ErrorTranslator.php:225
+msgid ""
+"Choose \"Microsoft 365\" on the Setup tab instead of Other SMTP. It sends "
+"through the Microsoft Graph API, which does not need SMTP sign-in."
+msgstr ""
+"Wählen Sie \"Microsoft 365\" auf der Registerkarte Einrichtung anstelle von "
+"Andere SMTP. Es sendet über den Microsoft Graph API, der keine SMTP-"
+"Anmeldung benötigt."
+
+#: src/Support/ErrorTranslator.php:231
+msgid "Google refused the password"
+msgstr "Google lehnte das Passwort ab"
+
+#: src/Support/ErrorTranslator.php:232
+msgid ""
+"Gmail and Google Workspace no longer accept your normal password over SMTP."
+msgstr ""
+"Gmail und Google Workspace akzeptieren Ihr normales Passwort über SMTP nicht"
+" mehr."
+
+#: src/Support/ErrorTranslator.php:233
+msgid ""
+"Choose \"Google\" on the Setup tab to connect with Google sign-in instead. "
+"If you must use SMTP, create an App Password in your Google account (this "
+"needs 2-Step Verification)."
+msgstr ""
+"Wählen Sie auf der Registerkarte \"Google\", um sich stattdessen mit der "
+"Google-Anmeldung zu verbinden. Wenn Sie SMTP verwenden müssen, erstellen Sie"
+" ein App-Passwort in Ihrem Google-Konto (dies erfordert eine 2-Schritt-"
+"Verifizierung)."
+
+#: src/Support/ErrorTranslator.php:239
+msgid "The SMTP username or password was not accepted"
+msgstr "Der SMTP-Benutzername oder das Passwort wurde nicht akzeptiert"
+
+#: src/Support/ErrorTranslator.php:240
+msgid "The mail server rejected the sign-in details."
+msgstr "Der Mail-Server lehnte die Anmeldedaten ab."
+
+#: src/Support/ErrorTranslator.php:241
+msgid ""
+"Re-enter the SMTP username (usually the full email address, or the API key "
+"name your provider gives you) and the password or API key. Check there are "
+"no spaces before or after."
+msgstr ""
+"Geben Sie den SMTP-Benutzernamen (in der Regel die vollständige E-Mail-"
+"Adresse oder den API-Schlüsselnamen, den Ihr Provider Ihnen gibt) und das "
+"Passwort oder den API-Schlüssel erneut ein. Überprüfen Sie, ob es keine "
+"Leerzeichen vor oder nach gibt."
+
+#: src/Support/ErrorTranslator.php:247
+msgid "The mail server's security certificate was not trusted"
+msgstr "Das Sicherheitszertifikat des Mailservers war nicht vertrauenswürdig"
+
+#: src/Support/ErrorTranslator.php:248
+msgid ""
+"The secure connection failed because the server's certificate does not match"
+" the host name, has expired, or your web server's certificate list is out of"
+" date."
+msgstr ""
+"Die sichere Verbindung ist fehlgeschlagen, weil das Serverzertifikat nicht "
+"mit dem Hostnamen übereinstimmt, abgelaufen ist oder die Zertifikatsliste "
+"Ihres Webservers veraltet ist."
+
+#: src/Support/ErrorTranslator.php:249
+msgid ""
+"Use the exact host name your provider documents (for example "
+"smtp.provider.com rather than an IP address or mail.yourdomain.com). If that"
+" is correct, ask your host to update the server's CA certificates."
+msgstr ""
+"Verwenden Sie den genauen Hostnamen Ihrer Providerdokumente (z. B. "
+"smtp.provider.com anstelle einer IP-Adresse oder mail.yourdomain.com). Wenn "
+"dies korrekt ist, bitten Sie Ihren Host, die CA-Zertifikate des Servers zu "
+"aktualisieren."
+
+#: src/Support/ErrorTranslator.php:255
+msgid "Could not connect to the mail server"
+msgstr "Konnte keine Verbindung zum Mail-Server herstellen"
+
+#: src/Support/ErrorTranslator.php:256
+msgid ""
+"Your web server could not open a connection to the SMTP host. The host name "
+"may be wrong, or (very often) your hosting company blocks outgoing mail "
+"ports such as 25, 465 and 587."
+msgstr ""
+"Ihr Webserver konnte keine Verbindung zum SMTP-Host öffnen. Der Hostname "
+"kann falsch sein, oder Ihr Hosting-Unternehmen blockiert (sehr oft) "
+"ausgehende Mail-Ports wie 25, 465 und 587."
+
+#: src/Support/ErrorTranslator.php:257
+msgid ""
+"Check the host and port. Try port 587 with TLS, then 465 with SSL. If "
+"neither connects, ask your host whether outgoing SMTP is blocked, or use "
+"Microsoft 365 / Google, which send over normal HTTPS."
+msgstr ""
+"Überprüfen Sie den Host und Port. Versuchen Sie Port 587 mit TLS, dann 465 "
+"mit SSL. Wenn keine Verbindung besteht, fragen Sie Ihren Host, ob ausgehende"
+" SMTP blockiert ist, oder verwenden Sie Microsoft 365 / Google, die normale "
+"HTTPS senden."
+
+#: src/Support/ErrorTranslator.php:263
+msgid "The server requires encryption"
+msgstr "Der Server benötigt Verschlüsselung"
+
+#: src/Support/ErrorTranslator.php:264
+msgid ""
+"The mail server will only accept a sign-in over an encrypted connection."
+msgstr ""
+"Der Mail-Server akzeptiert nur eine Anmeldung über eine verschlüsselte "
+"Verbindung."
+
+#: src/Support/ErrorTranslator.php:265
+msgid "Set Encryption to TLS (port 587) or SSL (port 465) on the Setup tab."
+msgstr ""
+"Setzen Sie die Verschlüsselung auf TLS (Port 587) oder SSL (Port 465) auf "
+"der Registerkarte Einrichtung."
+
+#: src/Support/ErrorTranslator.php:271
+msgid "The server refused the From address"
+msgstr "Der Server lehnte die From-Adresse ab"
+
+#: src/Support/ErrorTranslator.php:272
+msgid ""
+"The mail server will not send email from this From address with these sign-"
+"in details, usually because the address belongs to a different account or an"
+" unverified domain."
+msgstr ""
+"Der Mail-Server sendet keine E-Mails von dieser From-Adresse mit diesen "
+"Anmeldedaten, in der Regel, weil die Adresse zu einem anderen Konto oder "
+"einer nicht verifizierten Domain gehört."
+
+#: src/Support/ErrorTranslator.php:273
+msgid ""
+"Set the From address to the account you sign in with, or verify your domain "
+"/ sender with your email provider. Keep \"Force From address\" switched on."
+msgstr ""
+"Legen Sie die Von-Adresse auf das Konto fest, bei dem Sie sich anmelden, "
+"oder überprüfen Sie Ihre Domain / Ihren Absender mit Ihrem E-Mail-Provider. "
+"Halten Sie \"Force From Address\" eingeschaltet."
+
+#: src/Support/ErrorTranslator.php:279
+msgid "This server cannot send email by itself"
+msgstr "Dieser Server kann keine E-Mails von selbst senden"
+
+#: src/Support/ErrorTranslator.php:280
+msgid ""
+"WordPress is using PHP's built-in mail function and your host has disabled "
+"it or it is not configured."
+msgstr ""
+"WordPress verwendet die integrierte E-Mail-Funktion PHP's und Ihr Host hat "
+"sie deaktiviert oder sie ist nicht konfiguriert."
+
+#: src/Support/ErrorTranslator.php:281
+msgid ""
+"Choose Microsoft 365, Google or Other SMTP on the Setup tab so email goes "
+"through a real mail service."
+msgstr ""
+"Wählen Sie Microsoft 365, Google oder andere SMTP auf der Registerkarte "
+"Einrichtung, damit E-Mails einen echten E-Mail-Service durchlaufen."
+
+#: src/Support/ErrorTranslator.php:287
+msgid "The website could not reach the mail service"
+msgstr "Die Website konnte den Postdienst nicht erreichen"
+
+#: src/Support/ErrorTranslator.php:288
+msgid ""
+"The HTTPS request to Microsoft or Google timed out or could not be made. "
+"Your host may block outgoing connections or have a DNS problem."
+msgstr ""
+"Die HTTPS-Anfrage an Microsoft oder Google wurde zeitversetzt oder konnte "
+"nicht durchgeführt werden. Ihr Host blockiert möglicherweise ausgehende "
+"Verbindungen oder hat ein DNS-Problem."
+
+#: src/Support/ErrorTranslator.php:289
+msgid ""
+"Try again in a minute. If it keeps happening, ask your host to allow "
+"outgoing HTTPS to graph.microsoft.com / login.microsoftonline.com or "
+"gmail.googleapis.com / oauth2.googleapis.com."
+msgstr ""
+"Versuchen Sie es in einer Minute noch einmal. Wenn dies immer wieder "
+"geschieht, bitten Sie Ihren Gastgeber, ausgehende HTTPS auf "
+"graph.microsoft.com / login.microsoftonline.com oder gmail.googleapis.com / "
+"oauth2.googleapis.com zuzulassen."
+
+#: src/Support/ErrorTranslator.php:295
+msgid "An email address is not valid"
+msgstr "Eine E-Mail-Adresse ist nicht gültig"
+
+#: src/Support/ErrorTranslator.php:296
+msgid ""
+"The To, From or Reply-To address is empty or not a valid email address."
+msgstr ""
+"Die An-, Ab- oder Antwortadresse ist leer oder keine gültige E-Mail-Adresse."
+
+#: src/Support/ErrorTranslator.php:297
+msgid ""
+"Check the From address on the Setup tab and the recipient address used by "
+"the form or plugin that sent this email."
+msgstr ""
+"Überprüfen Sie die Ab-Adresse auf der Registerkarte Einrichtung und die "
+"Empfängeradresse, die von dem Formular oder Plugin verwendet wird, das diese"
+" E-Mail gesendet hat."
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:56
+msgid "Site"
+msgstr "Standort"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:51
+msgid "Cokama Tools"
+msgstr "Cokama Tools"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:52
+msgid "Overview"
+msgstr "Übersicht"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:53
+msgid "Open"
+msgstr "Öffnen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:54
+msgid "More free Cokama plugins by iWorks Ireland"
+msgstr "Weitere kostenlose Cokama Plugins von iWorks Ireland"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:55
+msgid "More free Cokama plugins by iWorks Ireland →"
+msgstr "Weitere kostenlose Cokama Plugins von iWorks Ireland →"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:56
+msgid "Rate this plugin"
+msgstr "Dieses Plugin bewerten"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:57
+#: vendor-prefixed/assets/js/iwt-core.js:265
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:265
+msgid "Good"
+msgstr "Gut"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:58
+#: vendor-prefixed/assets/js/iwt-core.js:260
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:260
+msgid "Recommended"
+msgstr "Empfohlen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:59
+#: vendor-prefixed/assets/js/iwt-core.js:255
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:255
+msgid "Critical"
+msgstr "Kritisch"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:60
+#: vendor-prefixed/assets/js/iwt-core.js:271
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:271
+msgid "Info"
+msgstr "Info"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:61
+#: vendor-prefixed/assets/js/iwt-core.js:94
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:94
+msgid "Why it matters"
+msgstr "Warum es wichtig ist"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:62
+#: vendor-prefixed/assets/js/iwt-core.js:102
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:102
+msgid "How to fix"
+msgstr "So beheben Sie es"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:63
+#: vendor-prefixed/assets/js/iwt-core.js:516
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:516
+msgid "Copy"
+msgstr "Kopieren"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:64
+#: vendor-prefixed/assets/js/iwt-core.js:514
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:514
+msgid "Copied"
+msgstr "Kopiert"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:65
+msgid "Copy report"
+msgstr "Bericht kopieren"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:66
+msgid "Download report"
+msgstr "Bericht herunterladen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:67
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:109
+#: vendor-prefixed/assets/js/iwt-core.js:396
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:396
+msgid "Run checks"
+msgstr "Prüfungen ausführen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:68
+#: vendor-prefixed/assets/js/iwt-core.js:362
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:362
+msgid "Running…"
+msgstr "Läuft…"
+
+#. translators: 1: current check number, 2: total checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:70
+#: vendor-prefixed/assets/js/iwt-core.js:340
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:340
+msgid "Checking {current} of {total}…"
+msgstr "Überprüfung von {current} von {total}..."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:71
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:72
+msgid "Resume"
+msgstr "Fortsetzen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:73
+msgid "Start"
+msgstr "Starten"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:74
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:75
+msgid "Done"
+msgstr "Fertig"
+
+#. translators: {message}: error message
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:77
+msgid "Check failed: {message}"
+msgstr "Check fehlgeschlagen: {message}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:78
+msgid "No Cokama Tools plugins are active yet."
+msgstr "Es sind noch keine Cokama Tools Plugins aktiv."
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:80
+msgid "Version {version}"
+msgstr "Version {version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:81
+msgid "Directory could not be read"
+msgstr "Verzeichnis konnte nicht gelesen werden"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:82
+msgid "Looks like a backup folder that may not belong in production."
+msgstr ""
+"Sieht aus wie ein Backup-Ordner, der möglicherweise nicht in die Produktion "
+"gehört."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:83
+msgid "Cache directory that can usually be rebuilt."
+msgstr "Cache-Verzeichnis, das normalerweise neu aufgebaut werden kann."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:84
+msgid "Version control metadata that should not ship to production."
+msgstr ""
+"Versionskontrollmetadaten, die nicht in die Produktion geliefert werden "
+"sollten."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:85
+msgid "Node.js dependencies folder, usually not needed on production."
+msgstr ""
+"Node.js Abhängigkeiten Ordner, in der Regel nicht in der Produktion "
+"benötigt."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:86
+msgid "Log file that can grow large and may contain sensitive data."
+msgstr ""
+"Protokolldatei, die groß werden kann und sensible Daten enthalten kann."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:87
+msgid "Archive file that may be leftover from a migration or backup."
+msgstr ""
+"Archivierungsdatei, die von einer Migration oder einem Backup übrig bleiben "
+"kann."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:88
+msgid "Large SQL dump that should not live in the web root."
+msgstr "Ein großer SQL-Dump, der nicht im Web-Root leben sollte."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:89
+msgid "Progress"
+msgstr "Fortschritt"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:90
+msgid "Check results"
+msgstr "Prüfungsergebnisse"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:91
+msgid "Health summary"
+msgstr "Gesundheitsübersicht"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:92
+msgid "Installed Cokama Tools plugins"
+msgstr "Installierte Cokama Tools Plugins"
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:94
+msgid "v{version}"
+msgstr "v{version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:95
+msgid "Starting scan…"
+msgstr "Scan wird gestartet…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:96
+msgid "Scanning…"
+msgstr "Wird gescannt…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:97
+msgid "Scan complete"
+msgstr "Scan abgeschlossen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:98
+msgid "Scan again"
+msgstr "Erneut scannen"
+
+#. translators: {ago}: time since the scan finished
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:100
+msgid "Scan complete, {ago}"
+msgstr "Scan komplett, {ago}"
+
+#. translators: {count}: number of extra items
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:102
+#: vendor-prefixed/assets/js/iwt-core.js:150
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:150
+msgid "and {count} more"
+msgstr "und {count} mehr"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:103
+msgid "Invalid nonce."
+msgstr "Ungültige Nonce."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:105
+msgid "No report data."
+msgstr "Keine Berichtsdaten."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:106
+msgid "Cokama Tools styles could not be loaded; please reinstall the plugin"
+msgstr ""
+"Cokama Tools-Stile konnten nicht geladen werden; bitte installieren Sie das "
+"Plugin neu"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:107
+msgid "Run your first health check"
+msgstr "Starten Sie Ihre erste Gesundheitsprüfung"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:108
+msgid "Takes about 10 seconds and changes nothing on your site."
+msgstr "Dauert etwa 10 Sekunden und ändert nichts auf Ihrer Website."
+
+#. translators: {count}: number of passed checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:111
+#: vendor-prefixed/assets/js/iwt-core.js:164
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:164
+msgid "Passed checks ({count})"
+msgstr "Beendete Schecks ({count})"
+
+#. translators: {count}: number of critical checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:113
+#: vendor-prefixed/assets/js/iwt-core.js:161
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:161
+msgid "Critical ({count})"
+msgstr "Kritisch ({count})"
+
+#. translators: {count}: number of recommended checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:115
+#: vendor-prefixed/assets/js/iwt-core.js:162
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:162
+msgid "Recommended ({count})"
+msgstr "Empfohlen ({count})"
+
+#. translators: {count}: number of info checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:117
+#: vendor-prefixed/assets/js/iwt-core.js:163
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:163
+msgid "Info ({count})"
+msgstr "Info ({count})"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:119
+msgid "A previous scan was interrupted. Resume where it left off?"
+msgstr ""
+"Ein früherer Scan wurde unterbrochen. Gehen Sie dort weiter, wo es aufgehört"
+" hat?"
+
+#: vendor-prefixed/assets/js/iwt-core.js:383
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:383
+msgid "Request failed"
+msgstr "Anfrage fehlgeschlagen"

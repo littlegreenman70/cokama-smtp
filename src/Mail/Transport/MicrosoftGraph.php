@@ -57,7 +57,15 @@ final class MicrosoftGraph implements Transport {
 			throw new TransportException( esc_html( __( 'Microsoft 365 is selected but the tenant ID, client ID, client secret or mailbox is missing.', 'cokama-smtp' ) ) );
 		}
 		if ( strlen( $mime ) > self::MAX_MIME_BYTES ) {
-			throw new TransportException( esc_html( 'ErrorMessageSizeExceeded: message is ' . (int) strlen( $mime ) . ' bytes; Microsoft Graph accepts about 3 MB per request.' ) );
+			throw new TransportException(
+				esc_html(
+					sprintf(
+						/* translators: %d: message size in bytes */
+						__( 'ErrorMessageSizeExceeded: message is %d bytes; Microsoft Graph accepts about 3 MB per request.', 'cokama-smtp' ),
+						(int) strlen( $mime )
+					)
+				)
+			);
 		}
 
 		$token   = $this->access_token();
@@ -132,7 +140,11 @@ final class MicrosoftGraph implements Transport {
 		if ( ! is_array( $body ) || empty( $body['access_token'] ) ) {
 			$message = is_array( $body ) && ! empty( $body['error_description'] )
 				? (string) $body['error_description']
-				: 'Token request failed with HTTP ' . (int) wp_remote_retrieve_response_code( $response );
+				: sprintf(
+					/* translators: %d: HTTP status code */
+					__( 'Token request failed with HTTP %d', 'cokama-smtp' ),
+					(int) wp_remote_retrieve_response_code( $response )
+				);
 			if ( is_array( $body ) && ! empty( $body['error'] ) && false === strpos( $message, (string) $body['error'] ) ) {
 				$message = (string) $body['error'] . ': ' . $message;
 			}
@@ -181,7 +193,11 @@ final class MicrosoftGraph implements Transport {
 			$message  = isset( $body['error']['message'] ) ? (string) $body['error']['message'] : '';
 			return trim( $err_code . ': ' . $message . ' (HTTP ' . $code . ')', ': ' );
 		}
-		return 'Microsoft Graph returned HTTP ' . $code;
+		return sprintf(
+			/* translators: %d: HTTP status code */
+			__( 'Microsoft Graph returned HTTP %d', 'cokama-smtp' ),
+			(int) $code
+		);
 	}
 
 	/**

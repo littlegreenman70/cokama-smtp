@@ -95,10 +95,10 @@ final class Gmail implements Transport {
 		);
 
 		if ( empty( $body['refresh_token'] ) ) {
-			throw new TransportException( esc_html( 'invalid_grant: Google did not return a refresh token. Remove the app under myaccount.google.com/permissions and connect again.' ) );
+			throw new TransportException( esc_html__( 'invalid_grant: Google did not return a refresh token. Remove the app under myaccount.google.com/permissions and connect again.', 'cokama-smtp' ) );
 		}
 		if ( isset( $body['scope'] ) && false === strpos( (string) $body['scope'], 'gmail.send' ) ) {
-			throw new TransportException( esc_html( 'insufficientPermissions: the send-email permission was not granted.' ) );
+			throw new TransportException( esc_html__( 'insufficientPermissions: the send-email permission was not granted.', 'cokama-smtp' ) );
 		}
 
 		$email = self::email_from_id_token( isset( $body['id_token'] ) ? (string) $body['id_token'] : '' );
@@ -304,6 +304,10 @@ final class Gmail implements Transport {
 			$message = isset( $body['error']['message'] ) ? (string) $body['error']['message'] : '';
 			return trim( $reason . ': ' . $message . ' (HTTP ' . $code . ')', ': ' );
 		}
-		return 'Gmail API returned HTTP ' . $code;
+		return sprintf(
+			/* translators: %d: HTTP status code */
+			__( 'Gmail API returned HTTP %d', 'cokama-smtp' ),
+			(int) $code
+		);
 	}
 }
