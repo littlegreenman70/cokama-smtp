@@ -54,6 +54,8 @@ BAD_FILES="$(find "${DIR}" -type f \
 	-o -name 'phpcs*' -o -name 'phpstan*' -o -name 'psalm*' -o -name '.editorconfig' \
 	-o -name '.gitattributes' -o -name '.gitignore' -o -name '.travis.yml' \
 	-o -name 'CHANGELOG*' -o -name 'UPGRADE*' -o -name 'CONTRIBUTING*' -o -name 'Makefile' \
+	-o -name 'REPORT*' -o -name 'PROMPT*' -o -name 'NIGHTLY*' -o -name 'AGENTS.md' \
+	-o -name 'CLAUDE.md' -o -name 'GLOSSARY.md' \
 	-o -name '*.dist' -o -name '.php-cs-fixer*' -o -name '*.zip' \) -print)"
 [[ -z "${BAD_FILES}" ]] || { echo "${BAD_FILES}" >&2; flag "development files in zip"; }
 
