@@ -60,27 +60,33 @@ final class Command {
 		remove_action( 'wp_mail_failed', $capture );
 
 		if ( $sent ) {
-			\WP_CLI::success( sprintf(
+			\WP_CLI::success(
+				sprintf(
 				/* translators: 1: recipient email address, 2: mailer name */
-				__( 'Sent to %1$s through %2$s.', 'cokama-smtp' ),
-				$to,
-				Router::last_mailer()
-			) );
+					__( 'Sent to %1$s through %2$s.', 'cokama-smtp' ),
+					$to,
+					Router::last_mailer()
+				)
+			);
 			return;
 		}
 		$explained = ErrorTranslator::explain( $error, Router::last_mailer() );
 		\WP_CLI::line( $explained['title'] );
 		\WP_CLI::line( $explained['explain'] );
-		\WP_CLI::line( sprintf(
+		\WP_CLI::line(
+			sprintf(
 			/* translators: %s: suggested fix */
-			__( 'Fix: %s', 'cokama-smtp' ),
-			$explained['fix']
-		) );
-		\WP_CLI::error( sprintf(
+				__( 'Fix: %s', 'cokama-smtp' ),
+				$explained['fix']
+			)
+		);
+		\WP_CLI::error(
+			sprintf(
 			/* translators: %s: raw error */
-			__( 'Technical message: %s', 'cokama-smtp' ),
-			$error
-		) );
+				__( 'Technical message: %s', 'cokama-smtp' ),
+				$error
+			)
+		);
 	}
 
 	/**
@@ -92,20 +98,26 @@ final class Command {
 	 */
 	public function status( $args, $assoc_args ) {
 		unset( $args, $assoc_args );
-		\WP_CLI::line( sprintf(
+		\WP_CLI::line(
+			sprintf(
 			/* translators: %s: active mailer name */
-			__( 'Mailer:       %s', 'cokama-smtp' ),
-			Settings::mailer()
-		) );
-		\WP_CLI::line( sprintf(
+				__( 'Mailer:       %s', 'cokama-smtp' ),
+				Settings::mailer()
+			)
+		);
+		\WP_CLI::line(
+			sprintf(
 			/* translators: %s: sender email address */
-			__( 'From address: %s', 'cokama-smtp' ),
-			Settings::from_email()
-		) );
-		\WP_CLI::line( sprintf(
+				__( 'From address: %s', 'cokama-smtp' ),
+				Settings::from_email()
+			)
+		);
+		\WP_CLI::line(
+			sprintf(
 			/* translators: %s: whether logging is on or off */
-			__( 'Logging:      %s', 'cokama-smtp' ),
-			Settings::get( 'log_enabled' ) ? __( 'on', 'cokama-smtp' ) : __( 'off', 'cokama-smtp' )
-		) );
+				__( 'Logging:      %s', 'cokama-smtp' ),
+				Settings::get( 'log_enabled' ) ? __( 'on', 'cokama-smtp' ) : __( 'off', 'cokama-smtp' )
+			)
+		);
 	}
 }
