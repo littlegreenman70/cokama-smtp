@@ -136,4 +136,4 @@ Yes. Translations can be improved on translate.wordpress.org.
 * Use singular/plural forms for the email-log retention description.
 * First release: Microsoft 365 (Graph API), Google (Gmail API) and SMTP mailers, plain-English errors, diagnostics, size-capped email log with resend, failure and secret-expiry alerts, WP-CLI commands.
 
-More free plugins and help from iWorks Ireland: https://cokama.com/tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/plugins/

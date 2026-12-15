@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Cokama SMTP
- * Plugin URI:        https://cokama.com/tools/smtp/
+ * Plugin URI:        https://cokama.com/plugins/smtp/
  * Description:       Send WordPress email through Microsoft 365, Google or any SMTP server. Plain-English errors and a capped log.
  * Version:           1.2.22
  * Requires at least: 6.5

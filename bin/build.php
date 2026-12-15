@@ -97,6 +97,11 @@ foreach ( $iterator as $item ) {
 	}
 }
 
+passthru( 'bash ' . escapeshellarg( $root . '/bin/strip-dev-files.sh' ) . ' ' . escapeshellarg( $build_dir ), $strip_code );
+if ( 0 !== $strip_code ) {
+	exit( $strip_code );
+}
+
 $zip = new ZipArchive();
 if ( true !== $zip->open( $zip_path, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
 	fwrite( STDERR, "Could not create zip\n" );
