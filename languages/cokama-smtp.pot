@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T18:05:56+00:00\n"
+"POT-Creation-Date: 2026-12-15T18:49:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cokama-smtp\n"
@@ -817,7 +817,7 @@ msgstr ""
 
 #. translators: %s: raw error
 #: src/Checks/ConnectionCheck.php:175
-#: src/Cli/Command.php:81
+#: src/Cli/Command.php:86
 #: src/Log/Alerts.php:111
 #, php-format
 msgid "Technical message: %s"
@@ -1326,40 +1326,40 @@ msgid "Give a valid email address."
 msgstr ""
 
 #. translators: 1: recipient email address, 2: mailer name
-#: src/Cli/Command.php:65
+#: src/Cli/Command.php:66
 #, php-format
 msgid "Sent to %1$s through %2$s."
 msgstr ""
 
 #. translators: %s: suggested fix
-#: src/Cli/Command.php:76
+#: src/Cli/Command.php:79
 #, php-format
 msgid "Fix: %s"
 msgstr ""
 
 #. translators: %s: active mailer name
-#: src/Cli/Command.php:97
+#: src/Cli/Command.php:104
 #, php-format
 msgid "Mailer:       %s"
 msgstr ""
 
 #. translators: %s: sender email address
-#: src/Cli/Command.php:102
+#: src/Cli/Command.php:111
 #, php-format
 msgid "From address: %s"
 msgstr ""
 
 #. translators: %s: whether logging is on or off
-#: src/Cli/Command.php:107
+#: src/Cli/Command.php:118
 #, php-format
 msgid "Logging:      %s"
 msgstr ""
 
-#: src/Cli/Command.php:108
+#: src/Cli/Command.php:119
 msgid "on"
 msgstr ""
 
-#: src/Cli/Command.php:108
+#: src/Cli/Command.php:119
 msgid "off"
 msgstr ""
 
@@ -1452,19 +1452,19 @@ msgid "Microsoft 365 is selected but the tenant ID, client ID, client secret or 
 msgstr ""
 
 #. translators: %d: message size in bytes
-#: src/Mail/Transport/MicrosoftGraph.php:62
+#: src/Mail/Transport/MicrosoftGraph.php:64
 #, php-format
 msgid "ErrorMessageSizeExceeded: message is %d bytes; Microsoft Graph accepts about 3 MB per request."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: src/Mail/Transport/MicrosoftGraph.php:141
+#: src/Mail/Transport/MicrosoftGraph.php:145
 #, php-format
 msgid "Token request failed with HTTP %d"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: src/Mail/Transport/MicrosoftGraph.php:194
+#: src/Mail/Transport/MicrosoftGraph.php:198
 #, php-format
 msgid "Microsoft Graph returned HTTP %d"
 msgstr ""
