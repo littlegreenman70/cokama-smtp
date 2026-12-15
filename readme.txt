@@ -122,7 +122,7 @@ Yes. Translations can be improved on translate.wordpress.org.
 == Changelog ==
 
 = 1.2.22 =
-* Version 1.2.22.
+* Maintenance release.
 
 = 1.2.21 =
 * Translation ready, with German, French, Spanish, Italian and Dutch included.
