@@ -12,7 +12,7 @@ if ( ! defined( 'WPINC' ) ) {
 	define( 'WPINC', 'wp-includes' );
 }
 if ( ! defined( 'COKAMA_SMTP_VERSION' ) ) {
-	define( 'COKAMA_SMTP_VERSION', '1.2.21' );
+	define( 'COKAMA_SMTP_VERSION', '1.2.22' );
 }
 if ( ! defined( 'COKAMA_SMTP_FILE' ) ) {
 	define( 'COKAMA_SMTP_FILE', '/tmp/cokama-smtp/cokama-smtp.php' );
